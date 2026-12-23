@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>प्रस्थानत्रयी-वेदान्त-साधना | দশ বেদান্ত দর্শন ও প্রস্থানত্রয়</title>
+  <title>প্রস্থানত্রয় ও দশ বেদান্ত দর্শন সাধনা | Prasthanatraya &amp; 10 Vedanta Schools</title>
 
-  <!-- Google Fonts: Noto Sans Bengali & Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -40,9 +38,7 @@
       html, body { background: #ffffff !important; color: #0f172a !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body > *:not(#printArea) { display: none !important; }
       #printArea { display: block !important; width: 100% !important; color: #0f172a !important; font-family: 'Noto Sans Bengali', 'Noto Sans Devanagari', sans-serif; }
-      .print-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
-      .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
-      .print-table th { background-color: #f1f5f9 !important; font-weight: 700; }
+      .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -58,8 +54,8 @@
         <div class="flex items-center gap-2">
           <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-saffron-500 to-amber-600 text-white font-bold flex items-center justify-center sanskrit-text text-lg shadow-sm">ॐ</span>
           <div>
-            <h1 class="font-bold text-sm sm:text-base leading-tight sanskrit-text text-slate-900 dark:text-white">प्रस्थानत्रयी-वेदान्त-साधना</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none">ব্রহ্মসূত্র • গীতা • দশ উপনিষদ • দশ বেদান্ত</p>
+            <h1 class="font-bold text-sm sm:text-base leading-tight sanskrit-text text-slate-900 dark:text-white">प्रस्थानत्रय-वेदान्त साधना</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none">ব্রহ্মসূত্র • গীতা • দশ উপনিষদ • দশ বেদান্ত দর্শন</p>
           </div>
         </div>
       </div>
@@ -105,10 +101,10 @@
     <aside id="sidebar" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-80 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
       <div class="p-3 border-b border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="syllabus_tree">সম্পূর্ণ সিলেবাস (৬ পর্ব)</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="syllabus_tree">প্রস্থানত্রয় ও দশ দর্শন (৫ পর্ব)</h2>
           <span id="sidebarSolvedBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-saffron-100 dark:bg-saffron-700/30 text-saffron-700 dark:text-amber-300 font-semibold">0 প্রশ্ন</span>
         </div>
-        <input id="syllabusSearch" type="text" placeholder="খুঁজুন (যেমন: অদ্বৈত, গীতা, কঠ, মধ্ব)..." class="w-full px-3 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-saffron-500 focus:bg-white dark:focus:bg-slate-950 outline-none" />
+        <input id="syllabusSearch" type="text" placeholder="সূত্র, শ্লোক, উপনিষদ বা দর্শন খুঁজুন..." class="w-full px-3 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-saffron-500 focus:bg-white dark:focus:bg-slate-950 outline-none" />
       </div>
       <div id="syllabusTree" class="flex-1 overflow-y-auto custom-scroll p-2 space-y-1.5"></div>
     </aside>
@@ -116,70 +112,81 @@
     <main class="flex-1 min-w-0 p-3 sm:p-6 overflow-y-auto space-y-4">
       <!-- Active Topic Banner -->
       <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="min-w-0">
-          <span id="activeUnitBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-saffron-100 dark:bg-saffron-700/30 text-saffron-700 dark:text-amber-300 mb-1">পর্ব ১</span>
-          <h2 id="activeSubunitTitle" class="text-sm sm:text-base font-bold sanskrit-text text-slate-900 dark:text-white truncate"></h2>
+        <div>
+          <span id="activeUnitBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-saffron-100 dark:bg-saffron-900/40 text-saffron-700 dark:text-amber-300 mb-1">পর্ব ১</span>
+          <h2 id="activeSubunitTitle" class="text-base sm:text-lg font-bold sanskrit-text text-slate-900 dark:text-white"></h2>
           <p id="activeSubunitBn" class="text-xs text-slate-500 dark:text-slate-400"></p>
-        </div>
-        <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">দশ বেদান্ত বিচার সক্রিয়</span>
-        </div>
-      </div>
-
-      <!-- Granular Unit Selector: Brahmasutra Sutra / Gita Shloka / Upanishad Mantra -->
-      <div id="granularSelectorPanel" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">🔎 প্রতিটি সূত্র / শ্লোক / মন্ত্রের স্বতন্ত্র বিচার (১০ বেদান্ত দর্শন অনুসারে)</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">ব্রহ্মসূত্রের যেকোনো সূত্র, গীতার যেকোনো শ্লোক (১–৭০০) বা দশ উপনিষদের যেকোনো মন্ত্র বেছে নিন।</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="btnPrevUnitItem" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">◀ পূর্ববর্তী</button>
-            <button id="btnNextUnitItem" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">পরবর্তী ▶</button>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">গ্রন্থ / প্রস্থান</label>
-            <select id="granTextSelect" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <option value="brahmasutra">ব্রহ্মসূত্র (সমগ্র সূত্র)</option>
-              <option value="gita">শ্রীমদ্ভগবদ্গীতা (১–৭০০ শ্লোক)</option>
-              <option value="upanishad">দশ উপনিষদ (প্রতিটি মন্ত্র)</option>
-            </select>
-          </div>
-          <div>
-            <label id="granChapterLabel" class="block text-[11px] font-semibold text-slate-500 mb-1">অধ্যায় / উপনিষদ</label>
-            <select id="granChapterSelect" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
-          </div>
-          <div>
-            <label id="granSubLabel" class="block text-[11px] font-semibold text-slate-500 mb-1">পাদ / বিভাগ</label>
-            <select id="granSubSelect" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
-          </div>
-          <div>
-            <label id="granItemLabel" class="block text-[11px] font-semibold text-slate-500 mb-1">সূত্র / শ্লোক / মন্ত্র নম্বর</label>
-            <select id="granItemSelect" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div class="flex items-center gap-2 text-xs">
-            <label class="font-semibold text-slate-600 dark:text-slate-300">দর্শন ফিল্টার:</label>
-            <select id="schoolFilterSelect" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-              <option value="ALL">দশটি বেদান্ত দর্শন (সব একসাথে)</option>
-            </select>
-          </div>
-          <button id="btnAnalyzeGranularItem" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-saffron-500 to-amber-600 text-white shadow-sm hover:opacity-95 transition">✨ এই এককের দশ-দর্শন বিচার তৈরি করুন (AI)</button>
         </div>
       </div>
 
       <!-- TAB 1: DEEP STUDY MODE -->
       <section id="tab-study" class="tab-panel space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-slate-700 dark:text-slate-300" data-i18n="deep_study_title">गहन अध्ययन / গভীর পাঠ ও তুলনামূলক ছক</h3>
+          <h3 class="text-sm font-bold text-slate-700 dark:text-slate-300" data-i18n="deep_study_title">गहन अध्ययन / গভীর পাঠ, সূক্ষ্ম একক বিচার ও দশ দর্শন</h3>
           <div class="flex flex-wrap gap-2">
             <button id="btnPrintNotes" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">🖨️ PDF ডাউনলোড / প্রিন্ট</button>
             <button id="btnRegenerateNotes" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 নতুন করে গভীর নোটস (AI)</button>
           </div>
         </div>
+
+        <!-- Granular Prasthanatraya Selector & Quick Jump -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-saffron-700 dark:text-amber-400">সূক্ষ্ম একক বিচার (প্রতিটি সূত্র, শ্লোক ও মন্ত্রের দশ-দর্শন বিশ্লেষণ)</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">ড্রপডাউনের বদলে সরাসরি সংখ্যা লিখে বা পূর্ববর্তী/পরবর্তী বোতাম চেপে দ্রুত নেভিগেট করুন।</p>
+            </div>
+            <span id="granularCacheBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">০টি একক সংরক্ষিত</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-500 mb-1">গ্রন্থ / প্রস্থান</label>
+              <select id="granTextSelect" class="w-full px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="brahmasutra">ব্রহ্মসূত্র (সমগ্র ৫৫৫ সূত্র)</option>
+                <option value="gita">শ্রীমদ্ভগবদ্গীতা (৭০০ শ্লোক)</option>
+                <option value="upanishad">দশ উপনিষদ (মন্ত্র বিচার)</option>
+              </select>
+            </div>
+
+            <div id="granGroupWrap">
+              <label id="granGroupLabel" class="block font-semibold text-slate-500 mb-1">অধ্যায়</label>
+              <select id="granGroupSelect" class="w-full px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+            </div>
+
+            <div id="granSubGroupWrap">
+              <label id="granSubGroupLabel" class="block font-semibold text-slate-500 mb-1">পাদ</label>
+              <select id="granSubGroupSelect" class="w-full px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+            </div>
+
+            <div>
+              <label id="granItemLabel" class="block font-semibold text-slate-500 mb-1">সূত্র / শ্লোক / মন্ত্র</label>
+              <select id="granItemSelect" class="w-full px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-500 mb-1">দ্রুত নম্বর (Jump)</label>
+              <div class="flex gap-1.5">
+                <input id="granItemJumpInput" type="number" min="1" value="1" class="w-full px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                <button id="btnGranJump" type="button" class="px-3 py-2 rounded-lg font-bold bg-slate-800 dark:bg-slate-700 text-white hover:bg-slate-900">যান</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <button id="btnGranPrev" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">← পূর্ববর্তী</button>
+              <button id="btnGranNext" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">পরবর্তী →</button>
+              <select id="granSchoolFilter" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="ALL">সব ১০টি বেদান্ত দর্শন</option>
+              </select>
+            </div>
+            <button id="btnGenerateGranularAI" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-saffron-500 to-amber-600 text-white hover:opacity-95 shadow-sm">✨ এই এককের দশ-দর্শন বিচার তৈরি করুন (AI)</button>
+          </div>
+
+          <div id="granularAnalysisContainer" class="pt-1"></div>
+        </div>
+
         <div id="studyNotesContainer" class="space-y-4"></div>
       </section>
 
@@ -199,7 +206,7 @@
               <label class="block text-[11px] font-semibold text-slate-500 mb-1">প্রশ্নের ধরন (Pattern)</label>
               <select id="mcqPattern" class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                 <option value="MIXED">মিশ্র NTA প্যাটান (সব রকম)</option>
-                <option value="Assertion-Reason">অভিকথন-তর্ক (A & R)</option>
+                <option value="Assertion-Reason">অভিকথন-তর্ক (A &amp; R)</option>
                 <option value="Match List">সুমেলনম্ (Match List)</option>
                 <option value="Statement I & II">কথনম্-I ও কথনম্-II</option>
                 <option value="Chronological">কালক্রম / ক্রমনির্ধারণ</option>
@@ -241,7 +248,7 @@
         <div id="cbtSetupPanel" class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm max-w-2xl mx-auto space-y-4">
           <div class="text-center">
             <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 mb-2">NTA CBT Exam Simulator</span>
-            <h3 class="text-xl font-bold">প্রস্থানত্রয় ও দশ বেদান্ত মক টেস্ট</h3>
+            <h3 class="text-xl font-bold">বাস্তবসম্মত কম্পিউটার-বেসড মক টেস্ট</h3>
             <p class="text-xs text-slate-500 mt-1">টাইমার, কালার-কোডেড কোয়েশ্চেন প্যালেট ও পর্ব-ভিত্তিক স্কোর বিশ্লেষণসহ</p>
           </div>
           <div class="grid sm:grid-cols-2 gap-3 text-xs">
@@ -249,7 +256,7 @@
               <label class="block font-semibold mb-1">পরীক্ষার পরিধি (Scope)</label>
               <select id="cbtScope" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                 <option value="current_unit">বর্তমান নির্বাচিত পর্ব</option>
-                <option value="full_syllabus">সম্পূর্ণ সিলেবাস (৬ পর্ব মিশ্র)</option>
+                <option value="full_syllabus">সম্পূর্ণ প্রস্থানত্রয় ও দশ দর্শন (মিশ্র)</option>
               </select>
             </div>
             <div>
@@ -333,7 +340,7 @@
         <button id="btnClosePrefs" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
       </div>
       <div class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-        <p>এই অ্যাপে সমগ্র ব্রহ্মসূত্র (৪ অধ্যায়, ১৬ পাদ), শ্রীমদ্ভগবদ্গীতা (১৮ অধ্যায়), প্রসিদ্ধ ১০ উপনিষদ এবং প্রসিদ্ধ ১০ বেদান্ত দর্শনের তুলনামূলক বিচার অন্তর্ভুক্ত আছে। লাইভ AI নোটস ও প্রশ্ন তৈরির জন্য সার্ভার-প্রক্সি ব্যবহৃত হয়; অফলাইনেও সমৃদ্ধ নোটস, তুলনামূলক ছক ও MCQ সক্রিয় থাকে।</p>
+        <p>এই প্ল্যাটফর্মে প্রস্থানত্রয়ের প্রতিটি সূত্র, শ্লোক ও মন্ত্রের উপর দশটি বেদান্ত দর্শনের তুলনামূলক বিচার, নোটস, MCQ ও CBT মক টেস্ট সার্ভার-প্রক্সির মাধ্যমে পরিচালিত হয়। আপনার ব্রাউজারে স্কোর, বুকমার্ক ও একক-বিচার ক্যাশ সংরক্ষিত থাকে।</p>
       </div>
       <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
         <button id="btnResetProgress" class="px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">প্রগতি রিসেট</button>
@@ -353,249 +360,229 @@
       const WORKER_PROXY_URL = 'https://workers-playground-blue-brook-e550.buddhadev-das-rkmvu.workers.dev';
 
       const TEN_VEDANTA_SCHOOLS = [
-        { id: 'advaita', name_bn: 'অদ্বৈত বেদান্ত', acharya: 'আদি শঙ্করাচার্য', bhashya: 'শারীরক / শাঙ্কর ভাষ্য' },
+        { id: 'advaita', name_bn: 'অদ্বৈত বেদান্ত', acharya: 'আদি শঙ্করাচার্য', bhashya: 'শাঁকরভাষ্য' },
         { id: 'vishishtadvaita', name_bn: 'বিশিষ্টাদ্বৈত বেদান্ত', acharya: 'রামানুজাচার্য', bhashya: 'শ্রীভাষ্য' },
-        { id: 'dvaita', name_bn: 'দ্বৈত বেদান্ত', acharya: 'মধ্বাচার্য', bhashya: 'পূর্ণপ্রজ্ঞ ভাষ্য' },
+        { id: 'dvaita', name_bn: 'দ্বৈত বেদান্ত', acharya: 'মধ্বাচার্য', bhashya: 'পূর্ণপ্রজ্ঞভাষ্য / মধ্বভাষ্য' },
         { id: 'dvaitadvaita', name_bn: 'দ্বৈতাদ্বৈত / ভেদাভেদ', acharya: 'নিম্বার্কাচার্য', bhashya: 'বেদান্তপারিজাতসৌরভ' },
         { id: 'shuddhadvaita', name_bn: 'শুদ্ধাদ্বৈত বেদান্ত', acharya: 'বল্লভাচার্য', bhashya: 'অণুভাষ্য' },
-        { id: 'achintya', name_bn: 'অচিন্ত্যভেদাভেদ', acharya: 'শ্রীচৈতন্য / বলদেব বিদ্যাভূষণ', bhashya: 'গোবিন্দভাষ্য' },
-        { id: 'bhedabheda_bhaskara', name_bn: 'ঔপাধিক ভেদাভেদ', acharya: 'ভাস্করাচার্য', bhashya: 'ভাস্করভাষ্য' },
-        { id: 'shaiva_vishishtadvaita', name_bn: 'শৈব বিশিষ্টাদ্বৈত (শিবাদ্বৈত)', acharya: 'শ্রীকণ্ঠাচার্য', bhashya: 'ব্রহ্মমীমাংসা ভাষ্য' },
-        { id: 'shakti_vishishtadvaita', name_bn: 'শক্তিবিশিষ্টাদ্বৈত', acharya: 'শ্রীপতি পণ্ডিত', bhashya: 'শ্রীকরভাষ্য' },
-        { id: 'vaishnava_siddhanta', name_bn: 'বৈষ্ণব-পরম্পরা সমন্বয় (মধ্ব-গৌড়ীয়)', acharya: 'জয়তীর্থ / জীব গোস্বামী', bhashya: 'টীকা ও সন্দর্ভ' }
+        { id: 'achintya', name_bn: 'অচিন্ত্যভেদাভেদ', acharya: 'চৈতন্য মহাপ্রভু / বলদেব বিদ্যাভূষণ', bhashya: 'গোবিন্দভাষ্য' },
+        { id: 'shaiva_vishishta', name_bn: 'শৈব বিশিষ্টাদ্বৈত (শিবাদ্বৈত)', acharya: 'শ্রীকণ্ঠ শিবাচার্য', bhashya: 'ব্রহ্মমীমাংসাবৃত্তি / শৈবভাষ্য' },
+        { id: 'veerashaiva', name_bn: 'বীরশৈব / শক্তাবিশিষ্টাদ্বৈত', acharya: 'শ্রীপতি পণ্ডিতাচার্য', bhashya: 'শ্রীকরভাষ্য' },
+        { id: 'bhaskara', name_bn: 'ঔপাধিক ভেদাভেদ', acharya: 'ভাস্করাচার্য', bhashya: 'ভাস্করভাষ্য' },
+        { id: 'vijnana', name_bn: 'বিজ্ঞানাামৃত / ভিক্ষু বেদান্ত', acharya: 'বিজ্ঞানভিক্ষু', bhashya: 'বিজ্ঞানামৃতভাষ্য' }
       ];
 
-      const BRAHMASUTRA_COUNTS = {
-        1: [28, 32, 66, 28],
-        2: [37, 53, 51, 22],
-        3: [27, 41, 66, 52],
-        4: [19, 21, 16, 22]
+      const BRAHMASUTRA_PADA_COUNTS = {
+        1: { 1: 31, 2: 32, 3: 43, 4: 28 },
+        2: { 1: 37, 2: 45, 3: 67, 4: 22 },
+        3: { 1: 27, 2: 41, 3: 66, 4: 52 },
+        4: { 1: 19, 2: 21, 3: 16, 4: 22 }
       };
 
-      const GITA_CHAPTER_COUNTS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 35, 27, 20, 24, 28, 78];
+      const GITA_CHAPTER_COUNTS = {
+        1: 47, 2: 72, 3: 43, 4: 42, 5: 29, 6: 47, 7: 30, 8: 28, 9: 34,
+        10: 42, 11: 55, 12: 20, 13: 34, 14: 27, 15: 20, 16: 24, 17: 28, 18: 78
+      };
 
       const UPANISHAD_MANTRAS = [
         { id: 'isha', name_bn: 'ঈশোপনিষদ', count: 18 },
-        { id: 'kena', name_bn: 'কেনোপনিষদ', count: 35 },
+        { id: 'kena', name_bn: 'কেনোপনিষদ', count: 34 },
         { id: 'katha', name_bn: 'কঠোপনিষদ', count: 119 },
         { id: 'prashna', name_bn: 'প্রশ্নোপনিষদ', count: 67 },
         { id: 'mundaka', name_bn: 'মুণ্ডকোপনিষদ', count: 64 },
         { id: 'mandukya', name_bn: 'মাণ্ডূক্যোপনিষদ', count: 12 },
-        { id: 'taittiriya', name_bn: 'तৈত্তিরীয়োপনিষদ', count: 96 },
+        { id: 'taittiriya', name_bn: 'তৈত্তিরীয়োপনিষদ', count: 96 },
         { id: 'aitareya', name_bn: 'ঐতরেয়োপনিষদ', count: 33 },
         { id: 'chandogya', name_bn: 'ছান্দোগ্যোপনিষদ', count: 627 },
         { id: 'brihadaranyaka', name_bn: 'বৃহদারণ্যকোপনিষদ', count: 435 }
       ];
 
-      const KNOWN_TEXTS = {
-        'bs_1_1_1': 'अथातो ब्रह्मजिज्ञासा।',
-        'bs_1_1_2': 'जन्माद्यस्य यतः।',
-        'bs_1_1_3': 'शास्त्रयोनित्वात्।',
-        'bs_1_1_4': 'तत्तु समन्वयात्।',
-        'bs_4_4_22': 'अनावृत्तिः शब्दादनावृत्तिः शब्दात्।',
-        'gita_2_47': 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।',
-        'gita_18_66': 'सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।',
-        'isha_1': 'ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत्।',
-        'katha_1_2_15': 'सर्वे वेदा यत्पदमामनन्ति तपांसि सर्वाणि च यद्वदन्ति।',
-        'mundaka_3_2_9': 'ब्रह्म वेद ब्रह्मैव भवति।'
-      };
-
-      const I18N = {
-        bn: {
-          prefs: 'পছন্দ',
-          syllabus_tree: 'সম্পূর্ণ সিলেবাস (৬ পর্ব)',
-          deep_study_title: 'गहन अध्ययन / গভীর পাঠ ও তুলনামূলক ছক',
-          tabs: { study: 'গভীর পাঠ', mcq: 'অফুরন্ত MCQ', cbt: 'NTA মক টেস্ট', analytics: 'অ্যানালিটিক্স' },
-          langBtn: 'संस्कृतम्'
+      // প্রামাণিক মূল পাঠের নির্ভুল অভিধান (যাতে নির্বাচিত সূত্র/শ্লোক/মন্ত্র সম্পূর্ণরূপে দেখা যায়)
+      const EXACT_TEXT_BANK = {
+        'bs_1_1_1': {
+          heading_sa: 'ब्रह्मसूत्रम् १.१.१ (जिज्ञासाधिकरणम्)',
+          heading_bn: 'ব্রহ্মসূত্র ১.১.১ — প্রথম সূত্র',
+          original_sa: 'अथातो ब्रह्मजिज्ञासा॥',
+          translation_bn: 'অতএব ব্রহ্মকে জানার জিজ্ঞাসা কর্তব্য।'
         },
-        sa: {
-          prefs: 'व्यवस्था',
-          syllabus_tree: 'सम्पूर्णः पाठ्यक्रमः (६ पर्वाणि)',
-          deep_study_title: 'गहनम् अध्ययनं तुलनात्मककोष्ठकं च',
-          tabs: { study: 'गहनपाठः', mcq: 'अनन्त-प्रश्नाः', cbt: 'NTA परीक्षा', analytics: 'विश्लेषणम्' },
-          langBtn: 'বাংলা'
+        'bs_1_1_2': {
+          heading_sa: 'ब्रह्मसूत्रम् १.१.२ (जन्माद्यधिकरणम्)',
+          heading_bn: 'ব্রহ্মসূত্র ১.১.২ — দ্বিতীয় সূত্র',
+          original_sa: 'जन्माद्यस्य यतः॥',
+          translation_bn: 'যাহা হইতে এই জগতের জন্ম, স্থিতি ও লয় হয়, তাহাই ব্রহ্ম।'
+        },
+        'bs_1_1_3': {
+          heading_sa: 'ब्रह्मसूत्रम् १.१.३ (शास्त्रयोनित्वाधिकरणम्)',
+          heading_bn: 'ব্রহ্মসূত্র ১.१.৩ — তৃতীয় সূত্র',
+          original_sa: 'शास्त्रयोनित्वात्॥',
+          translation_bn: 'শাস্ত্রই যেহেতু ব্রহ্মজ্ঞানের একমাত্র যোনি বা প্রমাণ।'
+        },
+        'bs_1_1_4': {
+          heading_sa: 'ब्रह्मसूत्रम् १.१.४ (समन्वयाधिकरणम्)',
+          heading_bn: 'ব্রহ্মসূত্র ১.১.४ — চতুর্থ সূত্র',
+          original_sa: 'तत्तु समन्वयात्॥',
+          translation_bn: 'কিন্তু তাহাই (ব্রহ্মই) উপনিষদসমূহের সমন্বয়ের দ্বারা প্রতিপাদ্য।'
+        },
+        'bs_2_1_14': {
+          heading_sa: 'ब्रह्मसूत्रम् २.१.१४ (अनन्यत्वाधिकरणम्)',
+          heading_bn: 'ব্রহ্মসূত্র ২.১.১৪ — অনন্যত্ব সূত্র',
+          original_sa: 'तदनन्यत्वमारम्भणशब्दादिभ्यः॥',
+          translation_bn: 'কার্যের সহিত কারণের অনন্যত্ব আরম্ভণশব্দাদি প্রমাণ হইতে সিদ্ধ হয়।'
+        },
+        'gita_2_47': {
+          heading_sa: 'श्रीमद्भगवद्गीता २.४७ (साङ्ख्ययोगः)',
+          heading_bn: 'শ্রীমদ্ভগবদ্গীতা ২.৪৭ — কর্মাধিকার শ্লোক',
+          original_sa: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥',
+          translation_bn: 'কেবল কর্মেই তোমার অধিকার, ফলে কখনো নয়; তুমি কর্মফলের হেতু হয়ো না এবং অকর্মেও তোমার আসক্তি না হোক।'
+        },
+        'gita_18_66': {
+          heading_sa: 'श्रीमद्भगवद्गीता १८.६६ (मोक्षसंन्यासयोगः)',
+          heading_bn: 'শ্রীমদ্ভগবদ্গীতা ১৮.৬৬ — চরম শরণাগতি শ্লোক',
+          original_sa: 'सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज। अहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥',
+          translation_bn: 'সকল ধর্ম পরিত্যাগ করে কেবল আমার শরণ লও; আমি তোমাকে সমস্ত পাপ হইতে মুক্ত করিব, শোক কোরো না।'
+        },
+        'upa_isha_1': {
+          heading_sa: 'ईशावास्योपनिषत् — मन्त्रः १',
+          heading_bn: 'ঈশোপনিষদ — প্রথম মন্ত্র',
+          original_sa: 'ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत्। तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम्॥',
+          translation_bn: 'জগতে যা কিছু স্থাবর-জঙ্গম জগৎ আছে, তা সবই ঈশ্বর দ্বারা আচ্ছাদিত; সেই ত্যাগবুদ্ধিতে ভোগ করো, কারও ধনে লোভ কোরো না।'
+        },
+        'upa_kena_1': {
+          heading_sa: 'केनोपनिषत् १.१ — मन्त्रः १',
+          heading_bn: 'কেনোপনিষদ ১.১ — প্রথম মন্ত্র',
+          original_sa: 'केनेषितं पतति प्रेषितं मनः केन प्राणः प्रथमः प्रैति युक्तः। केनेषितां वाचमिमां वदन्ति चक्षुः श्रोत्रं क उ देवो युनक्ति॥',
+          translation_bn: 'কাহার ইচ্ছায় প্রেরিত হয়ে মন পতিত হয়? কাহার দ্বারা প্রথম প্রাণ যুক্ত হয়ে প্রবৃত্ত হয়? কাহার ইচ্ছায় এই বাক্ উচ্চারিত হয় এবং কোন দেবতা চক্ষু ও শ্রবণকে নিযুক্ত করেন?'
+        },
+        'upa_mundaka_3_1': {
+          heading_sa: 'मुण्डकोपनिषत् — सुपर्णमन्त्रः',
+          heading_bn: 'মুণ্ডকোপনিষদ — দ্বিসুপর্ণ মন্ত্র',
+          original_sa: 'द्वा सुपर्णा सयुजा सखाया समानं वृक्षं परिषस्वजाते। तयोरन्यः पिप्पलं स्वाद्वत्त्यनश्नन्नन्यो अभिचाकशीति॥',
+          translation_bn: 'দুটি সুবর্ণ পক্ষী (জীব ও ঈশ্বর) পরস্পর যুক্ত ও সখা হয়ে একই বৃক্ষকে (শরীর/সংসারকে) আশ্রয় করে আছে; একজন স্বাদু ফল ভক্ষণ করে, অপরজন ভোজন না করে সাক্ষী হয়ে দেখেন।'
+        },
+        'upa_chandogya_6_8_7': {
+          heading_sa: 'छान्दोग्योपनिषत् ६.८.७ — महावाक्यम्',
+          heading_bn: 'ছান্দোগ্যোপনিষদ — তত্ত্বমসি মহাবাক্য',
+          original_sa: 'स य एषोऽणिमैतदात्म्यमिदं सर्वं तत्सत्यं स आत्मा तत्त्वमसि श्वेतकेतो॥',
+          translation_bn: 'যে সূক্ষ্ম তত্ত্ব, সমগ্র জগৎ তাহারই আত্মক; তাহাই সত্য, তাহাই আত্মা—হে শ্বেতকেতু, তুমিই সেই।'
+        },
+        'upa_brihadaranyaka_1_4_10': {
+          heading_sa: 'बृहदारण्यकोपनिषत् १.४.१० — महावाक्यम्',
+          heading_bn: 'বৃহদারণ্যকোপনিষদ — অহং ব্রহ্মাস্মি মহাবাক্য',
+          original_sa: 'ब्रह्म वा इदमग्र आसीत्, तदात्मानमेवावेत्, अहं ब्रह्मास्मीति। तस्मात्तत्सर्वमभवत्॥',
+          translation_bn: 'আগে এই জগৎ ব্রহ্মই ছিল; তিনি নিজেকে জানলেন—আমি ব্রহ্ম। সেই জন্য তিনিই সর্বস্বরূপ হলেন।'
         }
       };
 
       const SYLLABUS_DATA = {
         units: [
           {
-            id: 'p1', number: 1,
-            title_sa: 'ब्रह्मसूत्रम् — समग्रः चतुःसूत्री-चतुःपादीय-विमर्शः',
-            title_bn: 'সমগ্র ব্রহ্মসূত্র (৪ অধ্যায়, ১৬ পাদ)',
+            id: 'p1', number: 1, title_sa: 'ब्रह्मसूत्रम् (समग्र-सूत्राणां दर्शनविचारः)', title_bn: 'সমগ্র ব্রহ্মসূত্র (৪ অধ্যায়, ১৬ পাদ, ৫৫৫ সূত্র)',
             subunits: [
-              { id: 'p1_1', title_sa: 'प्रथमः अध्यायः — समन्वयाध्यायः (सगुण-निर्गुण-ब्रह्मसमन्वयः)', title_bn: '১ম অধ্যায়: সমন্বয়াধ্যায় (১ম-৪র্থ পাদ)' },
-              { id: 'p1_2', title_sa: 'द्वितीयः अध्यायः — अविरोधाध्यायः (परमतखण्डनम्)', title_bn: '২য় অধ্যায়: অবিরোধাধ্যায় (সাংখ্য-যোগ-বৌদ্ধ-জৈন খণ্ডন)' },
-              { id: 'p1_3', title_sa: 'तृतीयः अध्यायः — साधनाध्यायः (उपासना-विद्या-विचारः)', title_bn: '৩য় অধ্যায়: সাধনাধ্যায় (বিদ্যা, উপাসনা ও গতি)' },
-              { id: 'p1_4', title_sa: 'चतुर्थः अध्यायः — फलाध्यायः (मुक्ति-क्रममुक्ति-विचारः)', title_bn: '৪র্থ অধ্যায়: ফলাধ্যায় (জীবন্মুক্তি ও ব্রহ্মপ্রাপ্তি)' }
+              { id: 'p1_1', title_sa: 'समन्वयाध्यायः (१.१–१.४)', title_bn: 'প্রথম অধ্যায়: সমন্বয় (তত্ত্ববিচার)' },
+              { id: 'p1_2', title_sa: 'अविरोधध्यायः (२.१–२.४)', title_bn: 'দ্বিতীয় অধ্যায়: বিরোধপরিহার ও পরমতখণ্ডন' },
+              { id: 'p1_3', title_sa: 'साधनाध्यायः (३.१–३.४)', title_bn: 'তৃতীয় অধ্যায়: সাধনা ও উপাসনা' },
+              { id: 'p1_4', title_sa: 'फलाध्यायः (४.१–४.४)', title_bn: 'চতুর্থ অধ্যায়: ফল ও ব্রহ্মপ্রাপ্তি' }
             ]
           },
           {
-            id: 'p2', number: 2,
-            title_sa: 'श्रीमद्भगवद्गीता — अष्टादशाध्याय-दर्शनम्',
-            title_bn: 'শ্রীমদ্ভগবদ্গীতা (১৮ অধ্যায় ও প্রস্থানত্রয়-সমন্বয়)',
+            id: 'p2', number: 2, title_sa: 'श्रीमद्भगवद्गीता (अध्यायाः १–१८)', title_bn: 'শ্রীমদ্ভগবদ্গীতা (১৮ অধ্যায়, ৭০০ শ্লোক)',
             subunits: [
-              { id: 'p2_1', title_sa: 'कर्मयोग-षट्कम् (अध्यायाः १-६)', title_bn: 'কর্মযোগ ষটক (অধ্যায় ১-৬)' },
-              { id: 'p2_2', title_sa: 'भक्तियोग-षट्कम् (अध्यायाः ७-१२)', title_bn: 'ভক্তিযোগ ষটক (অধ্যায় ৭-১২)' },
-              { id: 'p2_3', title_sa: 'ज्ञानयोग-षट्कम् (अध्यायाः १३-१८)', title_bn: 'জ্ঞানযোগ ষটক (অধ্যায় ১৩-১৮)' }
+              { id: 'p2_1', title_sa: 'कर्मयोगः एवं ज्ञानयोगः (१–६)', title_bn: 'কর্মযোগ, সাংখ্যযোগ ও ধ্যানযোগ' },
+              { id: 'p2_2', title_sa: 'भक्तियोगः एवं विश्वरूपम् (७–१२)', title_bn: 'জ্ঞান-বিজ্ঞান, বিশ্বরূপ ও ভক্তিযোগ' },
+              { id: 'p2_3', title_sa: 'क्षेत्र-गुणत्रय-मोक्षसंन्यासः (१३–१८)', title_bn: 'ক্ষেত্রক্ষেত্রজ্ঞ, গুণত্রয়বিভাগ ও মোক্ষযোগ' }
             ]
           },
           {
-            id: 'p3', number: 3,
-            title_sa: 'दशोपनिषदः — प्रस्थानत्रय-श्रुतिप्रस्थानम्',
-            title_bn: 'প্রসিদ্ধ দশটি উপনিষদ (ঈশ থেকে শ্বেতাশ্বতর/মাণ্ডূক্য)',
+            id: 'p3', number: 3, title_sa: 'दशोपनिषदः (ईश-बृहदारण्यकपर्यन्तम्)', title_bn: 'প্রসিদ্ধ দশটি উপনিষদ (মন্ত্র বিচার)',
             subunits: [
-              { id: 'p3_1', title_sa: 'ईश, केन, कठ, प्रश्न, मुण्डक उपनिषदः', title_bn: 'প্রথম পঞ্চক: ঈশ, কেন, কঠ, প্রশ্ন, মুণ্ডক' },
-              { id: 'p3_2', title_sa: 'माण्डूक्य, तैत्तिरीय, ऐतरेय, छान्दोग्य, बृहदारण्यक उपनिषदः', title_bn: 'দ্বিতীয় পঞ্চক: মাণ্ডূক্য, তৈত্তিরীয়, ঐতরেয়, ছান্দোগ্য, বৃহদারণ্যক' }
+              { id: 'p3_1', title_sa: 'ईश, केन, कठ, प्रश्न, मुण्डक, माण्डूक्य', title_bn: 'প্রথম ছয়টি উপনিষদ' },
+              { id: 'p3_2', title_sa: 'तैत्तिरीय, ऐतरेय, छान्दोग्य, बृहदारण्यक', title_bn: 'পরবর্তী চারটি বৃহৎ উপনিষদ' }
             ]
           },
           {
-            id: 'p4', number: 4,
-            title_sa: 'दशवेदान्तदर्शनानि — अद्वैत-विशिष्टाद्वैत-द्वैत-प्रभृतयः',
-            title_bn: 'প্রসিদ্ধ দশটি বেদান্ত দর্শনের বিচার (১-৫)',
+            id: 'p4', number: 4, title_sa: 'प्रस्थानत्रयस्य मूल-पञ्च-वेदान्ताः', title_bn: 'প্রাচীন পাঁচ বেদান্ত দর্শন (অদ্বৈত, বিশিষ্টাদ্বৈত, দ্বৈত, দ্বৈতাদ্বৈত, শুদ্ধাদ্বৈত)',
             subunits: [
-              { id: 'p4_1', title_sa: 'अद्वैतवादः (शङ्करः), विशिष्टाद्वैतम् (रामानुजः), द्वैतम् (मध्वः)', title_bn: 'অদ্বৈত (শঙ্কর), বিশিষ্টাদ্বৈত (রামানুজ), দ্বৈত (মধ্ব)' },
-              { id: 'p4_2', title_sa: 'द्वैताद्वैतम् (निम्बार्कः), शुद्धाद्वैतम् (वल्लभः)', title_bn: 'দ্বৈতাদ্বৈত (নিম্বার্ক), শুদ্ধাদ্বৈত (বল্লভ)' }
+              { id: 'p4_1', title_sa: 'शांकर-रामानुज-मध्व-निम्बार्क-वल्लभमतानि', title_bn: 'পাঁচ আচার্যের ভাষ্যতুলনা' }
             ]
           },
           {
-            id: 'p5', number: 5,
-            title_sa: 'दशवेदान्तदर्शनानि — अचिन्त्यभेदाभेद-प्रभृतयः',
-            title_bn: 'প্রসিদ্ধ দশটি বেদান্ত দর্শনের বিচার (৬-১০)',
+            id: 'p5', number: 5, title_sa: 'अपर-पञ्च-वेदान्ताः (भेदाभेद-शैवाद्वैतादयः)', title_bn: 'পরবর্তী পাঁচ বেদান্ত দর্শন (অচিন্ত্যভেদাভেদ, ভেদাভেদ, শৈব বিশিষ্টাদ্বৈত, বীরশৈব, বিজ্ঞানামৃত)',
             subunits: [
-              { id: 'p5_1', title_sa: 'अचिन्त्यभेदाभेदः (चैतन्यः), भेदाभेदः (भास्करः), शिवाAdvaitam (श्रीकण्ठः)', title_bn: 'অচিন্ত্যভেদাভেদ (চৈতন্য), ভেদাভেদ (ভাস্কর), শৈব বিশিষ্টাদ্বৈত (শ্রীকণ্ঠ)' },
-              { id: 'p5_2', title_sa: 'वीरशैव-शक्तिविशिष्टाद्वैतम् (श्रीपतिः), शुद्धद्वैत-आचार्याः', title_bn: 'শক্তিবিশিষ্টাদ্বৈত (শ্রীপতি) ও দশমত-সমন্বয়' }
-            ]
-          },
-          {
-            id: 'p6', number: 6,
-            title_sa: 'प्रस्थानत्रय-दशवेदान्त-तुलनात्मक-विमर्शः',
-            title_bn: 'প্রস্থানত্রয়ের উপর দশ বেদান্তের তুলনামূলক বিচার',
-            subunits: [
-              { id: 'p6_1', title_sa: 'ब्रह्म-जीव-जगत्-मोक्ष-साधन-चतुष्टय-विचारः', title_bn: 'ব্রহ্ম, জীব, জগৎ, মায়া/শক্তি ও মোক্ষের তুলনা' }
+              { id: 'p5_1', title_sa: 'अचिन्त्यभेदाभेदः (चैतन्यः), भेदाभेदः (भास्करः), शिवाAdvaitam (श्रीकण्ठः)', title_bn: 'অচিন্ত্যভেদাভেদ, ভেদাভেদ, শৈব বিশিষ্টাদ্বৈত, বীরশৈব ও বিজ্ঞানামৃত' }
             ]
           }
         ],
         micro_topics: {
-          p1_1: ['अथातो ब्रह्मजिज्ञासा (१.१.१)', 'जन्माद्यस्य यतः (१.१.२)', 'शास्त्रयोनित्वात् (१.१.३)', 'तत्तु समन्वयात् (१.१.४)', 'आनन्दमयाधिकरणम्'],
-          p1_2: ['स्मृत्यनवकाशदोषः (साङ्ख्यखण्डनम्)', 'नासतोऽदृष्टत्वात् (असत्कार्यवादखण्डनम्)', 'उत्पत्त्यसम्भवात् (बौद्धमतखण्डनम्)', 'नैकास्मिन्नसम्भवात् (जैनमतखण्डनम्)'],
-          p1_3: ['शास्त्रदृष्ट्या उपदेशः', 'अङ्गावबद्धाः विद्याः', 'अपश्चात् (प्राणविद्या)', 'अक्षरं धियां (अक्षरविद्या)'],
-          p1_4: ['आवृत्तिरसकृदुपदेशात्', 'अनावृत्तिः शब्दात् (४.४.२२)', 'जगद्व्यापारवर्जम् (४.४.१७)'],
-          p2_1: ['अर्जुनविषादयोगः', 'साङ्ख्ययोगः (स्थितप्रज्ञः)', 'कर्मयोगः', 'ध्यानयोगः (६)'],
-          p2_2: ['ज्ञानविज्ञानयोगः', 'अक्षरब्रह्मयोगः', 'राजविद्याराजगुह्ययोगः', 'भक्तियोगः (१२)'],
-          p2_3: ['क्षेत्रक्षेत्रज्ञविभागयोगः', 'गुणत्रयविभागयोगः', 'पुरुषोत्तमयोगः', 'मोक्षसंन्यासयोगः (१८)'],
-          p3_1: ['ईशोपनिषत् (विद्या-अविद्या)', 'केनोपनिषत् (यक्षोपाख्यानम्)', 'कठोपनिषत् (नचिकेता-यमसंवादः)', 'प्रश्नोपनिषत् (षट् प्रश्नाः)', 'मुण्डकोपनिषत् (परा-अपरा विद्या)'],
-          p3_2: ['माण्डूक्योपनिषत् (चतुष्पाद आत्मा)', 'तैत्तिरीयोपनिषत् (पञ्चकोशः)', 'ऐतरेयोपनिषत् (प्रज्ञानं ब्रह्म)', 'छान्दोग्योपनिषत् (तत्त्वमसि)', 'बृहदारण्यकोपनिषत् (अहं ब्रह्मास्मि)'],
-          p4_1: ['अद्वैतवादः — शङ्कराचार्यः', 'विशिष्टाद्वैतम् — रामानुजाचार्यः', 'द्वैतवादः — मध्वाचार्यः'],
-          p4_2: ['द्वैताद्वैतम् / भेदाभेदः — निम्बार्काचार्यः', 'शुद्धाद्वैतम् — वल्लभाचार्यः'],
-          p5_1: ['अचिन्त्यभेदाभेदः — श्रीचैतन्यः / बलदेव विद्याभूषणः', 'औपाधिक भेदाभेदः — भास्कराचार्यः', 'शिवाAdvaitam / शैवविशिष्टाद्वैतम् — श्रीकण्ठः'],
-          p5_2: ['शक्तिविशिष्टाद्वैतम् — श्रीपतिपण्डितः', 'दशवेदान्त-आचार्य-भाष्य-सूची'],
-          p6_1: ['कार्यकारणवादः (विवर्त-परिणाम-आरम्भ)', 'साधन-विमर्शः (ज्ञान-भक्ति-কর্ম)', 'मुक्ति-स्वरूपम् (जीवन्मुक्ति-विदेह-सायुज्य)']
-        },
-        study_plan_template: {
-          steps_per_micro_topic: [
-            'মূল সূত্র / শ্লোক / মন্ত্র ও আচার্য-ভাষ্যের তাৎপর্য অনুধাবন',
-            'দশ বেদান্ত দর্শনের মধ্যে তাত্ত্বিক পার্থক্য ও সমন্বয় যাচাই',
-            'পরীক্ষা-উপযোগী ভ্রম-নিরোধ (Exam Traps) স্মরণ',
-            'অন্তত ৫টি NTA-মানের MCQ বা অভিকথন-তর্ক অনুশীলন'
-          ]
+          p1_1: ['অথাথো ব্রহ্মজিজ্ঞাসা (১.১.১)', 'জন্মাদ্যস্য যতঃ (১.১.২)', 'শাস্ত্রযোনিত্বাৎ (১.১.৩)', 'তত্ত্বন্ সমন্বয়াৎ (১.১.৪)'],
+          p1_2: ['স্মৃত্যনবকাশদোষপ্রসঙ্গঃ (২.১.১)', 'ন বিলক্ষণত্বাৎ (২.১.৪)', 'আরম্ভণশব্দাদিভ্যঃ (২.১.১৪)', 'অসত্যত্ব-বিচারঃ'],
+          p1_3: ['তদন্তরপ্রতিপত্তৌ (৩.১.১)', 'আনন্দময়োভ্যাসাৎ (৩.৩.১১)', 'পুরুষার্থতা-বিচারঃ'],
+          p1_4: ['আবৃত্তিরসকৃদুপদেশাৎ (৪.১.১)', 'অবিভাগেন দৃষ্টত্বাৎ (৪.২.১৬)', 'অনাবৃত্তিঃ শব্দাৎ (৪.৪.২২)'],
+          p2_1: ['স্থিতপ্রজ্ঞলক্ষণম্ (২.৫৪–৭২)', 'কর্মণ্যেবাধিকারস্তে (২.৪৭)', 'ধ্যানযোগ ও আত্মসংযম (৬)'],
+          p2_2: ['পরাবরা প্রকৃতিঃ (৭)', 'অক্ষরব্রহ্মযোগঃ (৮)', 'রাজবিদ্যা রাজগুহ্যম্ (৯)', 'ভক্তিযোগ (১২)'],
+          p2_3: ['ক্ষেত্র-ক্ষেত্রজ্ঞ (১৩)', 'গুণত্রয়বিভাগযোগঃ (১৪)', 'পুরুষোত্তমযোগঃ (১৫)', 'সর্বধর্মান্ পরিত্যজ্য (১৮.৬৬)'],
+          p3_1: ['ঈশাবাস্যমিদং সর্বম্ (ঈশ ১)', 'কেনেষিতং পততি (কেন ১.১)', 'নচিকেতা-যম সংবাদ (কঠ)', 'ওমিত্যেকাক্ষরং ব্রহ্ম (মাণ্ডূক্য)'],
+          p3_2: ['সত্যং জ্ঞানমনন্তং ব্রহ্ম (তৈত্তিরীয় ২.১)', 'তত্ত্বমসি (ছান্দোগ্য ৬.৮.৭)', 'অহং ব্রহ্মাস্মি (বৃহদারণ্যক ১.৪.১০)'],
+          p4_1: ['বিবর্তবাদ বনাম পরিণামবাদ', 'সগুণ বনাম নির্গুণ ব্রহ্ম', 'জীবের স্বরূপ ও মুক্তি'],
+          p5_1: ['অচিন্ত্য শক্তি ও লীলাবাদ', 'শ্রীকণ্ঠ ও শ্রীপতি ভাষ্য', 'বিজ্ঞানভিক্ষুর অবিরোধ বিচার']
         },
         starter_notes: {
           p1_1: {
-            title: 'ब्रह्मसूत्रम् (१.१.१-१.१.४) — चतुःसूत्री ও সমন্বয়-বিচার',
-            context: 'প্রস্থানত্রয়ের ন্যায়প্রস্থান হলো বাদরায়ণ ব্যাস প্রণীত ব্রহ্মসূত্র। এর প্রথম অধ্যায়ের প্রথম চারটি সূত্রকে "চতুःসূত্রী" বলা হয়। শঙ্করের মতে ১.১.৪ সূত্রে "তৎ তু সমন্বয়াৎ" দ্বারা সকল বেদান্ত বাক্য নির্গুণ ব্রহ্মে সমন্বিত; অন্যদিকে রামানুজ, মধ্ব ও বল্লভ নিজ নিজ তত্ত্বানুসারে সগুণ/পরম পুরুষে সমন্বয় দেখান।',
+            title: 'ब्रह्मसूत्रम् — প্রস্থানত্রয়ের ন্যায়-প্রস্থান',
+            context: 'বাদরায়ণ ব্যাস প্রণীত ব্রহ্মসূত্র চার অধ্যায়ে বিভক্ত। দশটি বেদান্ত দর্শনই নিজ নিজ ভাষ্যে এই সূত্রগুলোর ব্যাখ্যা দিয়ে প্রমাণ করে যে উপনিষদের মূল তাৎপর্য তাদেরই সিদ্ধান্তের অনুকূল।',
             key_quotes: [
-              { quote: 'अथातो ब्रह्मजिज्ञासा।', source: 'ब्रह्मसूत्रम् १.१.१', meaning: 'অতএব (সাধনচতুষ্টয়ের পর) ব্রহ্মজিজ্ঞাসা কর্তব্য।' },
-              { quote: 'जन्माद्यस्य यतः।', source: 'ब्रह्मसूत्रम् १.१.२', meaning: 'যাহা হইতে এই জগতের জন্ম, স্থিতি ও লয় হয়, তাহাই ব্রহ্ম।' },
-              { quote: 'तत्तु समन्वयात्।', source: 'ब्रह्मसूत्रम् १.१.४', meaning: 'শাস্ত্রের সমন্বয়বশত ব্রহ্মই একমাত্র জ্ঞেয়।' }
+              { quote: 'अथातो ब्रह्मजिज्ञासा।', source: 'ব্রহ্মসূত্র ১.১.১', meaning: 'অতএব ব্রহ্মকে জানার জিজ্ঞাসা কর্তব্য।' },
+              { quote: 'जन्माद्यस्य यतः।', source: 'ব্রহ্মসূত্র ১.১.২', meaning: 'যাহা হইতে এই জগতের জন্ম, স্থিতি ও লয় হয়, তাহাই ব্রহ্ম।' }
             ],
             comparative_table: {
-              headers: ['দর্শনের নাম', 'আচার্য', 'ভাষ্য', 'ব্রহ্ম-স্বরূপ'],
+              headers: ['দর্শন', 'আচার্য', 'ব্রহ্মস্বরূপ', 'জগৎ-তত্ত্ব'],
               rows: [
-                ['অদ্বৈত বেদান্ত', 'আদি শঙ্করাচার্য', 'শারীরক / শাঙ্কর ভাষ্য', 'নির্গুণ, নির্বিশেষ সচ্চিদানন্দ'],
-                ['বিশিষ্টাদ্বৈত', 'রামানুজাচার্য', 'শ্রীভাষ্য', 'সবিশেষ নারায়ণ (চিৎ-অচিৎ বিশিষ্ট)'],
-                ['দ্বৈত বেদান্ত', 'মধ্বাচার্য', 'পূর্ণপ্রজ্ঞ ভাষ্য', 'স্বতন্ত্র বিষ্ণু; জীব-জগৎ পরতন্ত্র']
+                ['অদ্বৈত', 'শঙ্কর', 'নির্গুণ চিৎ-স্বরূপ', 'মিথ্যা / বিবৰ্ত'],
+                ['বিশিষ্টাদ্বৈত', 'রামানুজ', 'সগুণ নারায়ণ (শরীরী)', 'সত্য / প্রকার'],
+                ['দ্বৈত', 'মধ্ব', 'স্বতন্ত্র বিষ্ণু', 'সত্য (পঞ্চভেদ)']
               ]
             },
             exam_traps: [
-              'ব্রহ্মসূত্রের প্রথম সূত্র "অথাतो ব্রহ্মজিজ্ঞাসা"-তে "অতঃ" শব্দের অর্থ শঙ্করের মতে সাধনচতুষ্টয়সম্পত্তি, মধ্বের মতে বেদাধ্যয়ন ও বিষ্ণুপ্রসাদ।',
-              'চতুःসূত্রীর ৪র্থ সূত্র "তৎ তু সমন্বয়াৎ" (১.१.४)—অনেকে ভুল করে ১.१.२ মনে করেন।'
-            ]
-          },
-          p4_1: {
-            title: 'दशवेदान्तदर्शनानि — অদ্বৈত, বিশিষ্টাদ্বৈত ও দ্বৈত বিচার',
-            context: 'প্রস্থানত্রয়ের ব্যাখ্যাকে কেন্দ্র করে ভারতীয় দর্শনে দশটি প্রধান বেদান্ত মতবাদ বিকশিত হয়েছে। শঙ্করের অদ্বৈত যেখানে মায়াবাদের মাধ্যমে অদ্বয় ব্রহ্ম প্রতিষ্ঠা করে, সেখানে রামানুজের বিশিষ্টাদ্বৈত শরীর-শরীরী ভাবে চিৎ-অচিৎকে ব্রহ্মের বিশেষণ বলে এবং মধ্বের দ্বৈত পঞ্চভেদ স্বীকার করে।',
-            key_quotes: [
-              { quote: 'ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः।', source: 'अद्वैतपरम्परा', meaning: 'ব্রহ্মই সত্য, জগৎ ব্যবহারিক স্তরে মিথ্যা, জীব ব্রহ্ম ভিন্ন নয়।' },
-              { quote: 'हरिः सर्वोत्तमः।', source: 'द्वैतवेदान्तः', meaning: 'শ্রীহরিই সর্বাপেক্ষা উত্তম ও স্বাধীন তত্ত্ব।' }
-            ],
-            comparative_table: {
-              headers: ['মতবাদ', 'আচার্য', 'কার্যকারণবাদ', 'মুক্তির স্বরূপ'],
-              rows: [
-                ['অদ্বৈত', 'শঙ্কর', 'বিবর্তবাদ', 'স্বরূপে অবস্থান / কৈবল্য'],
-                ['বিশিষ্টাদ্বৈত', 'রামানুজ', 'সৎকার্য পরিণামবাদ', 'বৈকুণ্ঠপ্রাপ্তি ও সেবা'],
-                ['দ্বৈত', 'মধ্ব', 'আরম্ভ/পরিণাম-সমন্বয়', 'আনন্দতারতম্যসহ বিষ্ণুলোক']
-              ]
-            },
-            exam_traps: [
-              'শ্রীভাষ্য রচয়িতা রামানুজাচার্য; পূর্ণপ্রজ্ঞ ভাষ্য রচয়িতা মধ্বাচার্য।'
+              'ব্রহ্মসূত্রে মোট ৪ অধ্যায় ও ১৬ পাদ আছে; ভাষ্যভেদে সূত্রসংখ্যা সামান্য ভিন্ন হতে পারে (সাধারণত ৫৫৫ ধরা হয়)।',
+              'অদ্বৈত মতে "জন্মাদ্যস্য যতঃ" তটস্থ লক্ষণ; বিশিষ্টাদ্বৈত ও দ্বৈতে এটি স্বরূপ-সম্বন্ধযুক্ত লক্ষণ।'
             ]
           }
         },
         starter_mcqs: [
           {
-            id: 'st_ved_1',
+            id: 'st_p1',
             unit_id: 'p1',
             subunit_id: 'p1_1',
-            micro_topic: 'अथातो ब्रह्मजिज्ञासा (१.१.१)',
+            micro_topic: 'অথাথো ব্রহ্মজিজ্ঞাসা (১.১.১)',
             type: 'सुमेलनम् (Match List)',
             difficulty: 'JRF',
-            question_sanskrit: 'अधोलिखितं सूचीद्वयं सम्यक् सुमेलयित्वा समुचितं विकल्पं चिनुत (वेदान्तभाष्यकाराः)—',
+            question_sanskrit: 'अधोलिखितं सूचीद्वयं सम्यक् सुमेलयित्वा समुचितं विकल्पं चिनुत —',
             list_or_statements: [
-              'सूची-I (आचार्यः) | सूची-II (भाष्यम् / मतम्)',
+              'सूची-I (आचार्यः) | सूची-II (ब्रह्मसूत्रभाष्यम्)',
               'A. शङ्कराचार्यः | I. श्रीभाष्यम्',
               'B. रामानुजाचार्यः | II. पूर्णप्रज्ञभाष्यम्',
-              'C. मध्वाचार्यः | III. अण्वभाष्यम् (गोविन्दभाष्यम्)',
-              'D. बलदेवविद्याभूषणः | IV. शारीरकभाष्यम्'
+              'C. मध्वाचार्यः | III. शांकरभाष्यम्',
+              'D. निम्बार्काचार्यः | IV. वेदान्तपारिजातसौ नभ'
             ],
             options: {
-              A: 'A-IV, B-I, C-II, D-III',
-              B: 'A-I, B-IV, C-III, D-II',
-              C: 'A-IV, B-II, C-I, D-III',
-              D: 'A-II, B-I, C-IV, D-III'
+              A: 'A-III, B-I, C-II, D-IV',
+              B: 'A-I, B-III, C-IV, D-II',
+              C: 'A-II, B-IV, C-I, D-III',
+              D: 'A-IV, B-II, C-III, D-I'
             },
             correct_option: 'A',
             source_reference: 'प्रस्थानत्रय-भाष्यपरम्परा',
-            explanation_bengali: 'শঙ্করের ভাষ্য শারীরক/শাঙ্কর ভাষ্য (A-IV), রামানুজের শ্রীভাষ্য (B-I), মধ্বের পূর্ণপ্রজ্ঞ ভাষ্য (C-II) এবং বলদেব বিদ্যাভূষণের গোবিন্দভাষ্য/অণ্বভাষ্য (D-III)।',
+            explanation_bengali: 'শঙ্করাচার্যের ভাষ্য শাঁকরভাষ্য, রামানুজাচার্যের শ্রীভাষ্য, মধ্বাচার্যের পূর্ণপ্রজ্ঞভাষ্য এবং নিম্বার্কাচার্যের বেদান্তপারিজাতসৌরভ।',
             concept_tag: 'vedanta_bhashya_match'
-          },
-          {
-            id: 'st_ved_2',
-            unit_id: 'p2',
-            subunit_id: 'p2_1',
-            micro_topic: 'साङ्ख्ययोगः (स्थितप्रज्ञः)',
-            type: 'अभिकथन-तर्क (Assertion & Reason)',
-            difficulty: 'JRF',
-            question_sanskrit: 'अधोलिखिते द्वे वाक्ये पठित्वा समुचितम् उत्तरं निर्धारयत—',
-            list_or_statements: [
-              'अभिकथनम् (A): गीतायां प्रस्थानत्रयस्य समन्वयः दृश्यते।',
-              'तर्कः (R): गीता उपनिषदां सारभूता सती ब्रह्मसूत्रस्य सूत्रार्थं व्यवहारतः स्पष्टीकरोति।'
-            ],
-            options: {
-              A: '(A) तथा (R) उभौ सत्यौ स्तः, तथा (R) इति (A) इत्यस्य समीचीनं व्याख्यानम् अस्ति।',
-              B: '(A) तथा (R) उभौ सत्यौ स्तः, किन्तु (R) इति (A) इत्यस्य समीचीनं व्याख्यानं नास्ति।',
-              C: '(A) सत्यम् अस्ति, किन्तु (R) असत्यम् अस्ति।',
-              D: '(A) असत्यम् अस्ति, किन्तु (R) सत्यम् अस्ति।'
-            },
-            correct_option: 'A',
-            source_reference: 'श्रीमद्भगवद्गीता / प्रस्थानत्रयी',
-            explanation_bengali: 'উপনিষদ্ (শ্রুতি), ব্রহ্মসূত্র (ন্যায়) ও গীতা (স্মৃতি)—এই তিনের সমন্বয়ে প্রস্থানত্রয়। গীতা উপনিষদের সার সংকলন করে, তাই (A) ও (R) উভয়ই সত্য।',
-            concept_tag: 'prasthanatraya_gita_ar'
           }
         ]
       };
 
-      const STORAGE_STATE_DEFAULT = {
+      const I18N = {
+        bn: { prefs: 'পছন্দ', syllabus_tree: 'প্রস্থানত্রয় ও দশ দর্শন (৫ পর্ব)', deep_study_title: 'गहन अध्ययन / গভীর পাঠ, সূক্ষ্ম একক বিচার ও দশ দর্শন', tabs: { study: 'গভীর পাঠ', mcq: 'অফুরন্ত MCQ', cbt: 'NTA মক টেস্ট', analytics: 'অ্যানালিটিক্স' }, langBtn: 'संस्कृतम्' },
+        sa: { prefs: 'व्यवस्था', syllabus_tree: 'प्रस्थानत्रयम् दशवेदान्ताश्च', deep_study_title: 'गहनम् अध्ययनं दशदर्शनविचारश्च', tabs: { study: 'गहनपाठः', mcq: 'अनन्त-प्रश्नाः', cbt: 'NTA परीक्षा', analytics: 'विश्लेषणम्' }, langBtn: 'বাংলা' }
+      };
+
+      let state = {
         lang: 'bn',
         theme: 'light',
         activeTab: 'study',
@@ -605,47 +592,28 @@
         microProgress: {},
         notesCache: {},
         granularCache: {},
-        granularSelection: {
-          text: 'brahmasutra',
-          chapter: 1,
-          pada: 1,
-          item: 1,
-          schoolFilter: 'ALL'
-        },
+        granularSelection: { text: 'brahmasutra', adhyaya: 1, pada: 1, upanishad: 'isha', item: 1 },
+        schoolFilter: 'ALL',
         generatedMcqs: [],
         bookmarks: [],
         recentConcepts: [],
         stats: { totalAttempted: 0, totalCorrect: 0, subunitStats: {} }
       };
 
-      let state = { ...STORAGE_STATE_DEFAULT };
       let isRequestBusy = false;
       let lastRequestAt = 0;
       const COOLDOWN_MS = 900;
 
-      let cbt = {
-        active: false,
-        questions: [],
-        currentIndex: 0,
-        answers: {},
-        status: {},
-        negativeMarking: false,
-        secondsLeft: 0,
-        timerId: null
-      };
+      let cbt = { active: false, questions: [], currentIndex: 0, answers: {}, status: {}, negativeMarking: false, secondsLeft: 0, timerId: null };
 
       const $ = (id) => document.getElementById(id);
 
       function escapeHtml(str) {
         if (str === null || str === undefined) return '';
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      function showToast(msg, duration = 3800) {
+      function showToast(msg, duration = 3600) {
         const box = $('toastBox');
         if (!box) return;
         box.textContent = msg;
@@ -692,10 +660,13 @@
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
           if (saved) {
             state = {
-              ...STORAGE_STATE_DEFAULT,
+              ...state,
               ...saved,
+              granularSelection: { ...state.granularSelection, ...(saved.granularSelection || {}) },
               microProgress: { ...(saved.microProgress || {}) },
-              stats: { ...STORAGE_STATE_DEFAULT.stats, ...(saved.stats || {}) }
+              notesCache: { ...(saved.notesCache || {}) },
+              granularCache: { ...(saved.granularCache || {}) },
+              stats: { ...state.stats, ...(saved.stats || {}) }
             };
           }
         } catch (e) {
@@ -735,16 +706,21 @@
       function updateHeaderBadges() {
         if ($('sidebarSolvedBadge')) $('sidebarSolvedBadge').textContent = `${state.stats.totalAttempted} প্রশ্ন`;
         if ($('memoryBufferBadge')) $('memoryBufferBadge').textContent = `মেমোরি বাফার: ${state.recentConcepts.length}টি টপিক সংরক্ষিত`;
+        if ($('granularCacheBadge')) $('granularCacheBadge').textContent = `${Object.keys(state.granularCache).length}টি একক সংরক্ষিত`;
       }
 
       async function checkServiceHealth() {
         const dot = $('serviceStatusDot');
         const txt = $('serviceStatusText');
         const baseUrl = WORKER_PROXY_URL.replace(/\/+$/, '');
-        if (!baseUrl) return;
+        if (!baseUrl) {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          if (txt) txt.textContent = 'অফলাইন মোড';
+          return;
+        }
         try {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 4000);
+          const timer = setTimeout(() => controller.abort(), 5000);
           const res = await fetch(`${baseUrl}/health`, { method: 'GET', signal: controller.signal });
           clearTimeout(timer);
           const data = await res.json().catch(() => ({}));
@@ -753,8 +729,33 @@
             if (txt) txt.textContent = 'AI লাইভ';
           }
         } catch {
-          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-          if (txt) txt.textContent = 'অফলাইন/প্রস্তুত';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          if (txt) txt.textContent = 'AI প্রস্তুত';
+        }
+      }
+
+      async function callGeminiAPI(promptText, expectJson = true) {
+        const baseUrl = WORKER_PROXY_URL.replace(/\/+$/, '');
+        if (!baseUrl) throw new Error('সার্ভার প্রক্সি কনফিগার করা নেই।');
+        if (isRequestBusy) throw new Error('আগের রিকোয়েস্টটি চলছে। অনুগ্রহ করে অপেক্ষা করুন।');
+        const elapsed = Date.now() - lastRequestAt;
+        if (elapsed < COOLDOWN_MS) throw new Error(`অনুগ্রহ করে ${Math.ceil((COOLDOWN_MS - elapsed) / 1000)} সেকেন্ড অপেক্ষা করুন।`);
+
+        lastRequestAt = Date.now();
+        isRequestBusy = true;
+        try {
+          const res = await fetch(`${baseUrl}/api/gemini`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: promptText, expectJson, temperature: 0.72 })
+          });
+          const rawBody = await res.text();
+          let data = {};
+          try { data = JSON.parse(rawBody); } catch { throw new Error(`সার্ভার থেকে অপ্রত্যাশিত উত্তর এসেছে (HTTP ${res.status})।`); }
+          if (!res.ok || !data.ok) throw new Error(data.error || `AI সার্ভিস ত্রুটি (HTTP ${res.status})।`);
+          return data.data;
+        } finally {
+          isRequestBusy = false;
         }
       }
 
@@ -766,22 +767,254 @@
         return { unit, subunit, microTopic };
       }
 
+      function getNoteCacheKey(subunitId, microTopic) {
+        return microTopic ? `${subunitId}__${microTopic}` : subunitId;
+      }
+
+      // ==================== GRANULAR PRASTHANATRAYA ====================
+      function getGranularMaxItem(sel = state.granularSelection) {
+        if (sel.text === 'brahmasutra') {
+          return BRAHMASUTRA_PADA_COUNTS[sel.adhyaya]?.[sel.pada] || 20;
+        }
+        if (sel.text === 'gita') {
+          return GITA_CHAPTER_COUNTS[sel.adhyaya] || 40;
+        }
+        const up = UPANISHAD_MANTRAS.find((u) => u.id === sel.upanishad) || UPANISHAD_MANTRAS[0];
+        return up.count;
+      }
+
+      function getGranularKey(sel = state.granularSelection) {
+        if (sel.text === 'brahmasutra') return `bs_${sel.adhyaya}_${sel.pada}_${sel.item}`;
+        if (sel.text === 'gita') return `gita_${sel.adhyaya}_${sel.item}`;
+        return `upa_${sel.upanishad}_${sel.item}`;
+      }
+
+      function getGranularMeta(sel = state.granularSelection) {
+        const key = getGranularKey(sel);
+        const bank = EXACT_TEXT_BANK[key];
+
+        if (sel.text === 'brahmasutra') {
+          const ref = `ব্রহ্মসূত্র ${sel.adhyaya}.${sel.pada}.${sel.item}`;
+          return {
+            ref,
+            heading_sa: bank?.heading_sa || `ब्रह्मसूत्रम् ${sel.adhyaya}.${sel.pada}.${sel.item}`,
+            heading_bn: bank?.heading_bn || `${ref} — সূত্রবিচার`,
+            sanskrit_unit: `अध्यायः ${sel.adhyaya}, पादः ${sel.pada}, सूत्रम् ${sel.item}`,
+            original_sa: bank?.original_sa || `ब्रह्मसूत्र-पाठः (${sel.adhyaya}.${sel.pada}.${sel.item}) — मूलसूत्रम्`,
+            translation_bn: bank?.translation_bn || `ব্রহ্মসূত্রের ${sel.adhyaya} অধ্যায়, ${sel.pada} পাদের ${sel.item} নম্বর সূত্রের দশ-দর্শন বিচার।`,
+            label: `${sel.item} নং সূত্র`
+          };
+        }
+        if (sel.text === 'gita') {
+          const ref = `শ্রীমদ্ভগবদ্গীতা ${sel.adhyaya}.${sel.item}`;
+          return {
+            ref,
+            heading_sa: bank?.heading_sa || `श्रीमद्भगवद्गीता ${sel.adhyaya}.${sel.item}`,
+            heading_bn: bank?.heading_bn || `${ref} — শ্লোকবিচার`,
+            sanskrit_unit: `अध्यायः ${sel.adhyaya}, श्लोकः ${sel.item}`,
+            original_sa: bank?.original_sa || `श्रीमद्भगवद्गीता ${sel.adhyaya}.${sel.item} — मूलश्लोकः`,
+            translation_bn: bank?.translation_bn || `গীতার ${sel.adhyaya} অধ্যায়ের ${sel.item} নম্বর শ্লোকের দশ-দর্শন বিচার।`,
+            label: `${sel.item} নং শ্লোক`
+          };
+        }
+        const up = UPANISHAD_MANTRAS.find((u) => u.id === sel.upanishad) || UPANISHAD_MANTRAS[0];
+        const ref = `${up.name_bn} — মন্ত্র ${sel.item}`;
+        return {
+          ref,
+          heading_sa: bank?.heading_sa || `${up.name_bn} — मन्त्रः ${sel.item}`,
+          heading_bn: bank?.heading_bn || `${ref} — মন্ত্রবিচার`,
+          sanskrit_unit: `${up.name_bn}, मन्त्रः ${sel.item}`,
+          original_sa: bank?.original_sa || `${up.name_bn} (${sel.item}) — मूलमन्त्रः`,
+          translation_bn: bank?.translation_bn || `${up.name_bn}-এর ${sel.item} নম্বর মন্ত্রের দশ-দর্শন বিচার।`,
+          label: `${sel.item} নং মন্ত্র`
+        };
+      }
+
+      function buildLocalTenSchoolAnalysis(sel = state.granularSelection) {
+        const meta = getGranularMeta(sel);
+        const readings = TEN_VEDANTA_SCHOOLS.map((sc) => ({
+          school_id: sc.id,
+          school_name: sc.name_bn,
+          acharya: sc.acharya,
+          bhashya: sc.bhashya,
+          interpretation: `${meta.heading_bn} ("${meta.original_sa}") — ${sc.name_bn} মতে ${sc.acharya} (${sc.bhashya}) এই এককটিকে নিজস্ব তত্ত্বকাঠামো অনুযায়ী ব্যাখ্যা করেছেন। সম্পূর্ণ ভাষ্য-নির্ভর AI বিচার পেতে উপরে "এই এককের দশ-দর্শন বিচার তৈরি করুন (AI)" চাপুন।`,
+          emphasis: `${sc.acharya}-এর ভাষ্যগত অবস্থান`
+        }));
+        return {
+          reference: meta.ref,
+          heading_sa: meta.heading_sa,
+          heading_bn: meta.heading_bn,
+          sanskrit_unit: meta.sanskrit_unit,
+          original_sa: meta.original_sa,
+          translation_bn: meta.translation_bn,
+          summary_bn: `${meta.heading_bn}-এর উপর প্রসিদ্ধ দশটি বেদান্ত দর্শনের তুলনামূলক কাঠামো নিচে দেওয়া হলো।`,
+          readings
+        };
+      }
+
+      function populateGranularSelectors() {
+        const sel = state.granularSelection;
+        const textEl = $('granTextSelect');
+        const groupWrap = $('granGroupWrap');
+        const subGroupWrap = $('granSubGroupWrap');
+        const groupLabel = $('granGroupLabel');
+        const groupEl = $('granGroupSelect');
+        const subGroupEl = $('granSubGroupSelect');
+        const itemLabel = $('granItemLabel');
+        const itemEl = $('granItemSelect');
+        const jumpInput = $('granItemJumpInput');
+        const filterEl = $('granSchoolFilter');
+
+        if (!textEl || !groupEl || !subGroupEl || !itemEl) return;
+        textEl.value = sel.text;
+
+        if (filterEl && filterEl.options.length === 1) {
+          TEN_VEDANTA_SCHOOLS.forEach((sc) => {
+            const opt = document.createElement('option');
+            opt.value = sc.id;
+            opt.textContent = `${sc.name_bn} (${sc.acharya})`;
+            filterEl.appendChild(opt);
+          });
+        }
+        if (filterEl) filterEl.value = state.schoolFilter || 'ALL';
+
+        if (sel.text === 'brahmasutra') {
+          groupWrap?.classList.remove('hidden');
+          subGroupWrap?.classList.remove('hidden');
+          if (groupLabel) groupLabel.textContent = 'অধ্যায় (১–৪)';
+          groupEl.innerHTML = [1, 2, 3, 4].map((n) => `<option value="${n}">অধ্যায় ${n}</option>`).join('');
+          groupEl.value = String(sel.adhyaya);
+
+          subGroupEl.innerHTML = [1, 2, 3, 4].map((n) => `<option value="${n}">পাদ ${n}</option>`).join('');
+          subGroupEl.value = String(sel.pada);
+          if (itemLabel) itemLabel.textContent = 'সূত্রসংখ্যা';
+        } else if (sel.text === 'gita') {
+          groupWrap?.classList.remove('hidden');
+          subGroupWrap?.classList.add('hidden');
+          if (groupLabel) groupLabel.textContent = 'অধ্যায় (১–১৮)';
+          groupEl.innerHTML = Array.from({ length: 18 }, (_, i) => i + 1).map((n) => `<option value="${n}">অধ্যায় ${n} (${GITA_CHAPTER_COUNTS[n]} শ্লোক)</option>`).join('');
+          groupEl.value = String(sel.adhyaya);
+          if (itemLabel) itemLabel.textContent = 'শ্লোকসংখ্যা';
+        } else {
+          groupWrap?.classList.add('hidden');
+          subGroupWrap?.classList.remove('hidden');
+          subGroupEl.innerHTML = UPANISHAD_MANTRAS.map((u) => `<option value="${u.id}">${escapeHtml(u.name_bn)} (${u.count})</option>`).join('');
+          subGroupEl.value = sel.upanishad;
+          if (itemLabel) itemLabel.textContent = 'মন্ত্রসংখ্যা';
+        }
+
+        const maxItem = getGranularMaxItem(sel);
+        if (sel.item > maxItem) sel.item = 1;
+        itemEl.innerHTML = Array.from({ length: maxItem }, (_, i) => i + 1).map((n) => `<option value="${n}">${n}</option>`).join('');
+        itemEl.value = String(sel.item);
+
+        if (jumpInput) {
+          jumpInput.max = String(maxItem);
+          jumpInput.value = String(sel.item);
+        }
+      }
+
+      function renderGranularSection() {
+        const container = $('granularAnalysisContainer');
+        if (!container) return;
+        const sel = state.granularSelection;
+        const meta = getGranularMeta(sel);
+        const key = getGranularKey(sel);
+        const cached = state.granularCache[key];
+        const data = cached ? { ...buildLocalTenSchoolAnalysis(sel), ...cached } : buildLocalTenSchoolAnalysis(sel);
+        const isCached = Boolean(cached);
+
+        const filter = state.schoolFilter || 'ALL';
+        const readings = (data.readings || []).filter((r) => filter === 'ALL' || r.school_id === filter);
+
+        const displayHeadingSa = data.heading_sa || meta.heading_sa;
+        const displayHeadingBn = data.heading_bn || meta.heading_bn;
+        const displayOriginalSa = data.original_sa || meta.original_sa;
+        const displayTranslationBn = data.translation_bn || meta.translation_bn;
+
+        container.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3.5">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+              <div class="space-y-1">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-saffron-700 dark:text-amber-400">${escapeHtml(displayHeadingBn)}</div>
+                <h5 class="font-bold text-base sm:text-lg sanskrit-text text-slate-900 dark:text-white">${escapeHtml(displayHeadingSa)}</h5>
+              </div>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${isCached ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'}">${isCached ? 'AI বিচার সংরক্ষিত' : 'স্থানীয় কাঠামো'}</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border-l-4 border-saffron-500 space-y-1.5">
+              <div class="text-[11px] font-bold text-saffron-700 dark:text-amber-300">মূল পাঠ (সূত্র / শ্লোক / মন্ত্র)</div>
+              <p class="sanskrit-text font-semibold text-base sm:text-lg text-slate-900 dark:text-amber-100">${escapeHtml(displayOriginalSa)}</p>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">${escapeHtml(displayTranslationBn)}</p>
+            </div>
+
+            <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(data.summary_bn)}</p>
+            <div class="grid md:grid-cols-2 gap-2.5">
+              ${readings.map((r) => `
+                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs text-slate-900 dark:text-white">${escapeHtml(r.school_name)}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(r.acharya)}</span>
+                  </div>
+                  <div class="text-[11px] text-saffron-700 dark:text-amber-300 font-semibold">${escapeHtml(r.bhashya)}</div>
+                  <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">${escapeHtml(r.interpretation)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      }
+
+      async function generateGranularTenSchoolAI() {
+        const sel = state.granularSelection;
+        const meta = getGranularMeta(sel);
+        const key = getGranularKey(sel);
+        const btn = $('btnGenerateGranularAI');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ দশ-দর্শন বিচার তৈরি হচ্ছে...'; }
+
+        const prompt = `
+You are an authority on Prasthanatraya and all 10 Vedanta schools.
+Analyze strictly this single unit: ${meta.heading_sa} (${meta.heading_bn}).
+Return ONLY a valid JSON object:
+{
+  "reference": "${meta.ref}",
+  "heading_sa": "${meta.heading_sa}",
+  "heading_bn": "${meta.heading_bn}",
+  "sanskrit_unit": "${meta.sanskrit_unit}",
+  "original_sa": "Exact complete Sanskrit sutra/shloka/mantra text in Devanagari",
+  "translation_bn": "Accurate Bengali meaning/translation of the exact text",
+  "summary_bn": "Concise Bengali summary of this exact unit.",
+  "readings": [
+    { "school_id": "advaita", "school_name": "অদ্বৈত বেদান্ত", "acharya": "আদি শঙ্করাচার্য", "bhashya": "শাঁকরভাষ্য", "interpretation": "...", "emphasis": "..." }
+  ]
+}
+Include all 10 schools: advaita, vishishtadvaita, dvaita, dvaitadvaita, shuddhadvaita, achintya, shaiva_vishishta, veerashaiva, bhaskara, vijnana.
+`;
+        try {
+          const result = await callGeminiAPI(prompt, true);
+          if (result && Array.isArray(result.readings)) {
+            state.granularCache[key] = { ...meta, ...result };
+            saveState();
+            renderGranularSection();
+            showToast(`${meta.heading_bn}-এর দশ-দর্শন বিচার সংরক্ষিত হয়েছে!`);
+          }
+        } catch (err) {
+          showToast(err.message, 5000);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '✨ এই এককের দশ-দর্শন বিচার তৈরি করুন (AI)'; }
+        }
+      }
+
+      // ==================== SYLLABUS TREE & DEEP STUDY ====================
       function renderSyllabusTree(filterText = '') {
         const container = $('syllabusTree');
         if (!container) return;
-        const q = String(filterText || '').trim().toLowerCase();
+        const q = filterText.trim().toLowerCase();
         container.innerHTML = '';
 
         SYLLABUS_DATA.units.forEach((unit) => {
-          const matchingSubs = unit.subunits.filter((sub) => {
-            const topics = SYLLABUS_DATA.micro_topics?.[sub.id] || [];
-            return !q ||
-              unit.title_sa.toLowerCase().includes(q) ||
-              unit.title_bn.toLowerCase().includes(q) ||
-              sub.title_sa.toLowerCase().includes(q) ||
-              sub.title_bn.toLowerCase().includes(q) ||
-              topics.some((t) => t.toLowerCase().includes(q));
-          });
+          const matchingSubs = unit.subunits.filter((s) =>
+            !q || s.title_sa.toLowerCase().includes(q) || s.title_bn.toLowerCase().includes(q) || unit.title_bn.toLowerCase().includes(q)
+          );
           if (q && matchingSubs.length === 0) return;
 
           const details = document.createElement('details');
@@ -796,8 +1029,7 @@
               <div class="text-xs font-semibold sanskrit-text leading-snug text-slate-800 dark:text-slate-100">${escapeHtml(unit.title_sa)}</div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(unit.title_bn)}</div>
             </div>
-            <span class="text-slate-400 text-xs mt-1 transition-transform group-open:rotate-90">▸</span>
-          `;
+            <span class="text-slate-400 text-xs mt-1 transition-transform group-open:rotate-90">▸</span>`;
           details.appendChild(summary);
 
           const subWrap = document.createElement('div');
@@ -805,28 +1037,24 @@
 
           matchingSubs.forEach((sub) => {
             const isActive = sub.id === state.activeSubunitId;
-            const st = state.stats.subunitStats?.[sub.id];
-            let dotColor = 'bg-slate-300 dark:bg-slate-700';
-            if (st && st.attempted > 0) {
-              const pct = (st.correct / st.attempted) * 100;
-              dotColor = pct >= 70 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
-            }
-
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = `w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-start gap-2 transition ${
-              isActive
-                ? 'bg-saffron-500 text-white font-semibold shadow-sm'
-                : 'hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+              isActive ? 'bg-saffron-500 text-white font-semibold shadow-sm' : 'hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
             }`;
-            btn.innerHTML = `<span class="w-2 h-2 rounded-full mt-1.5 shrink-0 ${isActive ? 'bg-white' : dotColor}"></span><span class="leading-snug">${escapeHtml(sub.title_bn)}</span>`;
+            btn.innerHTML = `<span class="leading-snug">${escapeHtml(sub.title_bn)}</span>`;
             btn.addEventListener('click', () => {
               state.activeUnitId = unit.id;
               state.activeSubunitId = sub.id;
               const topics = SYLLABUS_DATA.micro_topics?.[sub.id] || [];
               state.activeMicroTopic = topics[0] || '';
+              if (unit.id === 'p1') state.granularSelection.text = 'brahmasutra';
+              else if (unit.id === 'p2') state.granularSelection.text = 'gita';
+              else if (unit.id === 'p3') state.granularSelection.text = 'upanishad';
               saveState();
               updateTopicHeader();
+              populateGranularSelectors();
+              renderGranularSection();
               renderSyllabusTree($('syllabusSearch')?.value || '');
               renderStudyNotes();
               renderMcqFeed();
@@ -842,593 +1070,166 @@
 
       function updateTopicHeader() {
         const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
-        if (!unit || !subunit) return;
         if ($('activeUnitBadge')) $('activeUnitBadge').textContent = `পর্ব ${unit.number} • ${unit.title_bn}`;
-        if ($('activeSubunitTitle')) {
-          $('activeSubunitTitle').textContent = microTopic ? `${subunit.title_sa} — [${microTopic}]` : subunit.title_sa;
-        }
+        if ($('activeSubunitTitle')) $('activeSubunitTitle').textContent = microTopic ? `${subunit.title_sa} — [${microTopic}]` : subunit.title_sa;
         if ($('activeSubunitBn')) $('activeSubunitBn').textContent = subunit.title_bn;
       }
 
-      function buildFallbackNote(unit, subunit, microTopic) {
-        const heading = microTopic ? `${subunit.title_bn} — ${microTopic}` : subunit.title_bn;
-        return {
-          title: `${heading} (প্রস্থানত্রয় ও দশ বেদান্ত বিচার)`,
-          context: `${unit.title_bn}-এর অন্তর্গত "${heading}" বিষয়ে ব্রহ্মসূত্র, গীতা ও উপনিষদের সমন্বয় এবং দশটি বেদান্ত দর্শনের ভাষ্যগত দৃষ্টিভঙ্গি পরস্পর সম্পর্কিত। উপরে সূত্র/শ্লোক/মন্ত্র নির্বাচক থেকে স্বতন্ত্র একক বেছে নিয়ে লাইভ AI বিচার তৈরি করতে পারেন।`,
-          key_quotes: [
-            {
-              quote: 'अथातो ब्रह्मजिज्ञासा।',
-              source: 'ब्रह्मसूत्रम् १.१.१',
-              meaning: 'প্রস্থানত্রয়-অনুসন্ধানের সূচনা-সূত্র।'
-            }
-          ],
-          comparative_table: {
-            headers: ['দর্শন', 'আচার্য', 'ভাষ্য', 'মূল দৃষ্টিভঙ্গি'],
-            rows: TEN_VEDANTA_SCHOOLS.slice(0, 5).map((sc) => [sc.name_bn, sc.acharya, sc.bhashya, 'প্রস্থানত্রয়-সমন্বয়'])
-          },
-          exam_traps: [
-            'প্রতিটি আচার্যের ভাষ্য-নাম ও ব্রহ্ম-স্বরূপের পার্থক্য (অদ্বৈত, বিশিষ্টাদ্বৈত, দ্বৈত, শুদ্ধাদ্বৈত, অচিন্ত্যভেদাভেদ) ভালোভাবে যাচাই করুন।'
-          ]
-        };
-      }
-
       function renderStudySkeleton() {
-        const container = $('studyNotesContainer');
-        if (!container) return;
-        container.innerHTML = `
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-            <div class="h-6 w-2/3 rounded skeleton"></div>
-            <div class="h-4 w-full rounded skeleton"></div>
-            <div class="h-28 w-full rounded-xl skeleton"></div>
-          </div>`;
-      }
-
-      function bindMicroStudyEvents(container, progressKey) {
-        container.querySelectorAll('.micro-topic-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.activeMicroTopic = btn.getAttribute('data-micro') || '';
-            saveState();
-            updateTopicHeader();
-            renderSyllabusTree($('syllabusSearch')?.value || '');
-            renderStudyNotes();
-            renderMcqFeed();
-          });
-        });
-
-        container.querySelectorAll('.micro-step-chk').forEach((chk) => {
-          chk.addEventListener('change', () => {
-            const stepIdx = parseInt(chk.getAttribute('data-step-idx'), 10);
-            const current = new Set(state.microProgress[progressKey] || []);
-            if (chk.checked) current.add(stepIdx);
-            else current.delete(stepIdx);
-            state.microProgress[progressKey] = Array.from(current);
-            saveState();
-            renderStudyNotes();
-          });
-        });
-      }
-
-      async function callGeminiAPI(promptText, expectJson = true) {
-        const baseUrl = WORKER_PROXY_URL.replace(/\/+$/, '');
-        if (!baseUrl) {
-          throw new Error('সার্ভার প্রক্সি কনফিগার করা নেই।');
-        }
-        if (isRequestBusy) {
-          throw new Error('আগের রিকোয়েস্টটি চলছে। অনুগ্রহ করে অপেক্ষা করুন।');
-        }
-        const elapsed = Date.now() - lastRequestAt;
-        if (elapsed < COOLDOWN_MS) {
-          throw new Error(`অনুগ্রহ করে ${Math.ceil((COOLDOWN_MS - elapsed) / 1000)} সেকেন্ড অপেক্ষা করুন।`);
-        }
-
-        lastRequestAt = Date.now();
-        isRequestBusy = true;
-
-        try {
-          const res = await fetch(`${baseUrl}/api/gemini`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              prompt: promptText,
-              expectJson,
-              temperature: 0.72
-            })
-          });
-
-          const rawBody = await res.text();
-          let data = {};
-          try {
-            data = JSON.parse(rawBody);
-          } catch {
-            throw new Error(`সার্ভার থেকে অপ্রত্যাশিত উত্তর এসেছে (HTTP ${res.status})।`);
-          }
-
-          if (!res.ok || !data.ok) {
-            throw new Error(data.error || `AI সার্ভিস ত্রুটি (HTTP ${res.status})।`);
-          }
-          return data.data;
-        } finally {
-          isRequestBusy = false;
-        }
-      }
-
-      function getNoteCacheKey(subunitId, microTopic) {
-        return microTopic ? `${subunitId}__${microTopic}` : subunitId;
-      }
-
-      function getGranularKey(sel = state.granularSelection) {
-        return `${sel.text}_${sel.chapter}_${sel.pada}_${sel.item}`;
-      }
-
-      function getGranularMeta(sel = state.granularSelection) {
-        if (sel.text === 'brahmasutra') {
-          const ref = `ব্রহ্মসূত্র ${sel.chapter}.${sel.pada}.${sel.item}`;
-          const text = KNOWN_TEXTS[`bs_${sel.chapter}_${sel.pada}_${sel.item}`] || `सूत्रम् ${sel.chapter}.${sel.pada}.${sel.item} (ब्रह्मसूत्रम्)`;
-          return { ref, text, label: `${ref} — ${text}` };
-        }
-        if (sel.text === 'gita') {
-          const ref = `শ্রীমদ্ভগবদ্গীতা ${sel.chapter}.${sel.item}`;
-          const text = KNOWN_TEXTS[`gita_${sel.chapter}_${sel.item}`] || `श्लोकः ${sel.chapter}.${sel.item} (श्रीमद्भगवद्गीता)`;
-          return { ref, text, label: `${ref} — ${text}` };
-        }
-        const up = UPANISHAD_MANTRAS.find((u) => u.id === String(sel.chapter)) || UPANISHAD_MANTRAS[0];
-        const ref = `${up.name_bn} — মন্ত্র ${sel.item}`;
-        const text = KNOWN_TEXTS[`${up.id}_${sel.item}`] || `मन्त्रः ${sel.item} (${up.name_bn})`;
-        return { ref, text, label: `${ref} — ${text}` };
-      }
-
-      function buildLocalTenSchoolAnalysis(sel = state.granularSelection) {
-        const meta = getGranularMeta(sel);
-        const readings = TEN_VEDANTA_SCHOOLS.map((sc) => ({
-          school_id: sc.id,
-          school_name: sc.name_bn,
-          acharya: sc.acharya,
-          bhashya: sc.bhashya,
-          interpretation: `${meta.ref}-এর প্রসঙ্গে ${sc.name_bn} (${sc.acharya}) নিজস্ব তত্ত্বানুসারে পরমার্থ, সাধন ও মুক্তির সম্পর্ক নির্ণয় করেন।`,
-          emphasis: sc.id === 'advaita' ? 'নির্গুণ ব্রহ্ম ও বিবর্ত' : (sc.id === 'dvaita' ? 'স্বতন্ত্র-পরতন্ত্র ভেদ' : 'সবিশেষ ব্রহ্ম ও অনুগ্রহ')
-        }));
-        return {
-          reference: meta.ref,
-          sanskrit_unit: meta.text,
-          summary_bn: `${meta.ref}-এর উপর দশটি বেদান্ত দর্শনের স্বতন্ত্র বিচার নিচে দেওয়া হলো। লাইভ AI বোতাম চাপলে প্রতিটি দর্শনের পৃথক সূত্রার্থ/শ্লোকার্থ ও তর্ক বিস্তারিতভাবে তৈরি হবে।`,
-          readings
-        };
-      }
-
-      function populateGranularSelectors() {
-        const textSel = $('granTextSelect');
-        const chapSel = $('granChapterSelect');
-        const subSel = $('granSubSelect');
-        const itemSel = $('granItemSelect');
-        const schoolSel = $('schoolFilterSelect');
-        if (!textSel || !chapSel || !subSel || !itemSel || !schoolSel) return;
-
-        if (schoolSel.options.length <= 1) {
-          TEN_VEDANTA_SCHOOLS.forEach((sc) => {
-            const opt = document.createElement('option');
-            opt.value = sc.id;
-            opt.textContent = `${sc.name_bn} (${sc.acharya})`;
-            schoolSel.appendChild(opt);
-          });
-        }
-
-        const sel = state.granularSelection;
-        textSel.value = sel.text;
-        chapSel.innerHTML = '';
-        subSel.innerHTML = '';
-        itemSel.innerHTML = '';
-
-        if (sel.text === 'brahmasutra') {
-          $('granChapterLabel').textContent = 'অধ্যায় (১–৪)';
-          $('granSubLabel').textContent = 'পাদ (১–৪)';
-          $('granItemLabel').textContent = 'সূত্র নম্বর';
-          [1, 2, 3, 4].forEach((ch) => {
-            const o = document.createElement('option');
-            o.value = String(ch);
-            o.textContent = `অধ্যায় ${ch}`;
-            chapSel.appendChild(o);
-          });
-          const ch = BRAHMASUTRA_COUNTS[sel.chapter] ? sel.chapter : 1;
-          sel.chapter = ch;
-          chapSel.value = String(ch);
-
-          [1, 2, 3, 4].forEach((p) => {
-            const o = document.createElement('option');
-            o.value = String(p);
-            o.textContent = `পাদ ${p}`;
-            subSel.appendChild(o);
-          });
-          const p = (sel.pada >= 1 && sel.pada <= 4) ? sel.pada : 1;
-          sel.pada = p;
-          subSel.value = String(p);
-
-          const total = BRAHMASUTRA_COUNTS[ch][p - 1];
-          const it = Math.min(Math.max(1, sel.item), total);
-          sel.item = it;
-          for (let i = 1; i <= total; i += 1) {
-            const o = document.createElement('option');
-            o.value = String(i);
-            o.textContent = `সূত্র ${ch}.${p}.${i}`;
-            itemSel.appendChild(o);
-          }
-          itemSel.value = String(it);
-        } else if (sel.text === 'gita') {
-          $('granChapterLabel').textContent = 'অধ্যায় (১–১৮)';
-          $('granSubLabel').textContent = 'যোগ-বিভাগ';
-          $('granItemLabel').textContent = 'শ্লোক নম্বর';
-          GITA_CHAPTER_COUNTS.forEach((cnt, idx) => {
-            const ch = idx + 1;
-            const o = document.createElement('option');
-            o.value = String(ch);
-            o.textContent = `অধ্যায় ${ch} (${cnt} শ্লোক)`;
-            chapSel.appendChild(o);
-          });
-          const ch = (sel.chapter >= 1 && sel.chapter <= 18) ? sel.chapter : 2;
-          sel.chapter = ch;
-          chapSel.value = String(ch);
-
-          const oSub = document.createElement('option');
-          oSub.value = '1';
-          oSub.textContent = ch <= 6 ? 'কর্মযোগ ষটক' : (ch <= 12 ? 'ভক্তিযোগ ষটক' : 'জ্ঞানযোগ ষটক');
-          subSel.appendChild(oSub);
-          sel.pada = 1;
-
-          const total = GITA_CHAPTER_COUNTS[ch - 1];
-          const it = Math.min(Math.max(1, sel.item), total);
-          sel.item = it;
-          for (let i = 1; i <= total; i += 1) {
-            const o = document.createElement('option');
-            o.value = String(i);
-            o.textContent = `শ্লোক ${ch}.${i}`;
-            itemSel.appendChild(o);
-          }
-          itemSel.value = String(it);
-        } else {
-          $('granChapterLabel').textContent = 'দশ উপনিষদ';
-          $('granSubLabel').textContent = 'মন্ত্র-পরিসর';
-          $('granItemLabel').textContent = 'মন্ত্র নম্বর';
-          UPANISHAD_MANTRAS.forEach((up) => {
-            const o = document.createElement('option');
-            o.value = up.id;
-            o.textContent = `${up.name_bn} (${up.count} মন্ত্র)`;
-            chapSel.appendChild(o);
-          });
-          const up = UPANISHAD_MANTRAS.find((u) => u.id === String(sel.chapter)) || UPANISHAD_MANTRAS[0];
-          sel.chapter = up.id;
-          chapSel.value = up.id;
-
-          const oSub = document.createElement('option');
-          oSub.value = '1';
-          oSub.textContent = `মোট ${up.count} মন্ত্র`;
-          subSel.appendChild(oSub);
-          sel.pada = 1;
-
-          const it = Math.min(Math.max(1, sel.item), up.count);
-          sel.item = it;
-          for (let i = 1; i <= up.count; i += 1) {
-            const o = document.createElement('option');
-            o.value = String(i);
-            o.textContent = `মন্ত্র ${i}`;
-            itemSel.appendChild(o);
-          }
-          itemSel.value = String(it);
-        }
-        schoolSel.value = sel.schoolFilter || 'ALL';
-      }
-
-      function stepGranularItem(delta) {
-        const sel = state.granularSelection;
-        if (sel.text === 'brahmasutra') {
-          const total = BRAHMASUTRA_COUNTS[sel.chapter][sel.pada - 1];
-          if (sel.item + delta >= 1 && sel.item + delta <= total) {
-            sel.item += delta;
-          } else if (delta > 0 && sel.pada < 4) {
-            sel.pada += 1; sel.item = 1;
-          } else if (delta > 0 && sel.chapter < 4) {
-            sel.chapter += 1; sel.pada = 1; sel.item = 1;
-          } else if (delta < 0 && sel.pada > 1) {
-            sel.pada -= 1; sel.item = BRAHMASUTRA_COUNTS[sel.chapter][sel.pada - 1];
-          } else if (delta < 0 && sel.chapter > 1) {
-            sel.chapter -= 1; sel.pada = 4; sel.item = BRAHMASUTRA_COUNTS[sel.chapter][3];
-          }
-        } else if (sel.text === 'gita') {
-          const total = GITA_CHAPTER_COUNTS[sel.chapter - 1];
-          if (sel.item + delta >= 1 && sel.item + delta <= total) sel.item += delta;
-          else if (delta > 0 && sel.chapter < 18) { sel.chapter += 1; sel.item = 1; }
-          else if (delta < 0 && sel.chapter > 1) { sel.chapter -= 1; sel.item = GITA_CHAPTER_COUNTS[sel.chapter - 2]; }
-        } else {
-          const idx = UPANISHAD_MANTRAS.findIndex((u) => u.id === String(sel.chapter));
-          const up = UPANISHAD_MANTRAS[idx] || UPANISHAD_MANTRAS[0];
-          if (sel.item + delta >= 1 && sel.item + delta <= up.count) sel.item += delta;
-          else if (delta > 0 && idx < UPANISHAD_MANTRAS.length - 1) { sel.chapter = UPANISHAD_MANTRAS[idx + 1].id; sel.item = 1; }
-          else if (delta < 0 && idx > 0) { const prev = UPANISHAD_MANTRAS[idx - 1]; sel.chapter = prev.id; sel.item = prev.count; }
-        }
-        saveState();
-        populateGranularSelectors();
-        renderStudyNotes();
-      }
-
-      async function generateGranularTenSchoolAnalysis() {
-        const sel = state.granularSelection;
-        const key = getGranularKey(sel);
-        const meta = getGranularMeta(sel);
-        const prompt = `
-You are an encyclopedic scholar of Prasthanatraya and all 10 Vedanta schools.
-Analyze this EXACT single unit: ${meta.label}
-Provide separate, distinct interpretations for ALL 10 Vedanta schools in Bengali (with Sanskrit terms):
-1. অদ্বৈত (শঙ্কর), 2. বিশিষ্টাদ্বৈত (রামানুজ), 3. দ্বৈত (মধ্ব), 4. দ্বৈতাদ্বৈত (নিম্বার্ক), 5. শুদ্ধাদ্বৈত (বল্লভ), 6. অচিন্ত্যভেদাভেদ (চৈতন্য/বলদেব), 7. ভেদাভেদ (ভাস্কর), 8. শৈব বিশিষ্টাদ্বৈত (শ্রীকণ্ঠ), 9. শক্তিবিশিষ্টাদ্বৈত (শ্রীপতি), 10. বৈষ্ণব-পরম্পরা সমন্বয়।
-Return ONLY JSON:
-{"reference":"...","sanskrit_unit":"...","summary_bn":"...","readings":[{"school_id":"advaita","school_name":"...","acharya":"...","bhashya":"...","interpretation":"...","emphasis":"..."}]}`;
-
-        showToast(`${meta.ref}-এর দশ-দর্শন বিচার তৈরি হচ্ছে...`, 3000);
-        try {
-          const res = await callGeminiAPI(prompt, true);
-          state.granularCache[key] = res;
-          saveState();
-          renderStudyNotes();
-          showToast(`${meta.ref}-এর দশ-দর্শন বিচার সম্পন্ন!`);
-        } catch (err) {
-          state.granularCache[key] = buildLocalTenSchoolAnalysis(sel);
-          saveState();
-          renderStudyNotes();
-          showToast(`${err.message} — স্থানীয় কাঠামো দেখানো হচ্ছে।`, 4000);
-        }
-      }
-
-      function renderGranularSection() {
-        const sel = state.granularSelection;
-        const key = getGranularKey(sel);
-        const analysis = state.granularCache[key] || buildLocalTenSchoolAnalysis(sel);
-        const filterId = sel.schoolFilter || 'ALL';
-        const readings = (analysis.readings || []).filter((r) => filterId === 'ALL' || r.school_id === filterId);
-
-        const cardsHtml = readings.map((r) => `
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-sm text-saffron-700 dark:text-amber-400">${escapeHtml(r.school_name)}</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${escapeHtml(r.acharya)} • ${escapeHtml(r.bhashya)}</span>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">${escapeHtml(r.interpretation)}</p>
-            <div class="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold">মূল জোর: ${escapeHtml(r.emphasis || '')}</div>
-          </div>`).join('');
-
-        return `
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-              <div>
-                <span class="text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400">স্বতন্ত্র একক বিচার</span>
-                <h4 class="text-base sm:text-lg font-bold sanskrit-text text-slate-900 dark:text-white">${escapeHtml(analysis.reference)}</h4>
-                <p class="sanskrit-text text-sm text-saffron-700 dark:text-amber-300 mt-0.5">${escapeHtml(analysis.sanskrit_unit)}</p>
-              </div>
-              <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold">${readings.length}টি দর্শন প্রদর্শিত</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(analysis.summary_bn)}</p>
-            <div class="grid md:grid-cols-2 gap-3">${cardsHtml}</div>
-          </div>`;
+        $('studyNotesContainer').innerHTML = `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3"><div class="h-6 w-2/3 rounded skeleton"></div><div class="h-24 w-full rounded-xl skeleton"></div></div>`;
       }
 
       function renderStudyNotes() {
-        const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
+        const { subunit, microTopic } = getActiveUnitAndSubunit();
         const container = $('studyNotesContainer');
         if (!container) return;
-
         const cacheKey = getNoteCacheKey(subunit.id, microTopic);
-        const note = state.notesCache[cacheKey] || state.notesCache[subunit.id] || SYLLABUS_DATA.starter_notes?.[subunit.id] || buildFallbackNote(unit, subunit, microTopic);
+        const note = state.notesCache[cacheKey] || state.notesCache[subunit.id] || SYLLABUS_DATA.starter_notes?.[subunit.id];
         const topics = SYLLABUS_DATA.micro_topics?.[subunit.id] || [];
-        const steps = SYLLABUS_DATA.study_plan_template?.steps_per_micro_topic || [];
 
         const microBarHtml = topics.length ? `
-          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-700 dark:text-slate-200">🧩 উপবিষয়সমূহ:</span>
-              <span class="text-[11px] text-slate-500">${topics.length}টি সূক্ষ্ম বিষয়</span>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              ${topics.map((t) => {
-                const active = t === microTopic;
-                return `<button type="button" data-micro="${escapeHtml(t)}" class="micro-topic-btn px-3 py-1.5 rounded-xl text-xs sanskrit-text border transition ${
-                  active
-                    ? 'bg-saffron-500 text-white border-saffron-500 font-semibold shadow-sm'
-                    : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-saffron-500'
-                }">${escapeHtml(t)}</button>`;
-              }).join('')}
-            </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap gap-1.5">
+            ${topics.map((t) => `<button type="button" data-micro="${escapeHtml(t)}" class="micro-topic-btn px-3 py-1.5 rounded-xl text-xs border transition ${t === microTopic ? 'bg-saffron-500 text-white border-saffron-500 font-semibold' : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700'}">${escapeHtml(t)}</button>`).join('')}
           </div>` : '';
 
-        const doneSteps = state.microProgress[cacheKey] || [];
-        const checklistHtml = steps.length ? `
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2">
-            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200">✅ এই উপবিষয়ের অধ্যয়ন ধাপ (${doneSteps.length}/${steps.length})</h4>
-            <div class="grid sm:grid-cols-2 gap-2">
-              ${steps.map((step, idx) => {
-                const checked = doneSteps.includes(idx);
-                return `<label class="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs cursor-pointer">
-                  <input type="checkbox" data-step-idx="${idx}" class="micro-step-chk rounded accent-emerald-600" ${checked ? 'checked' : ''} />
-                  <span class="${checked ? 'line-through text-slate-400' : ''}">${escapeHtml(step)}</span>
-                </label>`;
-              }).join('')}
-            </div>
-          </div>` : '';
+        if (!note) {
+          container.innerHTML = `${microBarHtml}<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2"><p class="text-sm font-bold">${escapeHtml(microTopic || subunit.title_bn)}</p><button id="btnInlineGenNote" class="px-4 py-2 rounded-xl text-xs font-bold bg-saffron-500 text-white">✨ AI দিয়ে গভীর নোটস তৈরি করুন</button></div>`;
+          container.querySelectorAll('.micro-topic-btn').forEach((b) => b.addEventListener('click', () => { state.activeMicroTopic = b.dataset.micro || ''; saveState(); updateTopicHeader(); renderStudyNotes(); }));
+          $('btnInlineGenNote')?.addEventListener('click', () => generateDeepNotes(false));
+          return;
+        }
 
         const quotesHtml = (note.key_quotes || []).map((q) => `
-          <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border-l-4 border-saffron-500 space-y-1">
-            <p class="sanskrit-text font-semibold text-sm text-slate-900 dark:text-amber-100">${escapeHtml(q.quote)}</p>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="text-slate-600 dark:text-slate-300">${escapeHtml(q.meaning)}</span>
-              <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 text-[11px] font-semibold text-saffron-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">${escapeHtml(q.source)}</span>
-            </div>
+          <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border-l-4 border-saffron-500 space-y-1">
+            <p class="sanskrit-text font-semibold text-sm">${escapeHtml(q.quote)}</p>
+            <div class="flex justify-between text-xs"><span class="text-slate-600 dark:text-slate-300">${escapeHtml(q.meaning)}</span><span class="font-semibold text-saffron-700 dark:text-amber-300">${escapeHtml(q.source)}</span></div>
           </div>`).join('');
 
         let tableHtml = '';
-        if (note.comparative_table && Array.isArray(note.comparative_table.headers)) {
+        if (note.comparative_table?.headers) {
           const ths = note.comparative_table.headers.map((h) => `<th class="px-3 py-2 text-left text-xs font-bold bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">${escapeHtml(h)}</th>`).join('');
-          const trs = (note.comparative_table.rows || []).map((row) =>
-            `<tr class="border-b border-slate-100 dark:border-slate-800">${row.map((cell) => `<td class="px-3 py-2 text-xs sanskrit-text">${escapeHtml(cell)}</td>`).join('')}</tr>`
-          ).join('');
-          tableHtml = `
-            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-              <h4 class="font-bold text-sm">📊 তুলনামূলক ছক (দশ বেদান্ত বিচার)</h4>
-              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-                <table class="w-full border-collapse"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
-              </div>
-            </div>`;
+          const trs = (note.comparative_table.rows || []).map((r) => `<tr class="border-b border-slate-100 dark:border-slate-800">${r.map((c) => `<td class="px-3 py-2 text-xs sanskrit-text">${escapeHtml(c)}</td>`).join('')}</tr>`).join('');
+          tableHtml = `<div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto"><table class="w-full border-collapse"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
         }
 
-        const trapsHtml = (note.exam_traps || []).map((t) =>
-          `<li class="flex items-start gap-2 text-xs leading-relaxed"><span class="text-rose-500 font-bold mt-0.5">⚠</span><span>${escapeHtml(t)}</span></li>`
-        ).join('');
-
         container.innerHTML = `
-          ${renderGranularSection()}
           ${microBarHtml}
-          ${checklistHtml}
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
             <h3 class="text-lg font-bold sanskrit-text text-saffron-700 dark:text-amber-400">${escapeHtml(note.title)}</h3>
-            <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">${escapeHtml(note.context)}</p>
+            <p class="text-sm leading-relaxed">${escapeHtml(note.context)}</p>
           </div>
-          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <h4 class="font-bold text-sm">📌 মূল সূত্র / শ্লোক / মন্ত্র ও উৎস</h4>
-            <div class="space-y-2.5">${quotesHtml}</div>
-          </div>
-          ${tableHtml}
-          <div class="p-5 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/60 space-y-2.5">
-            <h4 class="font-bold text-sm text-rose-700 dark:text-rose-300">🎯 Exam Traps & Bhashya Differences</h4>
-            <ul class="space-y-2">${trapsHtml}</ul>
-          </div>`;
-        bindMicroStudyEvents(container, cacheKey);
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">${quotesHtml}</div>
+          ${tableHtml}`;
+        container.querySelectorAll('.micro-topic-btn').forEach((b) => b.addEventListener('click', () => { state.activeMicroTopic = b.dataset.micro || ''; saveState(); updateTopicHeader(); renderStudyNotes(); }));
       }
 
       async function generateDeepNotes(forceRefresh = false) {
         const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
         const cacheKey = getNoteCacheKey(subunit.id, microTopic);
-        if (!forceRefresh && state.notesCache[cacheKey]) {
-          renderStudyNotes();
-          showToast('এই উপবিষয়ের নোটস সংরক্ষিত আছে।');
-          return;
-        }
+        if (!forceRefresh && state.notesCache[cacheKey]) { renderStudyNotes(); return; }
         renderStudySkeleton();
-        const prompt = `
-You are a Sanskrit Vedanta scholar specializing in Prasthanatraya (Brahmasutra, Bhagavad Gita, 10 Upanishads) and all 10 Vedanta schools.
-Write deep Bengali/Sanskrit notes for:
-${unit.title_sa} | ${subunit.title_sa} | Micro-topic: ${microTopic || subunit.title_sa}
-Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":"","meaning":""}],"comparative_table":{"headers":[],"rows":[[]]},"exam_traps":[]}`;
         try {
-          const res = await callGeminiAPI(prompt, true);
+          const res = await callGeminiAPI(`Create deep Vedanta study notes in Bengali/Sanskrit for: ${unit.title_bn} / ${subunit.title_bn} / ${microTopic}. Return JSON with keys: title, context, key_quotes (array of {quote,source,meaning}), comparative_table ({headers,rows}), exam_traps (array).`, true);
           state.notesCache[cacheKey] = res;
           saveState();
           renderStudyNotes();
           showToast('গভীর নোটস তৈরি হয়েছে!');
         } catch (err) {
-          showToast(`${err.message} — স্থানীয় নোটস দেখানো হচ্ছে।`, 4000);
-          state.notesCache[cacheKey] = buildFallbackNote(unit, subunit, microTopic);
-          saveState();
+          showToast(err.message, 5000);
           renderStudyNotes();
         }
       }
 
-      function renderStatementsBlock(lines = []) {
-        if (!Array.isArray(lines) || lines.length === 0) return '';
-        const isMatchTable = lines.some((l) => l.includes('|') && (l.includes('सूची') || l.includes('A.') || l.includes('I.')));
-        if (isMatchTable) {
-          const rows = lines.map((line) => line.split('|').map((c) => c.trim()));
-          const hasHeader = rows[0] && rows[0].length >= 2 && rows[0][0].includes('सूची');
-          const headerHtml = hasHeader
-            ? `<thead><tr class="bg-slate-100 dark:bg-slate-800 text-xs font-bold"><th class="px-3 py-2 text-left border-b border-slate-200 dark:border-slate-700">${escapeHtml(rows[0][0])}</th><th class="px-3 py-2 text-left border-b border-slate-200 dark:border-slate-700">${escapeHtml(rows[0][1] || '')}</th></tr></thead>`
-            : '';
-          const bodyRows = hasHeader ? rows.slice(1) : rows;
-          const bodyHtml = bodyRows.map((r) =>
-            `<tr class="border-b border-slate-100 dark:border-slate-800"><td class="px-3 py-2 sanskrit-text text-sm font-medium">${escapeHtml(r[0] || '')}</td><td class="px-3 py-2 sanskrit-text text-sm">${escapeHtml(r[1] || '')}</td></tr>`
-          ).join('');
-          return `<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70"><table class="w-full border-collapse">${headerHtml}<tbody>${bodyHtml}</tbody></table></div>`;
-        }
-        return `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-1.5 sanskrit-text text-sm">${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}</div>`;
-      }
-
-      function buildOfflineMcqs(unit, subunit, microTopic, count, difficulty, pattern) {
-        const pool = [
-          {
-            type: 'सुमेलनम् (Match List)',
-            difficulty,
-            question_sanskrit: 'दशवेदान्तदर्शनानां प्रवर्तकान् सम्यक् सुमेलयत—',
-            list_or_statements: [
-              'सूची-I (मतम्) | सूची-II (आचार्यः)',
-              'A. शुद्धाद्वैतम् | I. निम्बार्काचार्यः',
-              'B. द्वैताद्वैतम् | II. वल्लभाचार्यः',
-              'C. अचिन्त्यभेदाभेदः | III. श्रीकण्ठाचार्यः',
-              'D. शिवाAdvaitam | IV. श्रीचैतन्यः'
-            ],
-            options: {
-              A: 'A-II, B-I, C-IV, D-III',
-              B: 'A-I, B-II, C-III, D-IV',
-              C: 'A-II, B-IV, C-I, D-III',
-              D: 'A-III, B-I, C-IV, D-II'
-            },
-            correct_option: 'A',
-            source_reference: 'दशवेदान्त-परम्परा',
-            explanation_bengali: 'শুদ্ধাদ্বৈত বল্লভাচার্যের (A-II), দ্বৈতাদ্বৈত নিম্বার্কাচার্যের (B-I), অচিন্ত্যভেদাভেদ শ্রীচৈতন্যের (C-IV) এবং শৈব বিশিষ্টাদ্বৈত/শিবাদ্বৈত শ্রীকণ্ঠের (D-III)।',
-            concept_tag: 'dasha_vedanta_acharyas'
+      // ==================== MCQ & CBT ====================
+      function normalizeMcqItem(item, { unit, subunit, microTopic, difficulty, pattern, idx }) {
+        const opts = item?.options || {};
+        return {
+          id: `ai_${Date.now()}_${idx}`,
+          unit_id: unit?.id || 'mixed',
+          subunit_id: subunit?.id || 'mixed',
+          micro_topic: microTopic || '',
+          type: String(item?.type || (pattern !== 'MIXED' ? pattern : 'NTA JRF MCQ')),
+          difficulty: String(item?.difficulty || difficulty || 'JRF'),
+          question_sanskrit: String(item?.question_sanskrit || item?.question || `${microTopic || subunit?.title_bn} — সঠিক উত্তর নির্বাচন করুন।`),
+          list_or_statements: Array.isArray(item?.list_or_statements) ? item.list_or_statements : [],
+          options: {
+            A: String(opts.A || 'বিকল্প A'),
+            B: String(opts.B || 'বিকল্প B'),
+            C: String(opts.C || 'বিকল্প C'),
+            D: String(opts.D || 'বিকল্প D')
           },
-          {
-            type: 'कथनम्-I एवं कथनम्-II',
-            difficulty,
-            question_sanskrit: 'ब्रह्मसूत्रं गीतां च अधिकृत्य कथनद्वयं परीक्ष्यताम्—',
-            list_or_statements: [
-              'कथनम्-I: ब्रह्मसूत्रे चत्वारः अध्यायाः षोडश पादाश्च सन्ति।',
-              'कथनम्-II: श्रीमद्भगवद्गीतायां अष्टादश अध्यायाः सन्ति।'
-            ],
-            options: {
-              A: 'कथनम्-I तथा कथनम्-II उभौ सत्यौ स्तः।',
-              B: 'कथनम्-I तथा कथनम्-II उभौ असत्यौ स्तः।',
-              C: 'कथनम्-I सत्यम् अस्ति, किन्तु कथनम्-II असत्यम् अस्ति।',
-              D: 'कथनम्-I असत्यम् अस्ति, किन्तु कथनम्-II सत्यम् अस्ति।'
-            },
-            correct_option: 'A',
-            source_reference: 'प्रस्थानत्रयी',
-            explanation_bengali: 'ব্রহ্মসূত্রে ৪টি অধ্যায় ও ১৬টি পাদ এবং গীতায় ১৮টি অধ্যায় রয়েছে—উভয় কথনই সত্য।',
-            concept_tag: 'prasthanatraya_structure'
-          }
-        ];
-        const ts = Date.now();
-        return Array.from({ length: count }, (_, i) => {
-          const base = pool[i % pool.length];
-          return {
-            ...base,
-            id: `local_${ts}_${i}`,
-            unit_id: unit ? unit.id : 'mixed',
-            subunit_id: subunit ? subunit.id : 'mixed',
-            micro_topic: microTopic || '',
-            type: pattern !== 'MIXED' ? pattern : base.type,
-            userSelected: null
-          };
-        });
+          correct_option: ['A', 'B', 'C', 'D'].includes(String(item?.correct_option || 'A').toUpperCase()) ? String(item.correct_option).toUpperCase() : 'A',
+          source_reference: String(item?.source_reference || 'প্রস্থানত্রয় ভাষ্য'),
+          explanation_bengali: String(item?.explanation_bengali || 'প্রামাণিক ভাষ্য অনুযায়ী এটি সঠিক।'),
+          concept_tag: String(item?.concept_tag || `vedanta_${Date.now()}_${idx}`),
+          userSelected: null
+        };
       }
 
       async function fetchFreshMcqs({ unit, subunit, microTopic = '', count = 5, difficulty = 'JRF', pattern = 'MIXED', customFocus = '' }) {
-        const scopeText = customFocus || `${unit.title_sa} | ${subunit.title_sa}${microTopic ? ` | ${microTopic}` : ''}`;
-        const prompt = `Generate ${count} NTA JRF MCQs on Prasthanatraya & 10 Vedanta schools strictly from: ${scopeText}. Difficulty: ${difficulty}, Pattern: ${pattern}. Return ONLY JSON array of objects with keys: type, difficulty, question_sanskrit, list_or_statements, options ({A,B,C,D}), correct_option, source_reference, explanation_bengali, concept_tag.`;
-        try {
-          const arr = await callGeminiAPI(prompt, true);
-          if (!Array.isArray(arr) || !arr.length) throw new Error('Empty MCQ array');
-          const ts = Date.now();
-          return arr.map((item, idx) => ({
-            id: `ai_${ts}_${idx}`,
-            unit_id: unit ? unit.id : 'mixed',
-            subunit_id: subunit ? subunit.id : 'mixed',
-            micro_topic: microTopic || '',
-            type: item.type || pattern,
-            difficulty: item.difficulty || difficulty,
-            question_sanskrit: item.question_sanskrit || `${scopeText} — समुचितं विकल्पं चिनुत।`,
-            list_or_statements: Array.isArray(item.list_or_statements) ? item.list_or_statements : [],
-            options: item.options || { A: 'विकल्पः क', B: 'विकल्पः ख', C: 'विकल्पः ग', D: 'विकल्पः घ' },
-            correct_option: ['A', 'B', 'C', 'D'].includes(String(item.correct_option || '').toUpperCase()) ? String(item.correct_option).toUpperCase() : 'A',
-            source_reference: item.source_reference || 'प्रस्थानत्रयी',
-            explanation_bengali: item.explanation_bengali || 'সঠিক উত্তর বিশ্লেষিত।',
-            concept_tag: item.concept_tag || `vedanta_q_${ts}_${idx}`,
-            userSelected: null
-          }));
-        } catch {
-          return buildOfflineMcqs(unit, subunit, microTopic, count, difficulty, pattern);
+        const focus = customFocus || `${unit?.title_bn || ''} | ${subunit?.title_bn || ''} | ${microTopic}`;
+        const arr = await callGeminiAPI(`Generate ${count} NTA UGC NET Sanskrit Code 25 MCQs on Prasthanatraya & 10 Vedanta schools. Focus: ${focus}. Difficulty: ${difficulty}. Pattern: ${pattern}. Return ONLY a JSON array of objects with type, difficulty, question_sanskrit, list_or_statements, options ({A,B,C,D}), correct_option, source_reference, explanation_bengali, concept_tag.`, true);
+        if (!Array.isArray(arr)) throw new Error('অপ্রত্যাশিত MCQ ফরম্যাট।');
+        return arr.map((item, idx) => normalizeMcqItem(item, { unit, subunit, microTopic, difficulty, pattern, idx }));
+      }
+
+      function renderMcqFeed() {
+        const container = $('mcqFeedContainer');
+        if (!container) return;
+        const bookmarkedOnly = $('chkBookmarkedOnly')?.checked;
+        let list = state.generatedMcqs;
+        if (bookmarkedOnly) {
+          const bm = new Set(state.bookmarks);
+          list = list.filter((q) => bm.has(q.id));
         }
+        if (!list.length) {
+          container.innerHTML = `<div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-center text-sm">কোনো প্রশ্ন নেই। উপরে "অফুরন্ত প্রশ্ন তৈরি করুন" চাপুন।</div>`;
+          return;
+        }
+        container.innerHTML = '';
+        list.forEach((q, idx) => {
+          const answered = Boolean(q.userSelected);
+          const isBm = state.bookmarks.includes(q.id);
+          const card = document.createElement('article');
+          card.className = 'p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-400">#${idx + 1}</span><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 sanskrit-text">${escapeHtml(q.type)}</span></div>
+              <button type="button" class="btn-bm text-xs px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">${isBm ? '★ বুকমার্কড' : '☆ বুকমার্ক'}</button>
+            </div>
+            <h4 class="sanskrit-text font-semibold text-sm sm:text-base">${escapeHtml(q.question_sanskrit)}</h4>
+            <div class="grid sm:grid-cols-2 gap-2 options-grid"></div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs space-y-1 ${answered ? '' : 'hidden'}">
+              <div class="font-bold text-emerald-800 dark:text-emerald-300">সঠিক উত্তর: (${escapeHtml(q.correct_option)}) • ${escapeHtml(q.source_reference)}</div>
+              <p>${escapeHtml(q.explanation_bengali)}</p>
+            </div>`;
+          const grid = card.querySelector('.options-grid');
+          ['A', 'B', 'C', 'D'].forEach((k) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            let cls = 'border-slate-200 dark:border-slate-700 hover:border-saffron-500';
+            if (answered) {
+              if (k === q.correct_option) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 font-semibold';
+              else if (k === q.userSelected) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50';
+            }
+            b.className = `text-left p-3 rounded-xl border text-xs sm:text-sm sanskrit-text ${cls}`;
+            b.disabled = answered;
+            b.innerHTML = `<strong>(${k})</strong> ${escapeHtml(q.options[k] || '')}`;
+            b.addEventListener('click', () => {
+              q.userSelected = k;
+              recordAnswerStat(q, k === q.correct_option);
+              renderMcqFeed();
+            });
+            grid.appendChild(b);
+          });
+          card.querySelector('.btn-bm').addEventListener('click', () => {
+            const pos = state.bookmarks.indexOf(q.id);
+            if (pos === -1) state.bookmarks.push(q.id); else state.bookmarks.splice(pos, 1);
+            saveState();
+            renderMcqFeed();
+          });
+          container.appendChild(card);
+        });
       }
 
       function recordAnswerStat(q, isCorrect) {
@@ -1441,86 +1242,6 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
           if (isCorrect) state.stats.subunitStats[subId].correct += 1;
         }
         saveState();
-        renderSyllabusTree($('syllabusSearch')?.value || '');
-      }
-
-      function renderMcqFeed() {
-        const container = $('mcqFeedContainer');
-        if (!container) return;
-        const bookmarkedOnly = $('chkBookmarkedOnly')?.checked;
-        const { subunit, microTopic } = getActiveUnitAndSubunit();
-
-        let list = state.generatedMcqs;
-        if (bookmarkedOnly) {
-          const bmSet = new Set(state.bookmarks);
-          list = list.filter((q) => bmSet.has(q.id));
-        } else if (subunit) {
-          const subSpecific = list.filter((q) => q.subunit_id === subunit.id);
-          if (subSpecific.length > 0) list = subSpecific;
-        }
-
-        if (!list.length) {
-          container.innerHTML = `<div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-center"><p class="font-bold text-sm">কোনো প্রশ্ন পাওয়া যায়নি — উপরে "অফুরন্ত প্রশ্ন তৈরি করুন" চাপুন।</p></div>`;
-          return;
-        }
-
-        container.innerHTML = '';
-        list.forEach((q, idx) => {
-          const isBookmarked = state.bookmarks.includes(q.id);
-          const answered = q.userSelected !== null && q.userSelected !== undefined;
-          const card = document.createElement('article');
-          card.className = 'p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3.5';
-
-          card.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 sanskrit-text">${escapeHtml(q.type)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">${escapeHtml(q.difficulty)}</span>
-              </div>
-              <button class="btn-bookmark text-xs px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">${isBookmarked ? '★ বুকমার্কড' : '☆ বুকমার্ক'}</button>
-            </div>
-            <h4 class="sanskrit-text font-semibold text-[15px] text-slate-900 dark:text-white">${escapeHtml(q.question_sanskrit)}</h4>
-            ${renderStatementsBlock(q.list_or_statements)}
-            <div class="grid sm:grid-cols-2 gap-2.5 options-grid"></div>
-            <div class="explanation-box ${answered ? '' : 'hidden'} p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5 text-xs">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-bold text-emerald-800 dark:text-emerald-300">সঠিক উত্তর: (${escapeHtml(q.correct_option)})</span>
-                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 font-semibold text-saffron-700 dark:text-amber-300 border border-emerald-200 dark:border-emerald-800 sanskrit-text">📚 ${escapeHtml(q.source_reference)}</span>
-              </div>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-200">${escapeHtml(q.explanation_bengali)}</p>
-            </div>`;
-
-          const optionsGrid = card.querySelector('.options-grid');
-          ['A', 'B', 'C', 'D'].forEach((key) => {
-            const optBtn = document.createElement('button');
-            let style = 'border-slate-200 dark:border-slate-700 hover:border-saffron-500 bg-white dark:bg-slate-900';
-            if (answered) {
-              if (key === q.correct_option) style = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
-              else if (key === q.userSelected) style = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
-              else style = 'border-slate-200 dark:border-slate-800 opacity-60';
-            }
-            optBtn.className = `text-left p-3 rounded-xl border text-xs sm:text-sm sanskrit-text flex items-start gap-2 transition ${style}`;
-            optBtn.disabled = answered;
-            optBtn.innerHTML = `<span class="font-bold shrink-0">(${key})</span><span>${escapeHtml(q.options[key] || '')}</span>`;
-            optBtn.addEventListener('click', () => {
-              q.userSelected = key;
-              recordAnswerStat(q, key === q.correct_option);
-              renderMcqFeed();
-            });
-            optionsGrid.appendChild(optBtn);
-          });
-
-          card.querySelector('.btn-bookmark').addEventListener('click', () => {
-            const pos = state.bookmarks.indexOf(q.id);
-            if (pos === -1) state.bookmarks.push(q.id);
-            else state.bookmarks.splice(pos, 1);
-            saveState();
-            renderMcqFeed();
-          });
-
-          container.appendChild(card);
-        });
       }
 
       async function handleGenerateMcqs() {
@@ -1528,13 +1249,18 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
         const count = parseInt($('mcqCount')?.value, 10) || 5;
         const difficulty = $('mcqDifficulty')?.value || 'JRF';
         const pattern = $('mcqPattern')?.value || 'MIXED';
-        $('mcqFeedContainer').innerHTML = `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 h-24 skeleton"></div>`;
-        const fresh = await fetchFreshMcqs({ unit, subunit, microTopic, count, difficulty, pattern });
-        state.generatedMcqs = [...fresh, ...state.generatedMcqs];
-        saveState();
-        if ($('chkBookmarkedOnly')) $('chkBookmarkedOnly').checked = false;
-        renderMcqFeed();
-        showToast(`${fresh.length}টি নতুন প্রশ্ন যুক্ত হয়েছে!`);
+        $('mcqFeedContainer').innerHTML = `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="h-20 rounded-xl skeleton"></div></div>`;
+        try {
+          const fresh = await fetchFreshMcqs({ unit, subunit, microTopic, count, difficulty, pattern });
+          state.generatedMcqs = [...fresh, ...state.generatedMcqs];
+          saveState();
+          if ($('chkBookmarkedOnly')) $('chkBookmarkedOnly').checked = false;
+          renderMcqFeed();
+          showToast(`${fresh.length}টি নতুন প্রশ্ন তৈরি হয়েছে!`);
+        } catch (err) {
+          showToast(err.message, 5000);
+          renderMcqFeed();
+        }
       }
 
       async function runWeakAreaDrill() {
@@ -1544,45 +1270,35 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
       }
 
       async function startCbtExam() {
-        const scope = $('cbtScope')?.value || 'current_unit';
         const count = parseInt($('cbtLength')?.value, 10) || 10;
         const negative = Boolean($('cbtNegativeMarking')?.checked);
         const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
-        const examQuestions = await fetchFreshMcqs({
-          unit: scope === 'full_syllabus' ? null : unit,
-          subunit: scope === 'full_syllabus' ? null : subunit,
-          microTopic,
-          count,
-          difficulty: 'JRF',
-          pattern: 'MIXED',
-          customFocus: scope === 'full_syllabus' ? 'Full Prasthanatraya & 10 Vedanta Schools' : unit.title_sa
-        });
-        cbt = {
-          active: true,
-          questions: examQuestions,
-          currentIndex: 0,
-          answers: {},
-          status: {},
-          negativeMarking: negative,
-          secondsLeft: Math.max(examQuestions.length * 120, 300),
-          timerId: null
-        };
-        examQuestions.forEach((_, i) => { cbt.status[i] = i === 0 ? 'not_answered' : 'not_visited'; });
+        const btn = $('btnStartCbt');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ প্রশ্নপত্র তৈরি হচ্ছে...'; }
+        let qs = [];
+        try {
+          qs = await fetchFreshMcqs({ unit, subunit, microTopic, count, difficulty: 'JRF', pattern: 'MIXED' });
+        } catch {
+          qs = [...state.generatedMcqs, ...SYLLABUS_DATA.starter_mcqs].slice(0, count);
+        }
+        if (btn) { btn.disabled = false; btn.textContent = '🚀 NTA মক টেস্ট শুরু করুন'; }
+        if (!qs.length) return;
+
+        cbt = { active: true, questions: qs, currentIndex: 0, answers: {}, status: {}, negativeMarking: negative, secondsLeft: qs.length * 120, timerId: null };
+        qs.forEach((_, i) => { cbt.status[i] = i === 0 ? 'not_answered' : 'not_visited'; });
         $('cbtSetupPanel')?.classList.add('hidden');
         $('cbtResultPanel')?.classList.add('hidden');
         $('cbtActivePanel')?.classList.remove('hidden');
         renderCbtQuestion();
         renderCbtPalette();
         clearInterval(cbt.timerId);
-        const tick = () => {
+        cbt.timerId = setInterval(() => {
+          cbt.secondsLeft -= 1;
           const m = String(Math.floor(cbt.secondsLeft / 60)).padStart(2, '0');
           const s = String(cbt.secondsLeft % 60).padStart(2, '0');
           if ($('cbtTimerDisplay')) $('cbtTimerDisplay').textContent = `${m}:${s}`;
-          if (cbt.secondsLeft <= 0) { clearInterval(cbt.timerId); submitCbtExam(); }
-          cbt.secondsLeft -= 1;
-        };
-        tick();
-        cbt.timerId = setInterval(tick, 1000);
+          if (cbt.secondsLeft <= 0) submitCbtExam();
+        }, 1000);
       }
 
       function renderCbtQuestion() {
@@ -1591,18 +1307,13 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
         if (!q) return;
         if (cbt.status[i] === 'not_visited') cbt.status[i] = 'not_answered';
         if ($('cbtProgressText')) $('cbtProgressText').textContent = `Q ${i + 1} / ${cbt.questions.length}`;
-        const selected = cbt.answers[i];
-        const optsHtml = ['A', 'B', 'C', 'D'].map((key) => `
-          <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer sanskrit-text text-sm ${selected === key ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 font-semibold' : 'border-slate-200 dark:border-slate-700'}">
-            <input type="radio" name="cbt_opt" value="${key}" ${selected === key ? 'checked' : ''} class="mt-1 accent-indigo-600" />
-            <span><strong>(${key})</strong> ${escapeHtml(q.options[key] || '')}</span>
-          </label>`).join('');
+        const sel = cbt.answers[i];
         $('cbtQuestionBody').innerHTML = `
-          <div class="flex items-center justify-between text-xs"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold sanskrit-text">${escapeHtml(q.type)}</span><span class="text-slate-400 font-semibold">Marks: +2</span></div>
-          <h4 class="sanskrit-text font-semibold text-base">${escapeHtml(q.question_sanskrit)}</h4>${renderStatementsBlock(q.list_or_statements)}<div class="space-y-2.5">${optsHtml}</div>`;
-        $('cbtQuestionBody').querySelectorAll('input[name="cbt_opt"]').forEach((r) => {
-          r.addEventListener('change', (e) => { cbt.answers[i] = e.target.value; renderCbtQuestion(); });
-        });
+          <h4 class="sanskrit-text font-semibold text-base">${escapeHtml(q.question_sanskrit)}</h4>
+          <div class="space-y-2">
+            ${['A', 'B', 'C', 'D'].map((k) => `<label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer sanskrit-text text-sm ${sel === k ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 font-semibold' : 'border-slate-200 dark:border-slate-700'}"><input type="radio" name="cbt_opt" value="${k}" ${sel === k ? 'checked' : ''} class="mt-1 accent-indigo-600" /><span><strong>(${k})</strong> ${escapeHtml(q.options[k] || '')}</span></label>`).join('')}
+          </div>`;
+        $('cbtQuestionBody').querySelectorAll('input[name="cbt_opt"]').forEach((r) => r.addEventListener('change', (e) => { cbt.answers[i] = e.target.value; renderCbtQuestion(); }));
       }
 
       function renderCbtPalette() {
@@ -1611,7 +1322,7 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
         grid.innerHTML = '';
         cbt.questions.forEach((_, idx) => {
           const st = cbt.status[idx];
-          let cls = 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100';
+          let cls = 'bg-slate-200 dark:bg-slate-700';
           if (st === 'answered') cls = 'bg-emerald-500 text-white';
           else if (st === 'not_answered') cls = 'bg-rose-500 text-white';
           else if (st === 'marked' || st === 'answered_marked') cls = 'bg-purple-600 text-white';
@@ -1631,8 +1342,7 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
         const panel = $('cbtResultPanel');
         if (!panel) return;
         panel.classList.remove('hidden');
-        let correct = 0;
-        let wrong = 0;
+        let correct = 0, wrong = 0;
         cbt.questions.forEach((q, idx) => {
           const ans = cbt.answers[idx];
           if (!ans) return;
@@ -1640,40 +1350,27 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
           else { wrong += 1; recordAnswerStat(q, false); }
         });
         const score = (correct * 2) - (cbt.negativeMarking ? wrong * 0.5 : 0);
-        panel.innerHTML = `
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-3">
-            <h3 class="text-xl font-bold">📊 মক টেস্ট ফলাফল: ${score} / ${cbt.questions.length * 2}</h3>
-            <p class="text-xs text-slate-500">সঠিক: ${correct} | ভুল: ${wrong}</p>
-            <button id="btnNewCbt" type="button" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">নতুন মক টেস্ট দিন</button>
-          </div>`;
-        $('btnNewCbt')?.addEventListener('click', () => {
-          panel.classList.add('hidden');
-          $('cbtSetupPanel')?.classList.remove('hidden');
-        });
+        panel.innerHTML = `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-3"><h3 class="text-xl font-bold">📊 ফলাফল: ${score} / ${cbt.questions.length * 2}</h3><p class="text-xs text-slate-500">সঠিক: ${correct} | ভুল: ${wrong}</p><button id="btnNewCbt" type="button" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">নতুন মক টেস্ট</button></div>`;
+        $('btnNewCbt')?.addEventListener('click', () => { panel.classList.add('hidden'); $('cbtSetupPanel')?.classList.remove('hidden'); });
       }
 
       function renderAnalytics() {
         const acc = state.stats.totalAttempted > 0 ? Math.round((state.stats.totalCorrect / state.stats.totalAttempted) * 100) : 0;
         if ($('analyticsSummaryCards')) {
           $('analyticsSummaryCards').innerHTML = `
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-saffron-600">${state.stats.totalAttempted}</div><div class="text-xs text-slate-500">মোট অভ্যাসকৃত প্রশ্ন</div></div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-emerald-600">${acc}%</div><div class="text-xs text-slate-500">সামগ্রিক নির্ভুলতা</div></div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-indigo-600">${Object.keys(state.notesCache).length}</div><div class="text-xs text-slate-500">সংরক্ষিত গভীর নোটস</div></div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-amber-500">${state.bookmarks.length}</div><div class="text-xs text-slate-500">বুকমার্ককৃত প্রশ্ন</div></div>`;
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-saffron-600">${state.stats.totalAttempted}</div><div class="text-xs text-slate-500">মোট প্রশ্ন</div></div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-emerald-600">${acc}%</div><div class="text-xs text-slate-500">নির্ভুলতা</div></div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-indigo-600">${Object.keys(state.granularCache).length}</div><div class="text-xs text-slate-500">দশ-দর্শন একক</div></div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-amber-500">${state.bookmarks.length}</div><div class="text-xs text-slate-500">বুকমার্ক</div></div>`;
         }
         const bars = $('unitMasteryBars');
         if (!bars) return;
-        bars.innerHTML = '';
-        SYLLABUS_DATA.units.forEach((unit) => {
-          let att = 0;
-          let cor = 0;
-          unit.subunits.forEach((s) => {
-            const st = state.stats.subunitStats[s.id];
-            if (st) { att += st.attempted; cor += st.correct; }
-          });
+        bars.innerHTML = SYLLABUS_DATA.units.map((u) => {
+          let att = 0, cor = 0;
+          u.subunits.forEach((s) => { const st = state.stats.subunitStats[s.id]; if (st) { att += st.attempted; cor += st.correct; } });
           const pct = att > 0 ? Math.round((cor / att) * 100) : 0;
-          bars.innerHTML += `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold">পর্ব ${unit.number}: ${escapeHtml(unit.title_bn)}</span><span class="text-slate-500">${att > 0 ? `${pct}% (${cor}/${att})` : 'অভ্যাস হয়নি'}</span></div><div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:${att > 0 ? Math.max(pct, 6) : 0}%"></div></div></div>`;
-        });
+          return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold">পর্ব ${u.number}: ${escapeHtml(u.title_bn)}</span><span class="text-slate-500">${att > 0 ? `${pct}%` : 'অভ্যাস হয়নি'}</span></div><div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-500" style="width:${att > 0 ? Math.max(pct, 6) : 0}%"></div></div></div>`;
+        }).join('');
       }
 
       function triggerCleanPrint(title, html) {
@@ -1682,27 +1379,27 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
         const orig = document.title;
         document.title = title;
         printArea.innerHTML = html;
-        const cleanup = () => {
-          document.title = orig;
-          printArea.innerHTML = '';
-          window.removeEventListener('afterprint', cleanup);
-        };
+        const cleanup = () => { document.title = orig; printArea.innerHTML = ''; window.removeEventListener('afterprint', cleanup); };
         window.addEventListener('afterprint', cleanup);
         setTimeout(() => window.print(), 120);
       }
 
       function printDeepStudyNotes() {
-        const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
-        const cacheKey = getNoteCacheKey(subunit.id, microTopic);
-        const note = state.notesCache[cacheKey] || SYLLABUS_DATA.starter_notes?.[subunit.id] || buildFallbackNote(unit, subunit, microTopic);
-        triggerCleanPrint(`Prasthanatraya_Parva${unit.number}_Notes`, `<h1 class="sanskrit-text">${escapeHtml(note.title)}</h1><p>${escapeHtml(note.context)}</p>`);
+        const sel = state.granularSelection;
+        const meta = getGranularMeta(sel);
+        const data = state.granularCache[getGranularKey()] || buildLocalTenSchoolAnalysis();
+        const rows = (data.readings || []).map((r) => `<div class="print-avoid-break" style="margin-bottom:8px;"><strong>${escapeHtml(r.school_name)} (${escapeHtml(r.acharya)} — ${escapeHtml(meta.ref)}):</strong> ${escapeHtml(r.interpretation)}</div>`).join('');
+        triggerCleanPrint(
+          'Prasthanatraya_10_Vedanta',
+          `<h2>${escapeHtml(data.heading_bn || data.reference)} (${escapeHtml(meta.ref)})</h2><h1 class="sanskrit-text">${escapeHtml(data.heading_sa || '')}</h1><blockquote class="sanskrit-text" style="border-left:3px solid #c7540f;padding-left:10px;">${escapeHtml(data.original_sa || '')}</blockquote><p>${escapeHtml(data.translation_bn || '')}</p><p>${escapeHtml(data.summary_bn || '')}</p>${rows}`
+        );
       }
 
       function printBookmarkedMcqs() {
-        const bmSet = new Set(state.bookmarks);
-        const list = state.generatedMcqs.filter((q) => bmSet.has(q.id));
+        const bm = new Set(state.bookmarks);
+        const list = state.generatedMcqs.filter((q) => bm.has(q.id));
         if (!list.length) return showToast('কোনো প্রশ্ন বুকমার্ক করা নেই।');
-        triggerCleanPrint('Vedanta_Bookmarked_MCQs', list.map((q, i) => `<div style="margin-bottom:10px;"><strong>Q${i + 1}.</strong> <span class="sanskrit-text">${escapeHtml(q.question_sanskrit)}</span></div>`).join(''));
+        triggerCleanPrint('Bookmarked_Vedanta_MCQs', list.map((q, i) => `<p><strong>Q${i + 1}.</strong> ${escapeHtml(q.question_sanskrit)}</p>`).join(''));
       }
 
       function switchTab(tabName) {
@@ -1719,7 +1416,68 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
         });
         if (tabName === 'analytics') renderAnalytics();
         if (tabName === 'mcq') renderMcqFeed();
-        if (tabName === 'study') renderStudyNotes();
+        if (tabName === 'study') { renderStudyNotes(); renderGranularSection(); }
+      }
+
+      function bindGranularEvents() {
+        $('granTextSelect')?.addEventListener('change', (e) => {
+          state.granularSelection.text = e.target.value;
+          state.granularSelection.adhyaya = 1;
+          state.granularSelection.pada = 1;
+          state.granularSelection.item = 1;
+          saveState();
+          populateGranularSelectors();
+          renderGranularSection();
+        });
+        $('granGroupSelect')?.addEventListener('change', (e) => {
+          state.granularSelection.adhyaya = parseInt(e.target.value, 10) || 1;
+          state.granularSelection.item = 1;
+          saveState();
+          populateGranularSelectors();
+          renderGranularSection();
+        });
+        $('granSubGroupSelect')?.addEventListener('change', (e) => {
+          if (state.granularSelection.text === 'upanishad') state.granularSelection.upanishad = e.target.value;
+          else state.granularSelection.pada = parseInt(e.target.value, 10) || 1;
+          state.granularSelection.item = 1;
+          saveState();
+          populateGranularSelectors();
+          renderGranularSection();
+        });
+        $('granItemSelect')?.addEventListener('change', (e) => {
+          state.granularSelection.item = parseInt(e.target.value, 10) || 1;
+          saveState();
+          populateGranularSelectors();
+          renderGranularSection();
+        });
+        $('btnGranJump')?.addEventListener('click', () => {
+          const maxItem = getGranularMaxItem();
+          const val = Math.min(Math.max(parseInt($('granItemJumpInput')?.value, 10) || 1, 1), maxItem);
+          state.granularSelection.item = val;
+          saveState();
+          populateGranularSelectors();
+          renderGranularSection();
+        });
+        $('btnGranPrev')?.addEventListener('click', () => {
+          const maxItem = getGranularMaxItem();
+          state.granularSelection.item = state.granularSelection.item > 1 ? state.granularSelection.item - 1 : maxItem;
+          saveState();
+          populateGranularSelectors();
+          renderGranularSection();
+        });
+        $('btnGranNext')?.addEventListener('click', () => {
+          const maxItem = getGranularMaxItem();
+          state.granularSelection.item = state.granularSelection.item < maxItem ? state.granularSelection.item + 1 : 1;
+          saveState();
+          populateGranularSelectors();
+          renderGranularSection();
+        });
+        $('granSchoolFilter')?.addEventListener('change', (e) => {
+          state.schoolFilter = e.target.value;
+          saveState();
+          renderGranularSection();
+        });
+        $('btnGenerateGranularAI')?.addEventListener('click', generateGranularTenSchoolAI);
       }
 
       function bindGlobalDelegation() {
@@ -1727,11 +1485,7 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
           const target = event.target instanceof Element ? event.target.closest('button, [data-tab]') : null;
           if (!target) return;
           const tab = target.getAttribute('data-tab');
-          if (tab && target.classList.contains('nav-tab')) {
-            event.preventDefault();
-            switchTab(tab);
-            return;
-          }
+          if (tab && target.classList.contains('nav-tab')) { event.preventDefault(); switchTab(tab); return; }
           switch (target.id) {
             case 'btnToggleSidebar': event.preventDefault(); toggleMobileSidebar(); break;
             case 'btnThemeToggle': event.preventDefault(); state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); break;
@@ -1739,27 +1493,15 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
             case 'btnOpenPrefs': event.preventDefault(); showPrefsModal(true); break;
             case 'btnClosePrefs':
             case 'btnClosePrefsDone': event.preventDefault(); showPrefsModal(false); break;
-            case 'btnResetProgress':
-              event.preventDefault();
-              if (!isDoubleClickConfirmed(target, 'সব প্রগতি মুছতে আবার ক্লিক করুন।')) return;
-              localStorage.removeItem(STORAGE_KEY);
-              location.reload();
-              break;
+            case 'btnResetProgress': event.preventDefault(); if (!isDoubleClickConfirmed(target, 'সব প্রগতি মুছতে আবার ক্লিক করুন।')) return; localStorage.removeItem(STORAGE_KEY); location.reload(); break;
             case 'btnPrintNotes': event.preventDefault(); printDeepStudyNotes(); break;
             case 'btnRegenerateNotes': event.preventDefault(); generateDeepNotes(true); break;
-            case 'btnAnalyzeGranularItem': event.preventDefault(); generateGranularTenSchoolAnalysis(); break;
-            case 'btnPrevUnitItem': event.preventDefault(); stepGranularItem(-1); break;
-            case 'btnNextUnitItem': event.preventDefault(); stepGranularItem(1); break;
             case 'btnPrintBookmarks': event.preventDefault(); printBookmarkedMcqs(); break;
             case 'btnGenerateMcq': event.preventDefault(); handleGenerateMcqs(); break;
             case 'btnWeakAreaDrill':
             case 'btnWeakDrillFromMcq': event.preventDefault(); runWeakAreaDrill(); break;
             case 'btnStartCbt': event.preventDefault(); startCbtExam(); break;
-            case 'btnSubmitCbt':
-              event.preventDefault();
-              if (!isDoubleClickConfirmed(target, 'পরীক্ষা জমা দিতে আবার ক্লিক করুন।')) return;
-              submitCbtExam();
-              break;
+            case 'btnSubmitCbt': event.preventDefault(); if (!isDoubleClickConfirmed(target, 'পরীক্ষা জমা দিতে আবার ক্লিক করুন।')) return; submitCbtExam(); break;
             case 'btnCbtClear': event.preventDefault(); delete cbt.answers[cbt.currentIndex]; cbt.status[cbt.currentIndex] = 'not_answered'; renderCbtQuestion(); renderCbtPalette(); break;
             case 'btnCbtPrev': event.preventDefault(); if (cbt.currentIndex > 0) { cbt.currentIndex -= 1; renderCbtQuestion(); renderCbtPalette(); } break;
             case 'btnCbtSaveNext': event.preventDefault(); cbt.status[cbt.currentIndex] = cbt.answers[cbt.currentIndex] ? 'answered' : 'not_answered'; if (cbt.currentIndex < cbt.questions.length - 1) cbt.currentIndex += 1; renderCbtQuestion(); renderCbtPalette(); break;
@@ -1770,58 +1512,22 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
 
       function init() {
         bindGlobalDelegation();
+        bindGranularEvents();
         loadState();
         applyTheme();
         applyLanguage();
+        if (state.generatedMcqs.length === 0) state.generatedMcqs = SYLLABUS_DATA.starter_mcqs.map((q) => ({ ...q }));
         updateHeaderBadges();
         checkServiceHealth();
-
-        if (state.generatedMcqs.length === 0) {
-          state.generatedMcqs = SYLLABUS_DATA.starter_mcqs.map((q) => ({ ...q, userSelected: null }));
-        }
         renderSyllabusTree();
         updateTopicHeader();
         populateGranularSelectors();
+        renderGranularSection();
         switchTab(state.activeTab || 'study');
 
         $('syllabusSearch')?.addEventListener('input', (e) => renderSyllabusTree(e.target.value));
         $('sidebarOverlay')?.addEventListener('click', closeMobileSidebar);
         $('chkBookmarkedOnly')?.addEventListener('change', renderMcqFeed);
-
-        $('granTextSelect')?.addEventListener('change', (e) => {
-          state.granularSelection.text = e.target.value;
-          state.granularSelection.chapter = e.target.value === 'upanishad' ? 'isha' : (e.target.value === 'gita' ? 2 : 1);
-          state.granularSelection.pada = 1;
-          state.granularSelection.item = 1;
-          saveState();
-          populateGranularSelectors();
-          renderStudyNotes();
-        });
-        $('granChapterSelect')?.addEventListener('change', (e) => {
-          state.granularSelection.chapter = state.granularSelection.text === 'upanishad' ? e.target.value : parseInt(e.target.value, 10);
-          state.granularSelection.pada = 1;
-          state.granularSelection.item = 1;
-          saveState();
-          populateGranularSelectors();
-          renderStudyNotes();
-        });
-        $('granSubSelect')?.addEventListener('change', (e) => {
-          state.granularSelection.pada = parseInt(e.target.value, 10) || 1;
-          state.granularSelection.item = 1;
-          saveState();
-          populateGranularSelectors();
-          renderStudyNotes();
-        });
-        $('granItemSelect')?.addEventListener('change', (e) => {
-          state.granularSelection.item = parseInt(e.target.value, 10) || 1;
-          saveState();
-          renderStudyNotes();
-        });
-        $('schoolFilterSelect')?.addEventListener('change', (e) => {
-          state.granularSelection.schoolFilter = e.target.value;
-          saveState();
-          renderStudyNotes();
-        });
       }
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
