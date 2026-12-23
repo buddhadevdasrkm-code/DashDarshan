@@ -837,7 +837,8 @@
           school_name: sc.name_bn,
           acharya: sc.acharya,
           bhashya: sc.bhashya,
-          interpretation: `${meta.heading_bn} ("${meta.original_sa}") — ${sc.name_bn} মতে ${sc.acharya} (${sc.bhashya}) এই এককটিকে নিজস্ব তত্ত্বকাঠামো অনুযায়ী ব্যাখ্যা করেছেন। সম্পূর্ণ ভাষ্য-নির্ভর AI বিচার পেতে উপরে "এই এককের দশ-দর্শন বিচার তৈরি করুন (AI)" চাপুন।`,
+          source_citation: `${meta.ref} — ${sc.bhashya}`,
+          interpretation: `${meta.ref} ("${meta.original_sa}") — ${sc.name_bn} মতে ${sc.acharya} (${sc.bhashya}) এই এককটিকে নিজস্ব তত্ত্বকাঠামো অনুযায়ী ব্যাখ্যা করেছেন। সম্পূর্ণ ভাষ্য-নির্ভর AI বিচার পেতে উপরে "এই এককের দশ-দর্শন বিচার তৈরি করুন (AI)" চাপুন।`,
           emphasis: `${sc.acharya}-এর ভাষ্যগত অবস্থান`
         }));
         return {
@@ -847,7 +848,7 @@
           sanskrit_unit: meta.sanskrit_unit,
           original_sa: meta.original_sa,
           translation_bn: meta.translation_bn,
-          summary_bn: `${meta.heading_bn}-এর উপর প্রসিদ্ধ দশটি বেদান্ত দর্শনের তুলনামূলক কাঠামো নিচে দেওয়া হলো।`,
+          summary_bn: `${meta.ref} (${meta.heading_bn})-এর উপর প্রসিদ্ধ দশটি বেদান্ত দর্শনের তুলনামূলক কাঠামো নিচে দেওয়া হলো।`,
           readings
         };
       }
@@ -943,7 +944,10 @@
             </div>
 
             <div class="p-4 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border-l-4 border-saffron-500 space-y-1.5">
-              <div class="text-[11px] font-bold text-saffron-700 dark:text-amber-300">মূল পাঠ (সূত্র / শ্লোক / মন্ত্র)</div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-saffron-700 dark:text-amber-300">মূল পাঠ্যসূচি ও উল্লেখ (সূত্র / শ্লোক / মন্ত্র)</span>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-900 font-semibold text-saffron-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">${escapeHtml(meta.ref)} • ${escapeHtml(meta.sanskrit_unit)}</span>
+              </div>
               <p class="sanskrit-text font-semibold text-base sm:text-lg text-slate-900 dark:text-amber-100">${escapeHtml(displayOriginalSa)}</p>
               <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">${escapeHtml(displayTranslationBn)}</p>
             </div>
@@ -956,7 +960,7 @@
                     <span class="font-bold text-xs text-slate-900 dark:text-white">${escapeHtml(r.school_name)}</span>
                     <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(r.acharya)}</span>
                   </div>
-                  <div class="text-[11px] text-saffron-700 dark:text-amber-300 font-semibold">${escapeHtml(r.bhashya)}</div>
+                  <div class="text-[11px] text-saffron-700 dark:text-amber-300 font-semibold">${escapeHtml(r.source_citation || `${meta.ref} — ${r.bhashya}`)}</div>
                   <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">${escapeHtml(r.interpretation)}</p>
                 </div>
               `).join('')}
@@ -973,7 +977,7 @@
 
         const prompt = `
 You are an authority on Prasthanatraya and all 10 Vedanta schools.
-Analyze strictly this single unit: ${meta.heading_sa} (${meta.heading_bn}).
+Analyze strictly this single unit: ${meta.heading_sa} (${meta.heading_bn}, Reference: ${meta.ref}).
 Return ONLY a valid JSON object:
 {
   "reference": "${meta.ref}",
@@ -982,9 +986,9 @@ Return ONLY a valid JSON object:
   "sanskrit_unit": "${meta.sanskrit_unit}",
   "original_sa": "Exact complete Sanskrit sutra/shloka/mantra text in Devanagari",
   "translation_bn": "Accurate Bengali meaning/translation of the exact text",
-  "summary_bn": "Concise Bengali summary of this exact unit.",
+  "summary_bn": "Concise Bengali summary explicitly citing ${meta.ref}.",
   "readings": [
-    { "school_id": "advaita", "school_name": "অদ্বৈত বেদান্ত", "acharya": "আদি শঙ্করাচার্য", "bhashya": "শাঁকরভাষ্য", "interpretation": "...", "emphasis": "..." }
+    { "school_id": "advaita", "school_name": "অদ্বৈত বেদান্ত", "acharya": "আদি শঙ্করাচার্য", "bhashya": "শাঁকরভাষ্য", "source_citation": "${meta.ref} — শাঁকরভাষ্য", "interpretation": "...", "emphasis": "..." }
   ]
 }
 Include all 10 schools: advaita, vishishtadvaita, dvaita, dvaitadvaita, shuddhadvaita, achintya, shaiva_vishishta, veerashaiva, bhaskara, vijnana.
@@ -995,7 +999,7 @@ Include all 10 schools: advaita, vishishtadvaita, dvaita, dvaitadvaita, shuddhad
             state.granularCache[key] = { ...meta, ...result };
             saveState();
             renderGranularSection();
-            showToast(`${meta.heading_bn}-এর দশ-দর্শন বিচার সংরক্ষিত হয়েছে!`);
+            showToast(`${meta.ref}-এর দশ-দর্শন বিচার সংরক্ষিত হয়েছে!`);
           }
         } catch (err) {
           showToast(err.message, 5000);
@@ -1388,7 +1392,7 @@ Include all 10 schools: advaita, vishishtadvaita, dvaita, dvaitadvaita, shuddhad
         const sel = state.granularSelection;
         const meta = getGranularMeta(sel);
         const data = state.granularCache[getGranularKey()] || buildLocalTenSchoolAnalysis();
-        const rows = (data.readings || []).map((r) => `<div class="print-avoid-break" style="margin-bottom:8px;"><strong>${escapeHtml(r.school_name)} (${escapeHtml(r.acharya)} — ${escapeHtml(meta.ref)}):</strong> ${escapeHtml(r.interpretation)}</div>`).join('');
+        const rows = (data.readings || []).map((r) => `<div class="print-avoid-break" style="margin-bottom:8px;"><strong>${escapeHtml(r.school_name)} (${escapeHtml(r.acharya)} — ${escapeHtml(r.source_citation || `${meta.ref} — ${r.bhashya}`)}):</strong> ${escapeHtml(r.interpretation)}</div>`).join('');
         triggerCleanPrint(
           'Prasthanatraya_10_Vedanta',
           `<h2>${escapeHtml(data.heading_bn || data.reference)} (${escapeHtml(meta.ref)})</h2><h1 class="sanskrit-text">${escapeHtml(data.heading_sa || '')}</h1><blockquote class="sanskrit-text" style="border-left:3px solid #c7540f;padding-left:10px;">${escapeHtml(data.original_sa || '')}</blockquote><p>${escapeHtml(data.translation_bn || '')}</p><p>${escapeHtml(data.summary_bn || '')}</p>${rows}`
