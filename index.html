@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रस्थानत्रयी-वेदान्त-साधना | দশ বেদান্ত দর্শন ও প্রস্থানত্রয়</title>
+
+  <!-- Google Fonts: Noto Sans Bengali & Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Bengali"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+            devanagari: ['"Noto Sans Devanagari"', '"Noto Sans Bengali"', 'serif']
+          },
+          colors: {
+            saffron: { 50: '#fff8ed', 100: '#ffefd4', 500: '#e06d1b', 600: '#c7540f', 700: '#a33f0d' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Noto Sans Bengali', 'Noto Sans Devanagari', sans-serif; }
+    .sanskrit-text { font-family: 'Noto Sans Devanagari', serif; line-height: 1.75; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.45); border-radius: 999px; }
+    @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+    .skeleton { background: linear-gradient(90deg, rgba(156,163,175,0.15) 25%, rgba(156,163,175,0.3) 50%, rgba(156,163,175,0.15) 75%); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; }
+    @media print {
+      @page { size: A4; margin: 14mm 12mm; }
+      html, body { background: #ffffff !important; color: #0f172a !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body > *:not(#printArea) { display: none !important; }
+      #printArea { display: block !important; width: 100% !important; color: #0f172a !important; font-family: 'Noto Sans Bengali', 'Noto Sans Devanagari', sans-serif; }
+      .print-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
+      .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+      .print-table th { background-color: #f1f5f9 !important; font-weight: 700; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button id="btnToggleSidebar" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-saffron-500 to-amber-600 text-white font-bold flex items-center justify-center sanskrit-text text-lg shadow-sm">ॐ</span>
+          <div>
+            <h1 class="font-bold text-sm sm:text-base leading-tight sanskrit-text text-slate-900 dark:text-white">प्रस्थानत्रयी-वेदान्त-साधना</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none">ব্রহ্মসূত্র • গীতা • দশ উপনিষদ • দশ বেদান্ত</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Tabs (Desktop) -->
+      <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1" id="desktopNav">
+        <button data-tab="study" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">গভীর পাঠ</button>
+        <button data-tab="mcq" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">অফুরন্ত MCQ</button>
+        <button data-tab="cbt" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">NTA মক টেস্ট</button>
+        <button data-tab="analytics" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">অ্যানালিটিক্স</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <span id="serviceStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="serviceStatusText">AI লাইভ</span>
+        </span>
+        <button id="btnLangToggle" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" title="Switch Interface Language">संस्कृतम्</button>
+        <button id="btnThemeToggle" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" title="Toggle Dark Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button id="btnOpenPrefs" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" title="Study Preferences">
+          <span class="hidden sm:inline" data-i18n="prefs">পছন্দ</span>
+          <span class="sm:hidden">⚙️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Mode Tabs -->
+    <div class="md:hidden flex border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1.5 gap-1 overflow-x-auto">
+      <button data-tab="study" class="nav-tab flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium text-center">গভীর পাঠ</button>
+      <button data-tab="mcq" class="nav-tab flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium text-center">অফুরন্ত MCQ</button>
+      <button data-tab="cbt" class="nav-tab flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium text-center">NTA মক</button>
+      <button data-tab="analytics" class="nav-tab flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium text-center">অ্যানালিটিক্স</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+
+    <aside id="sidebar" class="fixed lg:sticky top-14 left-0 z-40 h-[calc(100vh-3.5rem)] w-80 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="syllabus_tree">সম্পূর্ণ সিলেবাস (৬ পর্ব)</h2>
+          <span id="sidebarSolvedBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-saffron-100 dark:bg-saffron-700/30 text-saffron-700 dark:text-amber-300 font-semibold">0 প্রশ্ন</span>
+        </div>
+        <input id="syllabusSearch" type="text" placeholder="খুঁজুন (যেমন: অদ্বৈত, গীতা, কঠ, মধ্ব)..." class="w-full px-3 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-saffron-500 focus:bg-white dark:focus:bg-slate-950 outline-none" />
+      </div>
+      <div id="syllabusTree" class="flex-1 overflow-y-auto custom-scroll p-2 space-y-1.5"></div>
+    </aside>
+
+    <main class="flex-1 min-w-0 p-3 sm:p-6 overflow-y-auto space-y-4">
+      <!-- Active Topic Banner -->
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span id="activeUnitBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-saffron-100 dark:bg-saffron-700/30 text-saffron-700 dark:text-amber-300 mb-1">পর্ব ১</span>
+          <h2 id="activeSubunitTitle" class="text-sm sm:text-base font-bold sanskrit-text text-slate-900 dark:text-white truncate"></h2>
+          <p id="activeSubunitBn" class="text-xs text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">দশ বেদান্ত বিচার সক্রিয়</span>
+        </div>
+      </div>
+
+      <!-- TAB 1: DEEP STUDY MODE -->
+      <section id="tab-study" class="tab-panel space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-700 dark:text-slate-300" data-i18n="deep_study_title">गहन अध्ययन / গভীর পাঠ ও তুলনামূলক ছক</h3>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnPrintNotes" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">🖨️ PDF ডাউনলোড / প্রিন্ট</button>
+            <button id="btnRegenerateNotes" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🔄 নতুন করে গভীর নোটস (AI)</button>
+          </div>
+        </div>
+        <div id="studyNotesContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 2: INFINITE TOUGH MCQ ENGINE -->
+      <section id="tab-mcq" class="tab-panel hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">কঠিনতা (Difficulty)</label>
+              <select id="mcqDifficulty" class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="JRF" selected>JRF Standard (উচ্চমান)</option>
+                <option value="Extreme">Extreme Scholarly (কঠিনতম)</option>
+                <option value="NET">NET / WB SET (মধ্যম-উচ্চ)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">প্রশ্নের ধরন (Pattern)</label>
+              <select id="mcqPattern" class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="MIXED">মিশ্র NTA প্যাটান (সব রকম)</option>
+                <option value="Assertion-Reason">অভিকথন-তর্ক (A & R)</option>
+                <option value="Match List">সুমেলনম্ (Match List)</option>
+                <option value="Statement I & II">কথনম্-I ও কথনম্-II</option>
+                <option value="Chronological">কালক্রম / ক্রমনির্ধারণ</option>
+                <option value="Multi-Statement">বহুবিকল্প সংযোজন (A ও C)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">প্রশ্ন সংখ্যা</label>
+              <select id="mcqCount" class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="5" selected>৫টি নতুন প্রশ্ন</option>
+                <option value="8">৮টি নতুন প্রশ্ন</option>
+                <option value="10">১০টি নতুন প্রশ্ন</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button id="btnGenerateMcq" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-saffron-500 to-amber-600 text-white hover:opacity-95 shadow-sm transition">✨ অফুরন্ত প্রশ্ন তৈরি করুন</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="chkBookmarkedOnly" class="rounded accent-saffron-500" />
+                <span>শুধু বুকমার্ক করা প্রশ্ন দেখুন</span>
+              </label>
+              <span id="memoryBufferBadge" class="text-slate-500 dark:text-slate-400">মেমোরি বাফার: ০টি টপিক সংরক্ষিত</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btnPrintBookmarks" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">🖨️ বুকমার্ক PDF ডাউনলোড</button>
+              <button id="btnWeakDrillFromMcq" class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">🎯 দুর্বল বিষয়ের ড্রিল (Weak Area Drill)</button>
+            </div>
+          </div>
+        </div>
+        <div id="mcqFeedContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 3: NTA CBT MOCK TEST SIMULATOR -->
+      <section id="tab-cbt" class="tab-panel hidden space-y-4">
+        <div id="cbtSetupPanel" class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm max-w-2xl mx-auto space-y-4">
+          <div class="text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 mb-2">NTA CBT Exam Simulator</span>
+            <h3 class="text-xl font-bold">প্রস্থানত্রয় ও দশ বেদান্ত মক টেস্ট</h3>
+            <p class="text-xs text-slate-500 mt-1">টাইমার, কালার-কোডেড কোয়েশ্চেন প্যালেট ও পর্ব-ভিত্তিক স্কোর বিশ্লেষণসহ</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold mb-1">পরীক্ষার পরিধি (Scope)</label>
+              <select id="cbtScope" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="current_unit">বর্তমান নির্বাচিত পর্ব</option>
+                <option value="full_syllabus">সম্পূর্ণ সিলেবাস (৬ পর্ব মিশ্র)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">প্রশ্ন ও সময়</label>
+              <select id="cbtLength" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="5">৫টি প্রশ্ন (১০ মিনিট - কুইক টেস্ট)</option>
+                <option value="10" selected>১০টি প্রশ্ন (২০ মিনিট)</option>
+                <option value="20">২০টি প্রশ্ন (৩৫ মিনিট)</option>
+              </select>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 cursor-pointer">
+            <input type="checkbox" id="cbtNegativeMarking" class="rounded accent-saffron-500" />
+            <span>নেগেটিভ মার্কিং চালু করুন (-০.৫০ প্রতি ভুল উত্তরে)</span>
+          </label>
+          <button id="btnStartCbt" class="w-full py-3 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow transition">🚀 NTA মক টেস্ট শুরু করুন</button>
+        </div>
+
+        <div id="cbtActivePanel" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-900 text-white">
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-sm sanskrit-text">NTA Vedanta CBT</span>
+              <span id="cbtProgressText" class="text-xs px-2 py-0.5 rounded bg-slate-700">Q 1 / 10</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-mono font-bold text-amber-400">⏱ <span id="cbtTimerDisplay">20:00</span></span>
+              <button id="btnSubmitCbt" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500">পরীক্ষা জমা দিন</button>
+            </div>
+          </div>
+          <div class="grid lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between min-h-[420px]">
+              <div id="cbtQuestionBody" class="space-y-4"></div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-5 mt-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex gap-2">
+                  <button id="btnCbtClear" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">উত্তর মুছুন</button>
+                  <button id="btnCbtMarkReview" class="px-3 py-2 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white">রিভিউ চিহ্নিত ও পরের প্রশ্ন</button>
+                </div>
+                <div class="flex gap-2">
+                  <button id="btnCbtPrev" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">পূর্ববর্তী</button>
+                  <button id="btnCbtSaveNext" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">সেভ ও পরবর্তী ➔</button>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Palette</h4>
+              <div id="cbtPaletteGrid" class="grid grid-cols-5 gap-2"></div>
+              <div class="grid grid-cols-2 gap-2 text-[11px] pt-3 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Answered</div>
+                <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span> Not Answered</div>
+                <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-600 inline-block"></span> Marked for Review</div>
+                <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Not Visited</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="cbtResultPanel" class="hidden space-y-4"></div>
+      </section>
+
+      <!-- TAB 4: ANALYTICS -->
+      <section id="tab-analytics" class="tab-panel hidden space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="analyticsSummaryCards"></div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base">পর্ব-ভিত্তিক দক্ষতা ও দুর্বল জায়গা</h3>
+              <p class="text-xs text-slate-500">যে উপবিভাগগুলোতে আপনার স্কোর ৬০%-এর নিচে, সেগুলোর জন্য স্বয়ংক্রিয় ড্রিল চালু করুন।</p>
+            </div>
+            <button id="btnWeakAreaDrill" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm">🎯 Weak Area Drill শুরু করুন</button>
+          </div>
+          <div id="unitMasteryBars" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Preferences Modal -->
+  <div id="prefsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="font-bold text-base">🎓 অধ্যয়ন পছন্দ ও ডেটা</h3>
+        <button id="btnClosePrefs" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p>এই অ্যাপে সমগ্র ব্রহ্মসূত্র (৪ অধ্যায়, ১৬ পাদ), শ্রীমদ্ভগবদ্গীতা (১৮ অধ্যায়), প্রসিদ্ধ ১০ উপনিষদ এবং প্রসিদ্ধ ১০ বেদান্ত দর্শনের তুলনামূলক বিচার অন্তর্ভুক্ত আছে। লাইভ AI নোটস ও প্রশ্ন তৈরির জন্য সার্ভার-প্রক্সি ব্যবহৃত হয়; অফলাইনেও সমৃদ্ধ নোটস, তুলনামূলক ছক ও MCQ সক্রিয় থাকে।</p>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+        <button id="btnResetProgress" class="px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">প্রগতি রিসেট</button>
+        <button id="btnClosePrefsDone" class="px-4 py-2 rounded-lg text-xs font-bold bg-saffron-500 hover:bg-saffron-600 text-white">ঠিক আছে</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-xl"></div>
+  <div id="printArea" class="hidden"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'prasthanatraya_vedanta_sadhana_v1';
+      const WORKER_PROXY_URL = 'https://workers-playground-blue-brook-e550.buddhadev-das-rkmvu.workers.dev';
+
+      const I18N = {
+        bn: {
+          prefs: 'পছন্দ',
+          syllabus_tree: 'সম্পূর্ণ সিলেবাস (৬ পর্ব)',
+          deep_study_title: 'गहन अध्ययन / গভীর পাঠ ও তুলনামূলক ছক',
+          tabs: { study: 'গভীর পাঠ', mcq: 'অফুরন্ত MCQ', cbt: 'NTA মক টেস্ট', analytics: 'অ্যানালিটিক্স' },
+          langBtn: 'संस्कृतम्'
+        },
+        sa: {
+          prefs: 'व्यवस्था',
+          syllabus_tree: 'सम्पूर्णः पाठ्यक्रमः (६ पर्वाणि)',
+          deep_study_title: 'गहनम् अध्ययनं तुलनात्मककोष्ठकं च',
+          tabs: { study: 'गहनपाठः', mcq: 'अनन्त-प्रश्नाः', cbt: 'NTA परीक्षा', analytics: 'विश्लेषणम्' },
+          langBtn: 'বাংলা'
+        }
+      };
+
+      const SYLLABUS_DATA = {
+        units: [
+          {
+            id: 'p1', number: 1,
+            title_sa: 'ब्रह्मसूत्रम् — समग्रः चतुःसूत्री-चतुःपादीय-विमर्शः',
+            title_bn: 'সমগ্র ব্রহ্মসূত্র (৪ অধ্যায়, ১৬ পাদ)',
+            subunits: [
+              { id: 'p1_1', title_sa: 'प्रथमः अध्यायः — समन्वयाध्यायः (सगुण-निर्गुण-ब्रह्मसमन्वयः)', title_bn: '১ম অধ্যায়: সমন্বয়াধ্যায় (১ম-৪র্থ পাদ)' },
+              { id: 'p1_2', title_sa: 'द्वितीयः अध्यायः — अविरोधाध्यायः (परमतखण्डनम्)', title_bn: '২য় অধ্যায়: অবিরোধাধ্যায় (সাংখ্য-যোগ-বৌদ্ধ-জৈন খণ্ডন)' },
+              { id: 'p1_3', title_sa: 'तृतीयः अध्यायः — साधनाध्यायः (उपासना-विद्या-विचारः)', title_bn: '৩য় অধ্যায়: সাধনাধ্যায় (বিদ্যা, উপাসনা ও গতি)' },
+              { id: 'p1_4', title_sa: 'चतुर्थः अध्यायः — फलाध्यायः (मुक्ति-क्रममुक्ति-विचारः)', title_bn: '৪র্থ অধ্যায়: ফলাধ্যায় (জীবন্মুক্তি ও ব্রহ্মপ্রাপ্তি)' }
+            ]
+          },
+          {
+            id: 'p2', number: 2,
+            title_sa: 'श्रीमद्भगवद्गीता — अष्टादशाध्याय-दर्शनम्',
+            title_bn: 'শ্রীমদ্ভগবদ্গীতা (১৮ অধ্যায় ও প্রস্থানত্রয়-সমন্বয়)',
+            subunits: [
+              { id: 'p2_1', title_sa: 'कर्मयोग-षट्कम् (अध्यायाः १-६)', title_bn: 'কর্মযোগ ষটক (অধ্যায় ১-৬)' },
+              { id: 'p2_2', title_sa: 'भक्तियोग-षट्कम् (अध्यायाः ७-१२)', title_bn: 'ভক্তিযোগ ষটক (অধ্যায় ৭-১২)' },
+              { id: 'p2_3', title_sa: 'ज्ञानयोग-षट्कम् (अध्यायाः १३-१८)', title_bn: 'জ্ঞানযোগ ষটক (অধ্যায় ১৩-১৮)' }
+            ]
+          },
+          {
+            id: 'p3', number: 3,
+            title_sa: 'दशोपनिषदः — प्रस्थानत्रय-श्रुतिप्रस्थानम्',
+            title_bn: 'প্রসিদ্ধ দশটি উপনিষদ (ঈশ থেকে শ্বেতাশ্বতর/মাণ্ডূক্য)',
+            subunits: [
+              { id: 'p3_1', title_sa: 'ईश, केन, कठ, प्रश्न, मुण्डक उपनिषदः', title_bn: 'প্রথম পঞ্চক: ঈশ, কেন, কঠ, প্রশ্ন, মুণ্ডক' },
+              { id: 'p3_2', title_sa: 'माण्डूक्य, तैत्तिरीय, ऐतरेय, छान्दोग्य, बृहदारण्यक उपनिषदः', title_bn: 'দ্বিতীয় পঞ্চক: মাণ্ডূক্য, তৈত্তিরীয়, ঐতরেয়, ছান্দোগ্য, বৃহদারণ্যক' }
+            ]
+          },
+          {
+            id: 'p4', number: 4,
+            title_sa: 'दशवेदान्तदर्शनानि — अद्वैत-विशिष्टाद्वैत-द्वैत-प्रभृतयः',
+            title_bn: 'প্রসিদ্ধ দশটি বেদান্ত দর্শনের বিচার (১-৫)',
+            subunits: [
+              { id: 'p4_1', title_sa: 'अद्वैतवादः (शङ्करः), विशिष्टाद्वैतम् (रामानुजः), द्वैतम् (मध्वः)', title_bn: 'অদ্বৈত (শঙ্কর), বিশিষ্টাদ্বৈত (রামানুজ), দ্বৈত (মধ্ব)' },
+              { id: 'p4_2', title_sa: 'द्वैताद्वैतम् (निम्बार्कः), शुद्धाद्वैतम् (वल्लभः)', title_bn: 'দ্বৈতাদ্বৈত (নিম্বার্ক), শুদ্ধাদ্বৈত (বল্লভ)' }
+            ]
+          },
+          {
+            id: 'p5', number: 5,
+            title_sa: 'दशवेदान्तदर्शनानि — अचिन्त्यभेदाभेद-प्रभृतयः',
+            title_bn: 'প্রসিদ্ধ দশটি বেদান্ত দর্শনের বিচার (৬-১০)',
+            subunits: [
+              { id: 'p5_1', title_sa: 'अचिन्त्यभेदाभेदः (चैतन्यः), भेदाभेदः (भास्करः), शिवाAdvaitam (श्रीकण्ठः)', title_bn: 'অচিন্ত্যভেদাভেদ (চৈতন্য), ভেদাভেদ (ভাস্কর), শৈব বিশিষ্টাদ্বৈত (শ্রীকণ্ঠ)' },
+              { id: 'p5_2', title_sa: 'वीरशैव-शक्तिविशिष्टाद्वैतम् (श्रीपतिः), शुद्धद्वैत-आचार्याः', title_bn: 'শক্তিবিশিষ্টাদ্বৈত (শ্রীপতি) ও দশমত-সমন্বয়' }
+            ]
+          },
+          {
+            id: 'p6', number: 6,
+            title_sa: 'प्रस्थानत्रय-दशवेदान्त-तुलनात्मक-विमर्शः',
+            title_bn: 'প্রস্থানত্রয়ের উপর দশ বেদান্তের তুলনামূলক বিচার',
+            subunits: [
+              { id: 'p6_1', title_sa: 'ब्रह्म-जीव-जगत्-मोक्ष-साधन-चतुष्टय-विचारः', title_bn: 'ব্রহ্ম, জীব, জগৎ, মায়া/শক্তি ও মোক্ষের তুলনা' }
+            ]
+          }
+        ],
+        micro_topics: {
+          p1_1: ['अथातो ब्रह्मजिज्ञासा (१.१.१)', 'जन्माद्यस्य यतः (१.१.२)', 'शास्त्रयोनित्वात् (१.१.३)', 'तत्तु समन्वयात् (१.१.४)', 'आनन्दमयाधिकरणम्'],
+          p1_2: ['स्मृत्यनवकाशदोषः (साङ्ख्यखण्डनम्)', 'नासतोऽदृष्टत्वात् (असत्कार्यवादखण्डनम्)', 'उत्पत्त्यसम्भवात् (बौद्धमतखण्डनम्)', 'नैकास्मिन्नसम्भवात् (जैनमतखण्डनम्)'],
+          p1_3: ['शास्त्रदृष्ट्या उपदेशः', 'अङ्गावबद्धाः विद्याः', 'अपश्चात् (प्राणविद्या)', 'अक्षरं धियां (अक्षरविद्या)'],
+          p1_4: ['आवृत्तिरसकृदुपदेशात्', 'अनावृत्तिः शब्दात् (४.४.२२)', 'जगद्व्यापारवर्जम् (४.४.१७)'],
+          p2_1: ['अर्जुनविषादयोगः', 'साङ्ख्ययोगः (स्थितप्रज्ञः)', 'कर्मयोगः', 'ध्यानयोगः (६)'],
+          p2_2: ['ज्ञानविज्ञानयोगः', 'अक्षरब्रह्मयोगः', 'राजविद्याराजगुह्ययोगः', 'भक्तियोगः (१२)'],
+          p2_3: ['क्षेत्रक्षेत्रज्ञविभागयोगः', 'गुणत्रयविभागयोगः', 'पुरुषोत्तमयोगः', 'मोक्षसंन्यासयोगः (१८)'],
+          p3_1: ['ईशोपनिषत् (विद्या-अविद्या)', 'केनोपनिषत् (यक्षोपाख्यानम्)', 'कठोपनिषत् (नचिकेता-यमसंवादः)', 'प्रश्नोपनिषत् (षट् प्रश्नाः)', 'मुण्डकोपनिषत् (परा-अपरा विद्या)'],
+          p3_2: ['माण्डूक्योपनिषत् (चतुष्पाद आत्मा)', 'तैत्तिरीयोपनिषत् (पञ्चकोशः)', 'ऐतरेयोपनिषत् (प्रज्ञानं ब्रह्म)', 'छान्दोग्योपनिषत् (तत्त्वमसि)', 'बृहदारण्यकोपनिषत् (अहं ब्रह्मास्मि)'],
+          p4_1: ['अद्वैतवादः — शङ्कराचार्यः', 'विशिष्टाद्वैतम् — रामानुजाचार्यः', 'द्वैतवादः — मध्वाचार्यः'],
+          p4_2: ['द्वैताद्वैतम् / भेदाभेदः — निम्बार्काचार्यः', 'शुद्धाद्वैतम् — वल्लभाचार्यः'],
+          p5_1: ['अचिन्त्यभेदाभेदः — श्रीचैतन्यः / बलदेव विद्याभूषणः', 'औपाधिक भेदाभेदः — भास्कराचार्यः', 'शिवाAdvaitam / शैवविशिष्टाद्वैतम् — श्रीकण्ठः'],
+          p5_2: ['शक्तिविशिष्टाद्वैतम् — श्रीपतिपण्डितः', 'दशवेदान्त-आचार्य-भाष्य-सूची'],
+          p6_1: ['कार्यकारणवादः (विवर्त-परिणाम-आरम्भ)', 'साधन-विमर्शः (ज्ञान-भक्ति-কর্ম)', 'मुक्ति-स्वरूपम् (जीवन्मुक्ति-विदेह-सायुज्य)']
+        },
+        study_plan_template: {
+          steps_per_micro_topic: [
+            'মূল সূত্র / শ্লোক / মন্ত্র ও আচার্য-ভাষ্যের তাৎপর্য অনুধাবন',
+            'দশ বেদান্ত দর্শনের মধ্যে তাত্ত্বিক পার্থক্য ও সমন্বয় যাচাই',
+            'পরীক্ষা-উপযোগী ভ্রম-নিরোধ (Exam Traps) স্মরণ',
+            'অন্তত ৫টি NTA-মানের MCQ বা অভিকথন-তর্ক অনুশীলন'
+          ]
+        },
+        starter_notes: {
+          p1_1: {
+            title: 'ब्रह्मसूत्रम् (१.१.१-१.१.४) — चतुःसूत्री ও সমন্বয়-বিচার',
+            context: 'প্রস্থানত্রয়ের ন্যায়প্রস্থান হলো বাদরায়ণ ব্যাস প্রণীত ব্রহ্মসূত্র। এর প্রথম অধ্যায়ের প্রথম চারটি সূত্রকে "চতুःসূত্রী" বলা হয়। শঙ্করের মতে ১.১.৪ সূত্রে "তৎ তু সমন্বয়াৎ" দ্বারা সকল বেদান্ত বাক্য নির্গুণ ব্রহ্মে সমন্বিত; অন্যদিকে রামানুজ, মধ্ব ও বল্লভ নিজ নিজ তত্ত্বানুসারে সগুণ/পরম পুরুষে সমন্বয় দেখান।',
+            key_quotes: [
+              { quote: 'अथातो ब्रह्मजिज्ञासा।', source: 'ब्रह्मसूत्रम् १.१.१', meaning: 'অতএব (সাধনচতুষ্টয়ের পর) ব্রহ্মজিজ্ঞাসা কর্তব্য।' },
+              { quote: 'जन्माद्यस्य यतः।', source: 'ब्रह्मसूत्रम् १.१.२', meaning: 'যাহা হইতে এই জগতের জন্ম, স্থিতি ও লয় হয়, তাহাই ব্রহ্ম।' },
+              { quote: 'तत्तु समन्वयात्।', source: 'ब्रह्मसूत्रम् १.१.४', meaning: 'শাস্ত্রের সমন্বয়বশত ব্রহ্মই একমাত্র জ্ঞেয়।' }
+            ],
+            comparative_table: {
+              headers: ['দর্শনের নাম', 'আচার্য', 'ভাষ্য', 'ব্রহ্ম-স্বরূপ'],
+              rows: [
+                ['অদ্বৈত বেদান্ত', 'আদি শঙ্করাচার্য', 'শারীরক / শাঙ্কর ভাষ্য', 'নির্গুণ, নির্বিশেষ সচ্চিদানন্দ'],
+                ['বিশিষ্টাদ্বৈত', 'রামানুজাচার্য', 'শ্রীভাষ্য', 'সবিশেষ নারায়ণ (চিৎ-অচিৎ বিশিষ্ট)'],
+                ['দ্বৈত বেদান্ত', 'মধ্বাচার্য', 'পূর্ণপ্রজ্ঞ ভাষ্য', 'স্বতন্ত্র বিষ্ণু; জীব-জগৎ পরতন্ত্র']
+              ]
+            },
+            exam_traps: [
+              'ব্রহ্মসূত্রের প্রথম সূত্র "অথাतो ব্রহ্মজিজ্ঞাসা"-তে "অতঃ" শব্দের অর্থ শঙ্করের মতে সাধনচতুষ্টয়সম্পত্তি, মধ্বের মতে বেদাধ্যয়ন ও বিষ্ণুপ্রসাদ।',
+              'চতুःসূত্রীর ৪র্থ সূত্র "তৎ তু সমন্বয়াৎ" (১.१.४)—অনেকে ভুল করে ১.१.२ মনে করেন।'
+            ]
+          },
+          p4_1: {
+            title: 'दशवेदान्तदर्शनानि — অদ্বৈত, বিশিষ্টাদ্বৈত ও দ্বৈত বিচার',
+            context: 'প্রস্থানত্রয়ের ব্যাখ্যাকে কেন্দ্র করে ভারতীয় দর্শনে দশটি প্রধান বেদান্ত মতবাদ বিকশিত হয়েছে। শঙ্করের অদ্বৈত যেখানে মায়াবাদের মাধ্যমে অদ্বয় ব্রহ্ম প্রতিষ্ঠা করে, সেখানে রামানুজের বিশিষ্টাদ্বৈত শরীর-শরীরী ভাবে চিৎ-অচিৎকে ব্রহ্মের বিশেষণ বলে এবং মধ্বের দ্বৈত পঞ্চভেদ স্বীকার করে।',
+            key_quotes: [
+              { quote: 'ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः।', source: 'अद्वैतपरम्परा', meaning: 'ব্রহ্মই সত্য, জগৎ ব্যবহারিক স্তরে মিথ্যা, জীব ব্রহ্ম ভিন্ন নয়।' },
+              { quote: 'हरिः सर्वोत्तमः।', source: 'द्वैतवेदान्तः', meaning: 'শ্রীহরিই সর্বাপেক্ষা উত্তম ও স্বাধীন তত্ত্ব।' }
+            ],
+            comparative_table: {
+              headers: ['মতবাদ', 'আচার্য', 'কার্যকারণবাদ', 'মুক্তির স্বরূপ'],
+              rows: [
+                ['অদ্বৈত', 'শঙ্কর', 'বিবর্তবাদ', 'স্বরূপে অবস্থান / কৈবল্য'],
+                ['বিশিষ্টাদ্বৈত', 'রামানুজ', 'সৎকার্য পরিণামবাদ', 'বৈকুণ্ঠপ্রাপ্তি ও সেবা'],
+                ['দ্বৈত', 'মধ্ব', 'আরম্ভ/পরিণাম-সমন্বয়', 'আনন্দতারতম্যসহ বিষ্ণুলোক']
+              ]
+            },
+            exam_traps: [
+              'শ্রীভাষ্য রচয়িতা রামানুজাচার্য; পূর্ণপ্রজ্ঞ ভাষ্য রচয়িতা মধ্বাচার্য।'
+            ]
+          }
+        },
+        starter_mcqs: [
+          {
+            id: 'st_ved_1',
+            unit_id: 'p1',
+            subunit_id: 'p1_1',
+            micro_topic: 'अथातो ब्रह्मजिज्ञासा (१.१.१)',
+            type: 'सुमेलनम् (Match List)',
+            difficulty: 'JRF',
+            question_sanskrit: 'अधोलिखितं सूचीद्वयं सम्यक् सुमेलयित्वा समुचितं विकल्पं चिनुत (वेदान्तभाष्यकाराः)—',
+            list_or_statements: [
+              'सूची-I (आचार्यः) | सूची-II (भाष्यम् / मतम्)',
+              'A. शङ्कराचार्यः | I. श्रीभाष्यम्',
+              'B. रामानुजाचार्यः | II. पूर्णप्रज्ञभाष्यम्',
+              'C. मध्वाचार्यः | III. अण्वभाष्यम् (गोविन्दभाष्यम्)',
+              'D. बलदेवविद्याभूषणः | IV. शारीरकभाष्यम्'
+            ],
+            options: {
+              A: 'A-IV, B-I, C-II, D-III',
+              B: 'A-I, B-IV, C-III, D-II',
+              C: 'A-IV, B-II, C-I, D-III',
+              D: 'A-II, B-I, C-IV, D-III'
+            },
+            correct_option: 'A',
+            source_reference: 'प्रस्थानत्रय-भाष्यपरम्परा',
+            explanation_bengali: 'শঙ্করের ভাষ্য শারীরক/শাঙ্কর ভাষ্য (A-IV), রামানুজের শ্রীভাষ্য (B-I), মধ্বের পূর্ণপ্রজ্ঞ ভাষ্য (C-II) এবং বলদেব বিদ্যাভূষণের গোবিন্দভাষ্য/অণ্বভাষ্য (D-III)।',
+            concept_tag: 'vedanta_bhashya_match'
+          },
+          {
+            id: 'st_ved_2',
+            unit_id: 'p2',
+            subunit_id: 'p2_1',
+            micro_topic: 'साङ्ख्ययोगः (स्थितप्रज्ञः)',
+            type: 'अभिकथन-तर्क (Assertion & Reason)',
+            difficulty: 'JRF',
+            question_sanskrit: 'अधोलिखिते द्वे वाक्ये पठित्वा समुचितम् उत्तरं निर्धारयत—',
+            list_or_statements: [
+              'अभिकथनम् (A): गीतायां प्रस्थानत्रयस्य समन्वयः दृश्यते।',
+              'तर्कः (R): गीता उपनिषदां सारभूता सती ब्रह्मसूत्रस्य सूत्रार्थं व्यवहारतः स्पष्टीकरोति।'
+            ],
+            options: {
+              A: '(A) तथा (R) उभौ सत्यौ स्तः, तथा (R) इति (A) इत्यस्य समीचीनं व्याख्यानम् अस्ति।',
+              B: '(A) तथा (R) उभौ सत्यौ स्तः, किन्तु (R) इति (A) इत्यस्य समीचीनं व्याख्यानं नास्ति।',
+              C: '(A) सत्यम् अस्ति, किन्तु (R) असत्यम् अस्ति।',
+              D: '(A) असत्यम् अस्ति, किन्तु (R) सत्यम् अस्ति।'
+            },
+            correct_option: 'A',
+            source_reference: 'श्रीमद्भगवद्गीता / प्रस्थानत्रयी',
+            explanation_bengali: 'উপনিষদ্ (শ্রুতি), ব্রহ্মসূত্র (ন্যায়) ও গীতা (স্মৃতি)—এই তিনের সমন্বয়ে প্রস্থানত্রয়। গীতা উপনিষদের সার সংকলন করে, তাই (A) ও (R) উভয়ই সত্য।',
+            concept_tag: 'prasthanatraya_gita_ar'
+          }
+        ]
+      };
+
+      const STORAGE_STATE_DEFAULT = {
+        lang: 'bn',
+        theme: 'light',
+        activeTab: 'study',
+        activeUnitId: 'p1',
+        activeSubunitId: 'p1_1',
+        activeMicroTopic: '',
+        microProgress: {},
+        notesCache: {},
+        generatedMcqs: [],
+        bookmarks: [],
+        recentConcepts: [],
+        stats: { totalAttempted: 0, totalCorrect: 0, subunitStats: {} }
+      };
+
+      let state = { ...STORAGE_STATE_DEFAULT };
+      let isRequestBusy = false;
+      let lastRequestAt = 0;
+      const COOLDOWN_MS = 900;
+
+      let cbt = {
+        active: false,
+        questions: [],
+        currentIndex: 0,
+        answers: {},
+        status: {},
+        negativeMarking: false,
+        secondsLeft: 0,
+        timerId: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg, duration = 3800) {
+        const box = $('toastBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(box._timer);
+        box._timer = setTimeout(() => box.classList.add('hidden'), duration);
+      }
+
+      function showPrefsModal(open) {
+        const modal = $('prefsModal');
+        if (!modal) return;
+        modal.classList.toggle('hidden', !open);
+        modal.classList.toggle('flex', Boolean(open));
+      }
+
+      function toggleMobileSidebar() {
+        const sidebar = $('sidebar');
+        const overlay = $('sidebarOverlay');
+        if (!sidebar || !overlay) return;
+        const isClosed = sidebar.classList.contains('-translate-x-full');
+        sidebar.classList.toggle('-translate-x-full', !isClosed);
+        overlay.classList.toggle('hidden', !isClosed);
+      }
+
+      function closeMobileSidebar() {
+        $('sidebar')?.classList.add('-translate-x-full');
+        $('sidebarOverlay')?.classList.add('hidden');
+      }
+
+      function isDoubleClickConfirmed(buttonEl, warningMsg) {
+        if (!buttonEl) return true;
+        const now = Date.now();
+        if (Number(buttonEl.dataset.confirmUntil || 0) > now) {
+          delete buttonEl.dataset.confirmUntil;
+          return true;
+        }
+        buttonEl.dataset.confirmUntil = String(now + 4500);
+        showToast(warningMsg, 4000);
+        return false;
+      }
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (saved) {
+            state = {
+              ...STORAGE_STATE_DEFAULT,
+              ...saved,
+              microProgress: { ...(saved.microProgress || {}) },
+              stats: { ...STORAGE_STATE_DEFAULT.stats, ...(saved.stats || {}) }
+            };
+          }
+        } catch (e) {
+          console.warn('State restore skipped:', e);
+        }
+      }
+
+      function saveState() {
+        try {
+          const bmSet = new Set(state.bookmarks);
+          const trimmed = state.generatedMcqs.filter((q, idx) => idx < 100 || bmSet.has(q.id));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, generatedMcqs: trimmed }));
+        } catch (e) {
+          console.warn('Storage quota warning:', e);
+        }
+        updateHeaderBadges();
+      }
+
+      function applyTheme() {
+        document.documentElement.classList.toggle('dark', state.theme === 'dark');
+        if ($('themeIcon')) $('themeIcon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      }
+
+      function applyLanguage() {
+        const dict = I18N[state.lang] || I18N.bn;
+        if ($('btnLangToggle')) $('btnLangToggle').textContent = dict.langBtn;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const tab = btn.getAttribute('data-tab');
+          if (dict.tabs[tab]) btn.textContent = dict.tabs[tab];
+        });
+      }
+
+      function updateHeaderBadges() {
+        if ($('sidebarSolvedBadge')) $('sidebarSolvedBadge').textContent = `${state.stats.totalAttempted} প্রশ্ন`;
+        if ($('memoryBufferBadge')) $('memoryBufferBadge').textContent = `মেমোরি বাফার: ${state.recentConcepts.length}টি টপিক সংরক্ষিত`;
+      }
+
+      async function checkServiceHealth() {
+        const dot = $('serviceStatusDot');
+        const txt = $('serviceStatusText');
+        const baseUrl = WORKER_PROXY_URL.replace(/\/+$/, '');
+        if (!baseUrl) return;
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 4000);
+          const res = await fetch(`${baseUrl}/health`, { method: 'GET', signal: controller.signal });
+          clearTimeout(timer);
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            if (txt) txt.textContent = 'AI লাইভ';
+          }
+        } catch {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          if (txt) txt.textContent = 'অফলাইন/প্রস্তুত';
+        }
+      }
+
+      function getActiveUnitAndSubunit() {
+        const unit = SYLLABUS_DATA.units.find((u) => u.id === state.activeUnitId) || SYLLABUS_DATA.units[0];
+        const subunit = unit.subunits.find((s) => s.id === state.activeSubunitId) || unit.subunits[0];
+        const topics = SYLLABUS_DATA.micro_topics?.[subunit.id] || [];
+        const microTopic = topics.includes(state.activeMicroTopic) ? state.activeMicroTopic : (topics[0] || '');
+        return { unit, subunit, microTopic };
+      }
+
+      function getNoteCacheKey(subunitId, microTopic) {
+        return microTopic ? `${subunitId}__${microTopic}` : subunitId;
+      }
+
+      function buildFallbackNote(unit, subunit, microTopic) {
+        return {
+          title: `${microTopic || subunit.title_sa} — প্রস্থানত্রয় ও দশ বেদান্ত বিচার`,
+          context: `${unit.title_bn} (${subunit.title_bn}) প্রসঙ্গে "${microTopic || subunit.title_sa}" অত্যন্ত তাৎপর্যপূর্ণ। প্রস্থানত্রয়ের (ব্রহ্মসূত্র, গীতা, উপনিষদ) আলোকে অদ্বৈত, বিশিষ্টাদ্বৈত, দ্বৈত, দ্বৈতাদ্বৈত, শুদ্ধাদ্বৈত, অচিন্ত্যভেদাভেদ, ভেদাভেদ, শৈব বিশিষ্টাদ্বৈত, শক্তিবিশিষ্টাদ্বৈত ও মধ্ব-পরম্পরার আচার্যগণ নিজ নিজ সিদ্ধান্ত উপস্থাপন করেছেন।`,
+          key_quotes: [
+            {
+              quote: 'एकं सद् विप्रा बहुधा वदन्ति।',
+              source: 'ऋग्वेदः १.१६४.४६ (वेदान्तसमन्वयः)',
+              meaning: 'পরম সত্য এক; আচার্য ও দর্শনভেদে তাহার ব্যাখ্যা ও সাধন-পদ্ধতি বৈচিত্র্যময়।'
+            }
+          ],
+          comparative_table: {
+            headers: ['দর্শন/সম্প্রদায়', 'আচার্য', 'ব্রহ্ম-স্বরূপ', 'মুক্তির ধারণা'],
+            rows: [
+              ['অদ্বৈত / শৈব-শাক্ত সমন্বয়', 'শঙ্কর / আচার্যগণ', 'অদ্বয় চৈতন্য', 'স্বরূপে অবস্থান'],
+              ['বৈষ্ণব বেদান্তসমূহ', 'রামানুজ, মধ্ব, নিম্বার্ক, বল্লভ, চৈতন্য', 'ভক্তিগম্য পরম পুরুষ', 'ভগবৎ-সান্নিধ্য / সাযুজ্য']
+            ]
+          },
+          exam_traps: [
+            'দশ বেদান্ত দর্শনের ভাষ্যকার ও কার্যকারণবাদের (বিবর্তবাদ বনাম পরিণামবাদ) পার্থক্য ভালোভাবে যাচাই করুন।'
+          ]
+        };
+      }
+
+      async function callGeminiAPI(promptText, expectJson = true) {
+        const baseUrl = WORKER_PROXY_URL.replace(/\/+$/, '');
+        if (!baseUrl) throw new Error('প্রক্সি কনফিগার করা নেই।');
+        if (isRequestBusy) throw new Error('আগের রিকোয়েস্টটি চলছে।');
+        const elapsed = Date.now() - lastRequestAt;
+        if (elapsed < COOLDOWN_MS) throw new Error(`অনুগ্রহ করে ${Math.ceil((COOLDOWN_MS - elapsed) / 1000)} সেকেন্ড অপেক্ষা করুন।`);
+
+        lastRequestAt = Date.now();
+        isRequestBusy = true;
+        try {
+          const res = await fetch(`${baseUrl}/api/gemini`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: promptText, expectJson, temperature: 0.72 })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || `AI সার্ভিস ত্রুটি (${res.status})`);
+          return data.data;
+        } finally {
+          isRequestBusy = false;
+        }
+      }
+
+      function renderSyllabusTree(filterText = '') {
+        const container = $('syllabusTree');
+        if (!container) return;
+        const q = filterText.trim().toLowerCase();
+        container.innerHTML = '';
+
+        SYLLABUS_DATA.units.forEach((unit) => {
+          const matchingSubs = unit.subunits.filter((s) => {
+            const topics = SYLLABUS_DATA.micro_topics?.[s.id] || [];
+            return !q ||
+              s.title_sa.toLowerCase().includes(q) ||
+              s.title_bn.toLowerCase().includes(q) ||
+              unit.title_sa.toLowerCase().includes(q) ||
+              unit.title_bn.toLowerCase().includes(q) ||
+              topics.some((t) => t.toLowerCase().includes(q));
+          });
+          if (q && matchingSubs.length === 0) return;
+
+          const details = document.createElement('details');
+          details.open = q.length > 0 || unit.id === state.activeUnitId;
+          details.className = 'group rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 overflow-hidden';
+
+          const summary = document.createElement('summary');
+          summary.className = 'cursor-pointer list-none px-3 py-2.5 flex items-start justify-between gap-2 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition';
+          summary.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase text-saffron-600 dark:text-amber-400">পর্ব ${unit.number}</div>
+              <div class="text-xs font-semibold sanskrit-text leading-snug text-slate-800 dark:text-slate-100">${escapeHtml(unit.title_sa)}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(unit.title_bn)}</div>
+            </div>
+            <span class="text-slate-400 text-xs mt-1 transition-transform group-open:rotate-90">▸</span>
+          `;
+          details.appendChild(summary);
+
+          const subWrap = document.createElement('div');
+          subWrap.className = 'px-2 pb-2 space-y-1';
+
+          matchingSubs.forEach((sub) => {
+            const isActive = sub.id === state.activeSubunitId;
+            const st = state.stats.subunitStats[sub.id];
+            let dotColor = 'bg-slate-300 dark:bg-slate-700';
+            if (st && st.attempted > 0) {
+              const pct = (st.correct / st.attempted) * 100;
+              dotColor = pct >= 70 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+            }
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-start gap-2 transition ${
+              isActive ? 'bg-saffron-500 text-white font-semibold shadow-sm' : 'hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+            }`;
+            btn.innerHTML = `<span class="w-2 h-2 rounded-full mt-1.5 shrink-0 ${isActive ? 'bg-white' : dotColor}"></span><span class="leading-snug">${escapeHtml(sub.title_bn)}</span>`;
+            btn.addEventListener('click', () => {
+              state.activeUnitId = unit.id;
+              state.activeSubunitId = sub.id;
+              const topics = SYLLABUS_DATA.micro_topics?.[sub.id] || [];
+              state.activeMicroTopic = topics[0] || '';
+              saveState();
+              updateTopicHeader();
+              renderSyllabusTree($('syllabusSearch')?.value || '');
+              renderStudyNotes();
+              renderMcqFeed();
+              closeMobileSidebar();
+            });
+            subWrap.appendChild(btn);
+          });
+
+          details.appendChild(subWrap);
+          container.appendChild(details);
+        });
+      }
+
+      function updateTopicHeader() {
+        const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
+        if ($('activeUnitBadge')) $('activeUnitBadge').textContent = `পর্ব ${unit.number} • ${unit.title_bn}`;
+        if ($('activeSubunitTitle')) {
+          $('activeSubunitTitle').textContent = microTopic ? `${subunit.title_sa} — [${microTopic}]` : subunit.title_sa;
+        }
+        if ($('activeSubunitBn')) $('activeSubunitBn').textContent = subunit.title_bn;
+      }
+
+      function renderStudySkeleton() {
+        $('studyNotesContainer').innerHTML = `
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="h-6 w-2/3 rounded skeleton"></div>
+            <div class="h-4 w-full rounded skeleton"></div>
+            <div class="h-28 w-full rounded-xl skeleton"></div>
+          </div>`;
+      }
+
+      function bindMicroStudyEvents(container, progressKey) {
+        container.querySelectorAll('.micro-topic-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeMicroTopic = btn.getAttribute('data-micro') || '';
+            saveState();
+            updateTopicHeader();
+            renderStudyNotes();
+            renderMcqFeed();
+          });
+        });
+
+        container.querySelectorAll('.micro-step-chk').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const stepIdx = parseInt(chk.getAttribute('data-step-idx'), 10);
+            const current = new Set(state.microProgress[progressKey] || []);
+            if (chk.checked) current.add(stepIdx);
+            else current.delete(stepIdx);
+            state.microProgress[progressKey] = Array.from(current);
+            saveState();
+            renderStudyNotes();
+          });
+        });
+      }
+
+      function renderStudyNotes() {
+        const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
+        const container = $('studyNotesContainer');
+        if (!container) return;
+
+        const cacheKey = getNoteCacheKey(subunit.id, microTopic);
+        const note = state.notesCache[cacheKey] || state.notesCache[subunit.id] || SYLLABUS_DATA.starter_notes?.[subunit.id] || buildFallbackNote(unit, subunit, microTopic);
+        const topics = SYLLABUS_DATA.micro_topics?.[subunit.id] || [];
+        const steps = SYLLABUS_DATA.study_plan_template?.steps_per_micro_topic || [];
+
+        const microBarHtml = topics.length ? `
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200">🧩 উপবিষয়সমূহ:</span>
+              <span class="text-[11px] text-slate-500">${topics.length}টি সূক্ষ্ম বিষয়</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${topics.map((t) => {
+                const active = t === microTopic;
+                return `<button type="button" data-micro="${escapeHtml(t)}" class="micro-topic-btn px-3 py-1.5 rounded-xl text-xs sanskrit-text border transition ${
+                  active
+                    ? 'bg-saffron-500 text-white border-saffron-500 font-semibold shadow-sm'
+                    : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-saffron-500'
+                }">${escapeHtml(t)}</button>`;
+              }).join('')}
+            </div>
+          </div>` : '';
+
+        const doneSteps = state.microProgress[cacheKey] || [];
+        const checklistHtml = steps.length ? `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2">
+            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200">✅ এই উপবিষয়ের অধ্যয়ন ধাপ (${doneSteps.length}/${steps.length})</h4>
+            <div class="grid sm:grid-cols-2 gap-2">
+              ${steps.map((step, idx) => {
+                const checked = doneSteps.includes(idx);
+                return `<label class="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs cursor-pointer">
+                  <input type="checkbox" data-step-idx="${idx}" class="micro-step-chk rounded accent-emerald-600" ${checked ? 'checked' : ''} />
+                  <span class="${checked ? 'line-through text-slate-400' : ''}">${escapeHtml(step)}</span>
+                </label>`;
+              }).join('')}
+            </div>
+          </div>` : '';
+
+        const quotesHtml = (note.key_quotes || []).map((q) => `
+          <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border-l-4 border-saffron-500 space-y-1">
+            <p class="sanskrit-text font-semibold text-sm text-slate-900 dark:text-amber-100">${escapeHtml(q.quote)}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-600 dark:text-slate-300">${escapeHtml(q.meaning)}</span>
+              <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 text-[11px] font-semibold text-saffron-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">${escapeHtml(q.source)}</span>
+            </div>
+          </div>`).join('');
+
+        let tableHtml = '';
+        if (note.comparative_table && Array.isArray(note.comparative_table.headers)) {
+          const ths = note.comparative_table.headers.map((h) => `<th class="px-3 py-2 text-left text-xs font-bold bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">${escapeHtml(h)}</th>`).join('');
+          const trs = (note.comparative_table.rows || []).map((row) =>
+            `<tr class="border-b border-slate-100 dark:border-slate-800">${row.map((cell) => `<td class="px-3 py-2 text-xs sanskrit-text">${escapeHtml(cell)}</td>`).join('')}</tr>`
+          ).join('');
+          tableHtml = `
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+              <h4 class="font-bold text-sm">📊 তুলনামূলক ছক (দশ বেদান্ত বিচার)</h4>
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full border-collapse"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+              </div>
+            </div>`;
+        }
+
+        const trapsHtml = (note.exam_traps || []).map((t) =>
+          `<li class="flex items-start gap-2 text-xs leading-relaxed"><span class="text-rose-500 font-bold mt-0.5">⚠</span><span>${escapeHtml(t)}</span></li>`
+        ).join('');
+
+        container.innerHTML = `
+          ${microBarHtml}
+          ${checklistHtml}
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="text-lg font-bold sanskrit-text text-saffron-700 dark:text-amber-400">${escapeHtml(note.title)}</h3>
+            <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">${escapeHtml(note.context)}</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h4 class="font-bold text-sm">📌 মূল সূত্র / শ্লোক / মন্ত্র ও উৎস</h4>
+            <div class="space-y-2.5">${quotesHtml}</div>
+          </div>
+          ${tableHtml}
+          <div class="p-5 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/60 space-y-2.5">
+            <h4 class="font-bold text-sm text-rose-700 dark:text-rose-300">🎯 Exam Traps & Bhashya Differences</h4>
+            <ul class="space-y-2">${trapsHtml}</ul>
+          </div>`;
+        bindMicroStudyEvents(container, cacheKey);
+      }
+
+      async function generateDeepNotes(forceRefresh = false) {
+        const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
+        const cacheKey = getNoteCacheKey(subunit.id, microTopic);
+        if (!forceRefresh && state.notesCache[cacheKey]) {
+          renderStudyNotes();
+          showToast('এই উপবিষয়ের নোটস সংরক্ষিত আছে।');
+          return;
+        }
+        renderStudySkeleton();
+        const prompt = `
+You are a Sanskrit Vedanta scholar specializing in Prasthanatraya (Brahmasutra, Bhagavad Gita, 10 Upanishads) and all 10 Vedanta schools.
+Write deep Bengali/Sanskrit notes for:
+${unit.title_sa} | ${subunit.title_sa} | Micro-topic: ${microTopic || subunit.title_sa}
+Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":"","meaning":""}],"comparative_table":{"headers":[],"rows":[[]]},"exam_traps":[]}`;
+        try {
+          const res = await callGeminiAPI(prompt, true);
+          state.notesCache[cacheKey] = res;
+          saveState();
+          renderStudyNotes();
+          showToast('গভীর নোটস তৈরি হয়েছে!');
+        } catch (err) {
+          showToast(`${err.message} — স্থানীয় নোটস দেখানো হচ্ছে।`, 4000);
+          state.notesCache[cacheKey] = buildFallbackNote(unit, subunit, microTopic);
+          saveState();
+          renderStudyNotes();
+        }
+      }
+
+      function renderStatementsBlock(lines = []) {
+        if (!Array.isArray(lines) || lines.length === 0) return '';
+        const isMatchTable = lines.some((l) => l.includes('|') && (l.includes('सूची') || l.includes('A.') || l.includes('I.')));
+        if (isMatchTable) {
+          const rows = lines.map((line) => line.split('|').map((c) => c.trim()));
+          const hasHeader = rows[0] && rows[0].length >= 2 && rows[0][0].includes('सूची');
+          const headerHtml = hasHeader
+            ? `<thead><tr class="bg-slate-100 dark:bg-slate-800 text-xs font-bold"><th class="px-3 py-2 text-left border-b border-slate-200 dark:border-slate-700">${escapeHtml(rows[0][0])}</th><th class="px-3 py-2 text-left border-b border-slate-200 dark:border-slate-700">${escapeHtml(rows[0][1] || '')}</th></tr></thead>`
+            : '';
+          const bodyRows = hasHeader ? rows.slice(1) : rows;
+          const bodyHtml = bodyRows.map((r) =>
+            `<tr class="border-b border-slate-100 dark:border-slate-800"><td class="px-3 py-2 sanskrit-text text-sm font-medium">${escapeHtml(r[0] || '')}</td><td class="px-3 py-2 sanskrit-text text-sm">${escapeHtml(r[1] || '')}</td></tr>`
+          ).join('');
+          return `<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70"><table class="w-full border-collapse">${headerHtml}<tbody>${bodyHtml}</tbody></table></div>`;
+        }
+        return `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-1.5 sanskrit-text text-sm">${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}</div>`;
+      }
+
+      function buildOfflineMcqs(unit, subunit, microTopic, count, difficulty, pattern) {
+        const pool = [
+          {
+            type: 'सुमेलनम् (Match List)',
+            difficulty,
+            question_sanskrit: 'दशवेदान्तदर्शनानां प्रवर्तकान् सम्यक् सुमेलयत—',
+            list_or_statements: [
+              'सूची-I (मतम्) | सूची-II (आचार्यः)',
+              'A. शुद्धाद्वैतम् | I. निम्बार्काचार्यः',
+              'B. द्वैताद्वैतम् | II. वल्लभाचार्यः',
+              'C. अचिन्त्यभेदाभेदः | III. श्रीकण्ठाचार्यः',
+              'D. शिवाAdvaitam | IV. श्रीचैतन्यः'
+            ],
+            options: {
+              A: 'A-II, B-I, C-IV, D-III',
+              B: 'A-I, B-II, C-III, D-IV',
+              C: 'A-II, B-IV, C-I, D-III',
+              D: 'A-III, B-I, C-IV, D-II'
+            },
+            correct_option: 'A',
+            source_reference: 'दशवेदान्त-परम्परा',
+            explanation_bengali: 'শুদ্ধাদ্বৈত বল্লভাচার্যের (A-II), দ্বৈতাদ্বৈত নিম্বার্কাচার্যের (B-I), অচিন্ত্যভেদাভেদ শ্রীচৈতন্যের (C-IV) এবং শৈব বিশিষ্টাদ্বৈত/শিবাদ্বৈত শ্রীকণ্ঠের (D-III)।',
+            concept_tag: 'dasha_vedanta_acharyas'
+          },
+          {
+            type: 'कथनम्-I एवं कथनम्-II',
+            difficulty,
+            question_sanskrit: 'ब्रह्मसूत्रं गीतां च अधिकृत्य कथनद्वयं परीक्ष्यताम्—',
+            list_or_statements: [
+              'कथनम्-I: ब्रह्मसूत्रे चत्वारः अध्यायाः षोडश पादाश्च सन्ति।',
+              'कथनम्-II: श्रीमद्भगवद्गीतायां अष्टादश अध्यायाः सन्ति।'
+            ],
+            options: {
+              A: 'कथनम्-I तथा कथनम्-II उभौ सत्यौ स्तः।',
+              B: 'कथनम्-I तथा कथनम्-II उभौ असत्यौ स्तः।',
+              C: 'कथनम्-I सत्यम् अस्ति, किन्तु कथनम्-II असत्यम् अस्ति।',
+              D: 'कथनम्-I असत्यम् अस्ति, किन्तु कथनम्-II सत्यम् अस्ति।'
+            },
+            correct_option: 'A',
+            source_reference: 'प्रस्थानत्रयी',
+            explanation_bengali: 'ব্রহ্মসূত্রে ৪টি অধ্যায় ও ১৬টি পাদ এবং গীতায় ১৮টি অধ্যায় রয়েছে—উভয় কথনই সত্য।',
+            concept_tag: 'prasthanatraya_structure'
+          }
+        ];
+        const ts = Date.now();
+        return Array.from({ length: count }, (_, i) => {
+          const base = pool[i % pool.length];
+          return {
+            ...base,
+            id: `local_${ts}_${i}`,
+            unit_id: unit ? unit.id : 'mixed',
+            subunit_id: subunit ? subunit.id : 'mixed',
+            micro_topic: microTopic || '',
+            type: pattern !== 'MIXED' ? pattern : base.type,
+            userSelected: null
+          };
+        });
+      }
+
+      async function fetchFreshMcqs({ unit, subunit, microTopic = '', count = 5, difficulty = 'JRF', pattern = 'MIXED', customFocus = '' }) {
+        const scopeText = customFocus || `${unit.title_sa} | ${subunit.title_sa}${microTopic ? ` | ${microTopic}` : ''}`;
+        const prompt = `Generate ${count} NTA JRF MCQs on Prasthanatraya & 10 Vedanta schools strictly from: ${scopeText}. Difficulty: ${difficulty}, Pattern: ${pattern}. Return ONLY JSON array of objects with keys: type, difficulty, question_sanskrit, list_or_statements, options ({A,B,C,D}), correct_option, source_reference, explanation_bengali, concept_tag.`;
+        try {
+          const arr = await callGeminiAPI(prompt, true);
+          if (!Array.isArray(arr) || !arr.length) throw new Error('Empty MCQ array');
+          const ts = Date.now();
+          return arr.map((item, idx) => ({
+            id: `ai_${ts}_${idx}`,
+            unit_id: unit ? unit.id : 'mixed',
+            subunit_id: subunit ? subunit.id : 'mixed',
+            micro_topic: microTopic || '',
+            type: item.type || pattern,
+            difficulty: item.difficulty || difficulty,
+            question_sanskrit: item.question_sanskrit || `${scopeText} — समुचितं विकल्पं चिनुत।`,
+            list_or_statements: Array.isArray(item.list_or_statements) ? item.list_or_statements : [],
+            options: item.options || { A: 'विकल्पः क', B: 'विकल्पः ख', C: 'विकल्पः ग', D: 'विकल्पः घ' },
+            correct_option: ['A', 'B', 'C', 'D'].includes(String(item.correct_option || '').toUpperCase()) ? String(item.correct_option).toUpperCase() : 'A',
+            source_reference: item.source_reference || 'प्रस्थानत्रयी',
+            explanation_bengali: item.explanation_bengali || 'সঠিক উত্তর বিশ্লেষিত।',
+            concept_tag: item.concept_tag || `vedanta_q_${ts}_${idx}`,
+            userSelected: null
+          }));
+        } catch {
+          return buildOfflineMcqs(unit, subunit, microTopic, count, difficulty, pattern);
+        }
+      }
+
+      function recordAnswerStat(q, isCorrect) {
+        state.stats.totalAttempted += 1;
+        if (isCorrect) state.stats.totalCorrect += 1;
+        const subId = q.subunit_id;
+        if (subId && subId !== 'mixed') {
+          if (!state.stats.subunitStats[subId]) state.stats.subunitStats[subId] = { attempted: 0, correct: 0 };
+          state.stats.subunitStats[subId].attempted += 1;
+          if (isCorrect) state.stats.subunitStats[subId].correct += 1;
+        }
+        saveState();
+        renderSyllabusTree($('syllabusSearch')?.value || '');
+      }
+
+      function renderMcqFeed() {
+        const container = $('mcqFeedContainer');
+        if (!container) return;
+        const bookmarkedOnly = $('chkBookmarkedOnly')?.checked;
+        const { subunit, microTopic } = getActiveUnitAndSubunit();
+
+        let list = state.generatedMcqs;
+        if (bookmarkedOnly) {
+          const bmSet = new Set(state.bookmarks);
+          list = list.filter((q) => bmSet.has(q.id));
+        } else if (subunit) {
+          const subSpecific = list.filter((q) => q.subunit_id === subunit.id);
+          if (subSpecific.length > 0) list = subSpecific;
+        }
+
+        if (!list.length) {
+          container.innerHTML = `<div class="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-center"><p class="font-bold text-sm">কোনো প্রশ্ন পাওয়া যায়নি — উপরে "অফুরন্ত প্রশ্ন তৈরি করুন" চাপুন।</p></div>`;
+          return;
+        }
+
+        container.innerHTML = '';
+        list.forEach((q, idx) => {
+          const isBookmarked = state.bookmarks.includes(q.id);
+          const answered = q.userSelected !== null && q.userSelected !== undefined;
+          const card = document.createElement('article');
+          card.className = 'p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3.5';
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 sanskrit-text">${escapeHtml(q.type)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">${escapeHtml(q.difficulty)}</span>
+              </div>
+              <button class="btn-bookmark text-xs px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">${isBookmarked ? '★ বুকমার্কড' : '☆ বুকমার্ক'}</button>
+            </div>
+            <h4 class="sanskrit-text font-semibold text-[15px] text-slate-900 dark:text-white">${escapeHtml(q.question_sanskrit)}</h4>
+            ${renderStatementsBlock(q.list_or_statements)}
+            <div class="grid sm:grid-cols-2 gap-2.5 options-grid"></div>
+            <div class="explanation-box ${answered ? '' : 'hidden'} p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-emerald-800 dark:text-emerald-300">সঠিক উত্তর: (${escapeHtml(q.correct_option)})</span>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 font-semibold text-saffron-700 dark:text-amber-300 border border-emerald-200 dark:border-emerald-800 sanskrit-text">📚 ${escapeHtml(q.source_reference)}</span>
+              </div>
+              <p class="leading-relaxed text-slate-700 dark:text-slate-200">${escapeHtml(q.explanation_bengali)}</p>
+            </div>`;
+
+          const optionsGrid = card.querySelector('.options-grid');
+          ['A', 'B', 'C', 'D'].forEach((key) => {
+            const optBtn = document.createElement('button');
+            let style = 'border-slate-200 dark:border-slate-700 hover:border-saffron-500 bg-white dark:bg-slate-900';
+            if (answered) {
+              if (key === q.correct_option) style = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
+              else if (key === q.userSelected) style = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+              else style = 'border-slate-200 dark:border-slate-800 opacity-60';
+            }
+            optBtn.className = `text-left p-3 rounded-xl border text-xs sm:text-sm sanskrit-text flex items-start gap-2 transition ${style}`;
+            optBtn.disabled = answered;
+            optBtn.innerHTML = `<span class="font-bold shrink-0">(${key})</span><span>${escapeHtml(q.options[key] || '')}</span>`;
+            optBtn.addEventListener('click', () => {
+              q.userSelected = key;
+              recordAnswerStat(q, key === q.correct_option);
+              renderMcqFeed();
+            });
+            optionsGrid.appendChild(optBtn);
+          });
+
+          card.querySelector('.btn-bookmark').addEventListener('click', () => {
+            const pos = state.bookmarks.indexOf(q.id);
+            if (pos === -1) state.bookmarks.push(q.id);
+            else state.bookmarks.splice(pos, 1);
+            saveState();
+            renderMcqFeed();
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      async function handleGenerateMcqs() {
+        const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
+        const count = parseInt($('mcqCount')?.value, 10) || 5;
+        const difficulty = $('mcqDifficulty')?.value || 'JRF';
+        const pattern = $('mcqPattern')?.value || 'MIXED';
+        $('mcqFeedContainer').innerHTML = `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 h-24 skeleton"></div>`;
+        const fresh = await fetchFreshMcqs({ unit, subunit, microTopic, count, difficulty, pattern });
+        state.generatedMcqs = [...fresh, ...state.generatedMcqs];
+        saveState();
+        if ($('chkBookmarkedOnly')) $('chkBookmarkedOnly').checked = false;
+        renderMcqFeed();
+        showToast(`${fresh.length}টি নতুন প্রশ্ন যুক্ত হয়েছে!`);
+      }
+
+      async function runWeakAreaDrill() {
+        switchTab('mcq');
+        if ($('mcqDifficulty')) $('mcqDifficulty').value = 'Extreme';
+        await handleGenerateMcqs();
+      }
+
+      async function startCbtExam() {
+        const scope = $('cbtScope')?.value || 'current_unit';
+        const count = parseInt($('cbtLength')?.value, 10) || 10;
+        const negative = Boolean($('cbtNegativeMarking')?.checked);
+        const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
+        const examQuestions = await fetchFreshMcqs({
+          unit: scope === 'full_syllabus' ? null : unit,
+          subunit: scope === 'full_syllabus' ? null : subunit,
+          microTopic,
+          count,
+          difficulty: 'JRF',
+          pattern: 'MIXED',
+          customFocus: scope === 'full_syllabus' ? 'Full Prasthanatraya & 10 Vedanta Schools' : unit.title_sa
+        });
+        cbt = {
+          active: true,
+          questions: examQuestions,
+          currentIndex: 0,
+          answers: {},
+          status: {},
+          negativeMarking: negative,
+          secondsLeft: Math.max(examQuestions.length * 120, 300),
+          timerId: null
+        };
+        examQuestions.forEach((_, i) => { cbt.status[i] = i === 0 ? 'not_answered' : 'not_visited'; });
+        $('cbtSetupPanel')?.classList.add('hidden');
+        $('cbtResultPanel')?.classList.add('hidden');
+        $('cbtActivePanel')?.classList.remove('hidden');
+        renderCbtQuestion();
+        renderCbtPalette();
+        clearInterval(cbt.timerId);
+        const tick = () => {
+          const m = String(Math.floor(cbt.secondsLeft / 60)).padStart(2, '0');
+          const s = String(cbt.secondsLeft % 60).padStart(2, '0');
+          if ($('cbtTimerDisplay')) $('cbtTimerDisplay').textContent = `${m}:${s}`;
+          if (cbt.secondsLeft <= 0) { clearInterval(cbt.timerId); submitCbtExam(); }
+          cbt.secondsLeft -= 1;
+        };
+        tick();
+        cbt.timerId = setInterval(tick, 1000);
+      }
+
+      function renderCbtQuestion() {
+        const i = cbt.currentIndex;
+        const q = cbt.questions[i];
+        if (!q) return;
+        if (cbt.status[i] === 'not_visited') cbt.status[i] = 'not_answered';
+        if ($('cbtProgressText')) $('cbtProgressText').textContent = `Q ${i + 1} / ${cbt.questions.length}`;
+        const selected = cbt.answers[i];
+        const optsHtml = ['A', 'B', 'C', 'D'].map((key) => `
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer sanskrit-text text-sm ${selected === key ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 font-semibold' : 'border-slate-200 dark:border-slate-700'}">
+            <input type="radio" name="cbt_opt" value="${key}" ${selected === key ? 'checked' : ''} class="mt-1 accent-indigo-600" />
+            <span><strong>(${key})</strong> ${escapeHtml(q.options[key] || '')}</span>
+          </label>`).join('');
+        $('cbtQuestionBody').innerHTML = `
+          <div class="flex items-center justify-between text-xs"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold sanskrit-text">${escapeHtml(q.type)}</span><span class="text-slate-400 font-semibold">Marks: +2</span></div>
+          <h4 class="sanskrit-text font-semibold text-base">${escapeHtml(q.question_sanskrit)}</h4>${renderStatementsBlock(q.list_or_statements)}<div class="space-y-2.5">${optsHtml}</div>`;
+        $('cbtQuestionBody').querySelectorAll('input[name="cbt_opt"]').forEach((r) => {
+          r.addEventListener('change', (e) => { cbt.answers[i] = e.target.value; renderCbtQuestion(); });
+        });
+      }
+
+      function renderCbtPalette() {
+        const grid = $('cbtPaletteGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        cbt.questions.forEach((_, idx) => {
+          const st = cbt.status[idx];
+          let cls = 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100';
+          if (st === 'answered') cls = 'bg-emerald-500 text-white';
+          else if (st === 'not_answered') cls = 'bg-rose-500 text-white';
+          else if (st === 'marked' || st === 'answered_marked') cls = 'bg-purple-600 text-white';
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `h-9 rounded-lg text-xs font-bold ${cls}`;
+          b.textContent = idx + 1;
+          b.addEventListener('click', () => { cbt.currentIndex = idx; renderCbtQuestion(); renderCbtPalette(); });
+          grid.appendChild(b);
+        });
+      }
+
+      function submitCbtExam() {
+        clearInterval(cbt.timerId);
+        cbt.active = false;
+        $('cbtActivePanel')?.classList.add('hidden');
+        const panel = $('cbtResultPanel');
+        if (!panel) return;
+        panel.classList.remove('hidden');
+        let correct = 0;
+        let wrong = 0;
+        cbt.questions.forEach((q, idx) => {
+          const ans = cbt.answers[idx];
+          if (!ans) return;
+          if (ans === q.correct_option) { correct += 1; recordAnswerStat(q, true); }
+          else { wrong += 1; recordAnswerStat(q, false); }
+        });
+        const score = (correct * 2) - (cbt.negativeMarking ? wrong * 0.5 : 0);
+        panel.innerHTML = `
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+            <h3 class="text-xl font-bold">📊 মক টেস্ট ফলাফল: ${score} / ${cbt.questions.length * 2}</h3>
+            <p class="text-xs text-slate-500">সঠিক: ${correct} | ভুল: ${wrong}</p>
+            <button id="btnNewCbt" type="button" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">নতুন মক টেস্ট দিন</button>
+          </div>`;
+        $('btnNewCbt')?.addEventListener('click', () => {
+          panel.classList.add('hidden');
+          $('cbtSetupPanel')?.classList.remove('hidden');
+        });
+      }
+
+      function renderAnalytics() {
+        const acc = state.stats.totalAttempted > 0 ? Math.round((state.stats.totalCorrect / state.stats.totalAttempted) * 100) : 0;
+        if ($('analyticsSummaryCards')) {
+          $('analyticsSummaryCards').innerHTML = `
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-saffron-600">${state.stats.totalAttempted}</div><div class="text-xs text-slate-500">মোট অভ্যাসকৃত প্রশ্ন</div></div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-emerald-600">${acc}%</div><div class="text-xs text-slate-500">সামগ্রিক নির্ভুলতা</div></div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-indigo-600">${Object.keys(state.notesCache).length}</div><div class="text-xs text-slate-500">সংরক্ষিত গভীর নোটস</div></div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><div class="text-2xl font-bold text-amber-500">${state.bookmarks.length}</div><div class="text-xs text-slate-500">বুকমার্ককৃত প্রশ্ন</div></div>`;
+        }
+        const bars = $('unitMasteryBars');
+        if (!bars) return;
+        bars.innerHTML = '';
+        SYLLABUS_DATA.units.forEach((unit) => {
+          let att = 0;
+          let cor = 0;
+          unit.subunits.forEach((s) => {
+            const st = state.stats.subunitStats[s.id];
+            if (st) { att += st.attempted; cor += st.correct; }
+          });
+          const pct = att > 0 ? Math.round((cor / att) * 100) : 0;
+          bars.innerHTML += `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold">পর্ব ${unit.number}: ${escapeHtml(unit.title_bn)}</span><span class="text-slate-500">${att > 0 ? `${pct}% (${cor}/${att})` : 'অভ্যাস হয়নি'}</span></div><div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:${att > 0 ? Math.max(pct, 6) : 0}%"></div></div></div>`;
+        });
+      }
+
+      function triggerCleanPrint(title, html) {
+        const printArea = $('printArea');
+        if (!printArea) return;
+        const orig = document.title;
+        document.title = title;
+        printArea.innerHTML = html;
+        const cleanup = () => {
+          document.title = orig;
+          printArea.innerHTML = '';
+          window.removeEventListener('afterprint', cleanup);
+        };
+        window.addEventListener('afterprint', cleanup);
+        setTimeout(() => window.print(), 120);
+      }
+
+      function printDeepStudyNotes() {
+        const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
+        const cacheKey = getNoteCacheKey(subunit.id, microTopic);
+        const note = state.notesCache[cacheKey] || SYLLABUS_DATA.starter_notes?.[subunit.id] || buildFallbackNote(unit, subunit, microTopic);
+        triggerCleanPrint(`Prasthanatraya_Parva${unit.number}_Notes`, `<h1 class="sanskrit-text">${escapeHtml(note.title)}</h1><p>${escapeHtml(note.context)}</p>`);
+      }
+
+      function printBookmarkedMcqs() {
+        const bmSet = new Set(state.bookmarks);
+        const list = state.generatedMcqs.filter((q) => bmSet.has(q.id));
+        if (!list.length) return showToast('কোনো প্রশ্ন বুকমার্ক করা নেই।');
+        triggerCleanPrint('Vedanta_Bookmarked_MCQs', list.map((q, i) => `<div style="margin-bottom:10px;"><strong>Q${i + 1}.</strong> <span class="sanskrit-text">${escapeHtml(q.question_sanskrit)}</span></div>`).join(''));
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach((sec) => sec.classList.add('hidden'));
+        $(`tab-${tabName}`)?.classList.remove('hidden');
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const active = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('dark:bg-slate-900', active);
+          btn.classList.toggle('text-saffron-600', active);
+          btn.classList.toggle('dark:text-amber-400', active);
+          btn.classList.toggle('shadow-sm', active);
+        });
+        if (tabName === 'analytics') renderAnalytics();
+        if (tabName === 'mcq') renderMcqFeed();
+        if (tabName === 'study') renderStudyNotes();
+      }
+
+      function bindGlobalDelegation() {
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target.closest('button, [data-tab]') : null;
+          if (!target) return;
+          const tab = target.getAttribute('data-tab');
+          if (tab && target.classList.contains('nav-tab')) {
+            event.preventDefault();
+            switchTab(tab);
+            return;
+          }
+          switch (target.id) {
+            case 'btnToggleSidebar': event.preventDefault(); toggleMobileSidebar(); break;
+            case 'btnThemeToggle': event.preventDefault(); state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); break;
+            case 'btnLangToggle': event.preventDefault(); state.lang = state.lang === 'bn' ? 'sa' : 'bn'; applyLanguage(); saveState(); break;
+            case 'btnOpenPrefs': event.preventDefault(); showPrefsModal(true); break;
+            case 'btnClosePrefs':
+            case 'btnClosePrefsDone': event.preventDefault(); showPrefsModal(false); break;
+            case 'btnResetProgress':
+              event.preventDefault();
+              if (!isDoubleClickConfirmed(target, 'সব প্রগতি মুছতে আবার ক্লিক করুন।')) return;
+              localStorage.removeItem(STORAGE_KEY);
+              location.reload();
+              break;
+            case 'btnPrintNotes': event.preventDefault(); printDeepStudyNotes(); break;
+            case 'btnRegenerateNotes': event.preventDefault(); generateDeepNotes(true); break;
+            case 'btnPrintBookmarks': event.preventDefault(); printBookmarkedMcqs(); break;
+            case 'btnGenerateMcq': event.preventDefault(); handleGenerateMcqs(); break;
+            case 'btnWeakAreaDrill':
+            case 'btnWeakDrillFromMcq': event.preventDefault(); runWeakAreaDrill(); break;
+            case 'btnStartCbt': event.preventDefault(); startCbtExam(); break;
+            case 'btnSubmitCbt':
+              event.preventDefault();
+              if (!isDoubleClickConfirmed(target, 'পরীক্ষা জমা দিতে আবার ক্লিক করুন।')) return;
+              submitCbtExam();
+              break;
+            case 'btnCbtClear': event.preventDefault(); delete cbt.answers[cbt.currentIndex]; cbt.status[cbt.currentIndex] = 'not_answered'; renderCbtQuestion(); renderCbtPalette(); break;
+            case 'btnCbtPrev': event.preventDefault(); if (cbt.currentIndex > 0) { cbt.currentIndex -= 1; renderCbtQuestion(); renderCbtPalette(); } break;
+            case 'btnCbtSaveNext': event.preventDefault(); cbt.status[cbt.currentIndex] = cbt.answers[cbt.currentIndex] ? 'answered' : 'not_answered'; if (cbt.currentIndex < cbt.questions.length - 1) cbt.currentIndex += 1; renderCbtQuestion(); renderCbtPalette(); break;
+            case 'btnCbtMarkReview': event.preventDefault(); cbt.status[cbt.currentIndex] = cbt.answers[cbt.currentIndex] ? 'answered_marked' : 'marked'; if (cbt.currentIndex < cbt.questions.length - 1) cbt.currentIndex += 1; renderCbtQuestion(); renderCbtPalette(); break;
+          }
+        });
+      }
+
+      function init() {
+        bindGlobalDelegation();
+        loadState();
+        applyTheme();
+        applyLanguage();
+        updateHeaderBadges();
+        checkServiceHealth();
+
+        if (state.generatedMcqs.length === 0) {
+          state.generatedMcqs = SYLLABUS_DATA.starter_mcqs.map((q) => ({ ...q, userSelected: null }));
+        }
+        renderSyllabusTree();
+        updateTopicHeader();
+        switchTab(state.activeTab || 'study');
+
+        $('syllabusSearch')?.addEventListener('input', (e) => renderSyllabusTree(e.target.value));
+        $('sidebarOverlay')?.addEventListener('click', closeMobileSidebar);
+        $('chkBookmarkedOnly')?.addEventListener('change', renderMcqFeed);
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
