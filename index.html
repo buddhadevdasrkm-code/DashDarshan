@@ -126,6 +126,51 @@
         </div>
       </div>
 
+      <!-- Granular Unit Selector: Brahmasutra Sutra / Gita Shloka / Upanishad Mantra -->
+      <div id="granularSelectorPanel" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">🔎 প্রতিটি সূত্র / শ্লোক / মন্ত্রের স্বতন্ত্র বিচার (১০ বেদান্ত দর্শন অনুসারে)</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">ব্রহ্মসূত্রের যেকোনো সূত্র, গীতার যেকোনো শ্লোক (১–৭০০) বা দশ উপনিষদের যেকোনো মন্ত্র বেছে নিন।</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnPrevUnitItem" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">◀ পূর্ববর্তী</button>
+            <button id="btnNextUnitItem" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">পরবর্তী ▶</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">গ্রন্থ / প্রস্থান</label>
+            <select id="granTextSelect" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="brahmasutra">ব্রহ্মসূত্র (সমগ্র সূত্র)</option>
+              <option value="gita">শ্রীমদ্ভগবদ্গীতা (১–৭০০ শ্লোক)</option>
+              <option value="upanishad">দশ উপনিষদ (প্রতিটি মন্ত্র)</option>
+            </select>
+          </div>
+          <div>
+            <label id="granChapterLabel" class="block text-[11px] font-semibold text-slate-500 mb-1">অধ্যায় / উপনিষদ</label>
+            <select id="granChapterSelect" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+          </div>
+          <div>
+            <label id="granSubLabel" class="block text-[11px] font-semibold text-slate-500 mb-1">পাদ / বিভাগ</label>
+            <select id="granSubSelect" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+          </div>
+          <div>
+            <label id="granItemLabel" class="block text-[11px] font-semibold text-slate-500 mb-1">সূত্র / শ্লোক / মন্ত্র নম্বর</label>
+            <select id="granItemSelect" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2 text-xs">
+            <label class="font-semibold text-slate-600 dark:text-slate-300">দর্শন ফিল্টার:</label>
+            <select id="schoolFilterSelect" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+              <option value="ALL">দশটি বেদান্ত দর্শন (সব একসাথে)</option>
+            </select>
+          </div>
+          <button id="btnAnalyzeGranularItem" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-saffron-500 to-amber-600 text-white shadow-sm hover:opacity-95 transition">✨ এই এককের দশ-দর্শন বিচার তৈরি করুন (AI)</button>
+        </div>
+      </div>
+
       <!-- TAB 1: DEEP STUDY MODE -->
       <section id="tab-study" class="tab-panel space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -306,6 +351,54 @@
 
       const STORAGE_KEY = 'prasthanatraya_vedanta_sadhana_v1';
       const WORKER_PROXY_URL = 'https://workers-playground-blue-brook-e550.buddhadev-das-rkmvu.workers.dev';
+
+      const TEN_VEDANTA_SCHOOLS = [
+        { id: 'advaita', name_bn: 'অদ্বৈত বেদান্ত', acharya: 'আদি শঙ্করাচার্য', bhashya: 'শারীরক / শাঙ্কর ভাষ্য' },
+        { id: 'vishishtadvaita', name_bn: 'বিশিষ্টাদ্বৈত বেদান্ত', acharya: 'রামানুজাচার্য', bhashya: 'শ্রীভাষ্য' },
+        { id: 'dvaita', name_bn: 'দ্বৈত বেদান্ত', acharya: 'মধ্বাচার্য', bhashya: 'পূর্ণপ্রজ্ঞ ভাষ্য' },
+        { id: 'dvaitadvaita', name_bn: 'দ্বৈতাদ্বৈত / ভেদাভেদ', acharya: 'নিম্বার্কাচার্য', bhashya: 'বেদান্তপারিজাতসৌরভ' },
+        { id: 'shuddhadvaita', name_bn: 'শুদ্ধাদ্বৈত বেদান্ত', acharya: 'বল্লভাচার্য', bhashya: 'অণুভাষ্য' },
+        { id: 'achintya', name_bn: 'অচিন্ত্যভেদাভেদ', acharya: 'শ্রীচৈতন্য / বলদেব বিদ্যাভূষণ', bhashya: 'গোবিন্দভাষ্য' },
+        { id: 'bhedabheda_bhaskara', name_bn: 'ঔপাধিক ভেদাভেদ', acharya: 'ভাস্করাচার্য', bhashya: 'ভাস্করভাষ্য' },
+        { id: 'shaiva_vishishtadvaita', name_bn: 'শৈব বিশিষ্টাদ্বৈত (শিবাদ্বৈত)', acharya: 'শ্রীকণ্ঠাচার্য', bhashya: 'ব্রহ্মমীমাংসা ভাষ্য' },
+        { id: 'shakti_vishishtadvaita', name_bn: 'শক্তিবিশিষ্টাদ্বৈত', acharya: 'শ্রীপতি পণ্ডিত', bhashya: 'শ্রীকরভাষ্য' },
+        { id: 'vaishnava_siddhanta', name_bn: 'বৈষ্ণব-পরম্পরা সমন্বয় (মধ্ব-গৌড়ীয়)', acharya: 'জয়তীর্থ / জীব গোস্বামী', bhashya: 'টীকা ও সন্দর্ভ' }
+      ];
+
+      const BRAHMASUTRA_COUNTS = {
+        1: [28, 32, 66, 28],
+        2: [37, 53, 51, 22],
+        3: [27, 41, 66, 52],
+        4: [19, 21, 16, 22]
+      };
+
+      const GITA_CHAPTER_COUNTS = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 35, 27, 20, 24, 28, 78];
+
+      const UPANISHAD_MANTRAS = [
+        { id: 'isha', name_bn: 'ঈশোপনিষদ', count: 18 },
+        { id: 'kena', name_bn: 'কেনোপনিষদ', count: 35 },
+        { id: 'katha', name_bn: 'কঠোপনিষদ', count: 119 },
+        { id: 'prashna', name_bn: 'প্রশ্নোপনিষদ', count: 67 },
+        { id: 'mundaka', name_bn: 'মুণ্ডকোপনিষদ', count: 64 },
+        { id: 'mandukya', name_bn: 'মাণ্ডূক্যোপনিষদ', count: 12 },
+        { id: 'taittiriya', name_bn: 'तৈত্তিরীয়োপনিষদ', count: 96 },
+        { id: 'aitareya', name_bn: 'ঐতরেয়োপনিষদ', count: 33 },
+        { id: 'chandogya', name_bn: 'ছান্দোগ্যোপনিষদ', count: 627 },
+        { id: 'brihadaranyaka', name_bn: 'বৃহদারণ্যকোপনিষদ', count: 435 }
+      ];
+
+      const KNOWN_TEXTS = {
+        'bs_1_1_1': 'अथातो ब्रह्मजिज्ञासा।',
+        'bs_1_1_2': 'जन्माद्यस्य यतः।',
+        'bs_1_1_3': 'शास्त्रयोनित्वात्।',
+        'bs_1_1_4': 'तत्तु समन्वयात्।',
+        'bs_4_4_22': 'अनावृत्तिः शब्दादनावृत्तिः शब्दात्।',
+        'gita_2_47': 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।',
+        'gita_18_66': 'सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।',
+        'isha_1': 'ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत्।',
+        'katha_1_2_15': 'सर्वे वेदा यत्पदमामनन्ति तपांसि सर्वाणि च यद्वदन्ति।',
+        'mundaka_3_2_9': 'ब्रह्म वेद ब्रह्मैव भवति।'
+      };
 
       const I18N = {
         bn: {
@@ -511,6 +604,14 @@
         activeMicroTopic: '',
         microProgress: {},
         notesCache: {},
+        granularCache: {},
+        granularSelection: {
+          text: 'brahmasutra',
+          chapter: 1,
+          pada: 1,
+          item: 1,
+          schoolFilter: 'ALL'
+        },
         generatedMcqs: [],
         bookmarks: [],
         recentConcepts: [],
@@ -665,71 +766,20 @@
         return { unit, subunit, microTopic };
       }
 
-      function getNoteCacheKey(subunitId, microTopic) {
-        return microTopic ? `${subunitId}__${microTopic}` : subunitId;
-      }
-
-      function buildFallbackNote(unit, subunit, microTopic) {
-        return {
-          title: `${microTopic || subunit.title_sa} — প্রস্থানত্রয় ও দশ বেদান্ত বিচার`,
-          context: `${unit.title_bn} (${subunit.title_bn}) প্রসঙ্গে "${microTopic || subunit.title_sa}" অত্যন্ত তাৎপর্যপূর্ণ। প্রস্থানত্রয়ের (ব্রহ্মসূত্র, গীতা, উপনিষদ) আলোকে অদ্বৈত, বিশিষ্টাদ্বৈত, দ্বৈত, দ্বৈতাদ্বৈত, শুদ্ধাদ্বৈত, অচিন্ত্যভেদাভেদ, ভেদাভেদ, শৈব বিশিষ্টাদ্বৈত, শক্তিবিশিষ্টাদ্বৈত ও মধ্ব-পরম্পরার আচার্যগণ নিজ নিজ সিদ্ধান্ত উপস্থাপন করেছেন।`,
-          key_quotes: [
-            {
-              quote: 'एकं सद् विप्रा बहुधा वदन्ति।',
-              source: 'ऋग्वेदः १.१६४.४६ (वेदान्तसमन्वयः)',
-              meaning: 'পরম সত্য এক; আচার্য ও দর্শনভেদে তাহার ব্যাখ্যা ও সাধন-পদ্ধতি বৈচিত্র্যময়।'
-            }
-          ],
-          comparative_table: {
-            headers: ['দর্শন/সম্প্রদায়', 'আচার্য', 'ব্রহ্ম-স্বরূপ', 'মুক্তির ধারণা'],
-            rows: [
-              ['অদ্বৈত / শৈব-শাক্ত সমন্বয়', 'শঙ্কর / আচার্যগণ', 'অদ্বয় চৈতন্য', 'স্বরূপে অবস্থান'],
-              ['বৈষ্ণব বেদান্তসমূহ', 'রামানুজ, মধ্ব, নিম্বার্ক, বল্লভ, চৈতন্য', 'ভক্তিগম্য পরম পুরুষ', 'ভগবৎ-সান্নিধ্য / সাযুজ্য']
-            ]
-          },
-          exam_traps: [
-            'দশ বেদান্ত দর্শনের ভাষ্যকার ও কার্যকারণবাদের (বিবর্তবাদ বনাম পরিণামবাদ) পার্থক্য ভালোভাবে যাচাই করুন।'
-          ]
-        };
-      }
-
-      async function callGeminiAPI(promptText, expectJson = true) {
-        const baseUrl = WORKER_PROXY_URL.replace(/\/+$/, '');
-        if (!baseUrl) throw new Error('প্রক্সি কনফিগার করা নেই।');
-        if (isRequestBusy) throw new Error('আগের রিকোয়েস্টটি চলছে।');
-        const elapsed = Date.now() - lastRequestAt;
-        if (elapsed < COOLDOWN_MS) throw new Error(`অনুগ্রহ করে ${Math.ceil((COOLDOWN_MS - elapsed) / 1000)} সেকেন্ড অপেক্ষা করুন।`);
-
-        lastRequestAt = Date.now();
-        isRequestBusy = true;
-        try {
-          const res = await fetch(`${baseUrl}/api/gemini`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: promptText, expectJson, temperature: 0.72 })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || !data.ok) throw new Error(data.error || `AI সার্ভিস ত্রুটি (${res.status})`);
-          return data.data;
-        } finally {
-          isRequestBusy = false;
-        }
-      }
-
       function renderSyllabusTree(filterText = '') {
         const container = $('syllabusTree');
         if (!container) return;
-        const q = filterText.trim().toLowerCase();
+        const q = String(filterText || '').trim().toLowerCase();
         container.innerHTML = '';
 
         SYLLABUS_DATA.units.forEach((unit) => {
-          const matchingSubs = unit.subunits.filter((s) => {
-            const topics = SYLLABUS_DATA.micro_topics?.[s.id] || [];
+          const matchingSubs = unit.subunits.filter((sub) => {
+            const topics = SYLLABUS_DATA.micro_topics?.[sub.id] || [];
             return !q ||
-              s.title_sa.toLowerCase().includes(q) ||
-              s.title_bn.toLowerCase().includes(q) ||
               unit.title_sa.toLowerCase().includes(q) ||
               unit.title_bn.toLowerCase().includes(q) ||
+              sub.title_sa.toLowerCase().includes(q) ||
+              sub.title_bn.toLowerCase().includes(q) ||
               topics.some((t) => t.toLowerCase().includes(q));
           });
           if (q && matchingSubs.length === 0) return;
@@ -755,16 +805,19 @@
 
           matchingSubs.forEach((sub) => {
             const isActive = sub.id === state.activeSubunitId;
-            const st = state.stats.subunitStats[sub.id];
+            const st = state.stats.subunitStats?.[sub.id];
             let dotColor = 'bg-slate-300 dark:bg-slate-700';
             if (st && st.attempted > 0) {
               const pct = (st.correct / st.attempted) * 100;
               dotColor = pct >= 70 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
             }
+
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = `w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-start gap-2 transition ${
-              isActive ? 'bg-saffron-500 text-white font-semibold shadow-sm' : 'hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+              isActive
+                ? 'bg-saffron-500 text-white font-semibold shadow-sm'
+                : 'hover:bg-slate-200/60 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
             }`;
             btn.innerHTML = `<span class="w-2 h-2 rounded-full mt-1.5 shrink-0 ${isActive ? 'bg-white' : dotColor}"></span><span class="leading-snug">${escapeHtml(sub.title_bn)}</span>`;
             btn.addEventListener('click', () => {
@@ -789,6 +842,7 @@
 
       function updateTopicHeader() {
         const { unit, subunit, microTopic } = getActiveUnitAndSubunit();
+        if (!unit || !subunit) return;
         if ($('activeUnitBadge')) $('activeUnitBadge').textContent = `পর্ব ${unit.number} • ${unit.title_bn}`;
         if ($('activeSubunitTitle')) {
           $('activeSubunitTitle').textContent = microTopic ? `${subunit.title_sa} — [${microTopic}]` : subunit.title_sa;
@@ -796,8 +850,32 @@
         if ($('activeSubunitBn')) $('activeSubunitBn').textContent = subunit.title_bn;
       }
 
+      function buildFallbackNote(unit, subunit, microTopic) {
+        const heading = microTopic ? `${subunit.title_bn} — ${microTopic}` : subunit.title_bn;
+        return {
+          title: `${heading} (প্রস্থানত্রয় ও দশ বেদান্ত বিচার)`,
+          context: `${unit.title_bn}-এর অন্তর্গত "${heading}" বিষয়ে ব্রহ্মসূত্র, গীতা ও উপনিষদের সমন্বয় এবং দশটি বেদান্ত দর্শনের ভাষ্যগত দৃষ্টিভঙ্গি পরস্পর সম্পর্কিত। উপরে সূত্র/শ্লোক/মন্ত্র নির্বাচক থেকে স্বতন্ত্র একক বেছে নিয়ে লাইভ AI বিচার তৈরি করতে পারেন।`,
+          key_quotes: [
+            {
+              quote: 'अथातो ब्रह्मजिज्ञासा।',
+              source: 'ब्रह्मसूत्रम् १.१.१',
+              meaning: 'প্রস্থানত্রয়-অনুসন্ধানের সূচনা-সূত্র।'
+            }
+          ],
+          comparative_table: {
+            headers: ['দর্শন', 'আচার্য', 'ভাষ্য', 'মূল দৃষ্টিভঙ্গি'],
+            rows: TEN_VEDANTA_SCHOOLS.slice(0, 5).map((sc) => [sc.name_bn, sc.acharya, sc.bhashya, 'প্রস্থানত্রয়-সমন্বয়'])
+          },
+          exam_traps: [
+            'প্রতিটি আচার্যের ভাষ্য-নাম ও ব্রহ্ম-স্বরূপের পার্থক্য (অদ্বৈত, বিশিষ্টাদ্বৈত, দ্বৈত, শুদ্ধাদ্বৈত, অচিন্ত্যভেদাভেদ) ভালোভাবে যাচাই করুন।'
+          ]
+        };
+      }
+
       function renderStudySkeleton() {
-        $('studyNotesContainer').innerHTML = `
+        const container = $('studyNotesContainer');
+        if (!container) return;
+        container.innerHTML = `
           <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
             <div class="h-6 w-2/3 rounded skeleton"></div>
             <div class="h-4 w-full rounded skeleton"></div>
@@ -811,6 +889,7 @@
             state.activeMicroTopic = btn.getAttribute('data-micro') || '';
             saveState();
             updateTopicHeader();
+            renderSyllabusTree($('syllabusSearch')?.value || '');
             renderStudyNotes();
             renderMcqFeed();
           });
@@ -827,6 +906,305 @@
             renderStudyNotes();
           });
         });
+      }
+
+      async function callGeminiAPI(promptText, expectJson = true) {
+        const baseUrl = WORKER_PROXY_URL.replace(/\/+$/, '');
+        if (!baseUrl) {
+          throw new Error('সার্ভার প্রক্সি কনফিগার করা নেই।');
+        }
+        if (isRequestBusy) {
+          throw new Error('আগের রিকোয়েস্টটি চলছে। অনুগ্রহ করে অপেক্ষা করুন।');
+        }
+        const elapsed = Date.now() - lastRequestAt;
+        if (elapsed < COOLDOWN_MS) {
+          throw new Error(`অনুগ্রহ করে ${Math.ceil((COOLDOWN_MS - elapsed) / 1000)} সেকেন্ড অপেক্ষা করুন।`);
+        }
+
+        lastRequestAt = Date.now();
+        isRequestBusy = true;
+
+        try {
+          const res = await fetch(`${baseUrl}/api/gemini`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              prompt: promptText,
+              expectJson,
+              temperature: 0.72
+            })
+          });
+
+          const rawBody = await res.text();
+          let data = {};
+          try {
+            data = JSON.parse(rawBody);
+          } catch {
+            throw new Error(`সার্ভার থেকে অপ্রত্যাশিত উত্তর এসেছে (HTTP ${res.status})।`);
+          }
+
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || `AI সার্ভিস ত্রুটি (HTTP ${res.status})।`);
+          }
+          return data.data;
+        } finally {
+          isRequestBusy = false;
+        }
+      }
+
+      function getNoteCacheKey(subunitId, microTopic) {
+        return microTopic ? `${subunitId}__${microTopic}` : subunitId;
+      }
+
+      function getGranularKey(sel = state.granularSelection) {
+        return `${sel.text}_${sel.chapter}_${sel.pada}_${sel.item}`;
+      }
+
+      function getGranularMeta(sel = state.granularSelection) {
+        if (sel.text === 'brahmasutra') {
+          const ref = `ব্রহ্মসূত্র ${sel.chapter}.${sel.pada}.${sel.item}`;
+          const text = KNOWN_TEXTS[`bs_${sel.chapter}_${sel.pada}_${sel.item}`] || `सूत्रम् ${sel.chapter}.${sel.pada}.${sel.item} (ब्रह्मसूत्रम्)`;
+          return { ref, text, label: `${ref} — ${text}` };
+        }
+        if (sel.text === 'gita') {
+          const ref = `শ্রীমদ্ভগবদ্গীতা ${sel.chapter}.${sel.item}`;
+          const text = KNOWN_TEXTS[`gita_${sel.chapter}_${sel.item}`] || `श्लोकः ${sel.chapter}.${sel.item} (श्रीमद्भगवद्गीता)`;
+          return { ref, text, label: `${ref} — ${text}` };
+        }
+        const up = UPANISHAD_MANTRAS.find((u) => u.id === String(sel.chapter)) || UPANISHAD_MANTRAS[0];
+        const ref = `${up.name_bn} — মন্ত্র ${sel.item}`;
+        const text = KNOWN_TEXTS[`${up.id}_${sel.item}`] || `मन्त्रः ${sel.item} (${up.name_bn})`;
+        return { ref, text, label: `${ref} — ${text}` };
+      }
+
+      function buildLocalTenSchoolAnalysis(sel = state.granularSelection) {
+        const meta = getGranularMeta(sel);
+        const readings = TEN_VEDANTA_SCHOOLS.map((sc) => ({
+          school_id: sc.id,
+          school_name: sc.name_bn,
+          acharya: sc.acharya,
+          bhashya: sc.bhashya,
+          interpretation: `${meta.ref}-এর প্রসঙ্গে ${sc.name_bn} (${sc.acharya}) নিজস্ব তত্ত্বানুসারে পরমার্থ, সাধন ও মুক্তির সম্পর্ক নির্ণয় করেন।`,
+          emphasis: sc.id === 'advaita' ? 'নির্গুণ ব্রহ্ম ও বিবর্ত' : (sc.id === 'dvaita' ? 'স্বতন্ত্র-পরতন্ত্র ভেদ' : 'সবিশেষ ব্রহ্ম ও অনুগ্রহ')
+        }));
+        return {
+          reference: meta.ref,
+          sanskrit_unit: meta.text,
+          summary_bn: `${meta.ref}-এর উপর দশটি বেদান্ত দর্শনের স্বতন্ত্র বিচার নিচে দেওয়া হলো। লাইভ AI বোতাম চাপলে প্রতিটি দর্শনের পৃথক সূত্রার্থ/শ্লোকার্থ ও তর্ক বিস্তারিতভাবে তৈরি হবে।`,
+          readings
+        };
+      }
+
+      function populateGranularSelectors() {
+        const textSel = $('granTextSelect');
+        const chapSel = $('granChapterSelect');
+        const subSel = $('granSubSelect');
+        const itemSel = $('granItemSelect');
+        const schoolSel = $('schoolFilterSelect');
+        if (!textSel || !chapSel || !subSel || !itemSel || !schoolSel) return;
+
+        if (schoolSel.options.length <= 1) {
+          TEN_VEDANTA_SCHOOLS.forEach((sc) => {
+            const opt = document.createElement('option');
+            opt.value = sc.id;
+            opt.textContent = `${sc.name_bn} (${sc.acharya})`;
+            schoolSel.appendChild(opt);
+          });
+        }
+
+        const sel = state.granularSelection;
+        textSel.value = sel.text;
+        chapSel.innerHTML = '';
+        subSel.innerHTML = '';
+        itemSel.innerHTML = '';
+
+        if (sel.text === 'brahmasutra') {
+          $('granChapterLabel').textContent = 'অধ্যায় (১–৪)';
+          $('granSubLabel').textContent = 'পাদ (১–৪)';
+          $('granItemLabel').textContent = 'সূত্র নম্বর';
+          [1, 2, 3, 4].forEach((ch) => {
+            const o = document.createElement('option');
+            o.value = String(ch);
+            o.textContent = `অধ্যায় ${ch}`;
+            chapSel.appendChild(o);
+          });
+          const ch = BRAHMASUTRA_COUNTS[sel.chapter] ? sel.chapter : 1;
+          sel.chapter = ch;
+          chapSel.value = String(ch);
+
+          [1, 2, 3, 4].forEach((p) => {
+            const o = document.createElement('option');
+            o.value = String(p);
+            o.textContent = `পাদ ${p}`;
+            subSel.appendChild(o);
+          });
+          const p = (sel.pada >= 1 && sel.pada <= 4) ? sel.pada : 1;
+          sel.pada = p;
+          subSel.value = String(p);
+
+          const total = BRAHMASUTRA_COUNTS[ch][p - 1];
+          const it = Math.min(Math.max(1, sel.item), total);
+          sel.item = it;
+          for (let i = 1; i <= total; i += 1) {
+            const o = document.createElement('option');
+            o.value = String(i);
+            o.textContent = `সূত্র ${ch}.${p}.${i}`;
+            itemSel.appendChild(o);
+          }
+          itemSel.value = String(it);
+        } else if (sel.text === 'gita') {
+          $('granChapterLabel').textContent = 'অধ্যায় (১–১৮)';
+          $('granSubLabel').textContent = 'যোগ-বিভাগ';
+          $('granItemLabel').textContent = 'শ্লোক নম্বর';
+          GITA_CHAPTER_COUNTS.forEach((cnt, idx) => {
+            const ch = idx + 1;
+            const o = document.createElement('option');
+            o.value = String(ch);
+            o.textContent = `অধ্যায় ${ch} (${cnt} শ্লোক)`;
+            chapSel.appendChild(o);
+          });
+          const ch = (sel.chapter >= 1 && sel.chapter <= 18) ? sel.chapter : 2;
+          sel.chapter = ch;
+          chapSel.value = String(ch);
+
+          const oSub = document.createElement('option');
+          oSub.value = '1';
+          oSub.textContent = ch <= 6 ? 'কর্মযোগ ষটক' : (ch <= 12 ? 'ভক্তিযোগ ষটক' : 'জ্ঞানযোগ ষটক');
+          subSel.appendChild(oSub);
+          sel.pada = 1;
+
+          const total = GITA_CHAPTER_COUNTS[ch - 1];
+          const it = Math.min(Math.max(1, sel.item), total);
+          sel.item = it;
+          for (let i = 1; i <= total; i += 1) {
+            const o = document.createElement('option');
+            o.value = String(i);
+            o.textContent = `শ্লোক ${ch}.${i}`;
+            itemSel.appendChild(o);
+          }
+          itemSel.value = String(it);
+        } else {
+          $('granChapterLabel').textContent = 'দশ উপনিষদ';
+          $('granSubLabel').textContent = 'মন্ত্র-পরিসর';
+          $('granItemLabel').textContent = 'মন্ত্র নম্বর';
+          UPANISHAD_MANTRAS.forEach((up) => {
+            const o = document.createElement('option');
+            o.value = up.id;
+            o.textContent = `${up.name_bn} (${up.count} মন্ত্র)`;
+            chapSel.appendChild(o);
+          });
+          const up = UPANISHAD_MANTRAS.find((u) => u.id === String(sel.chapter)) || UPANISHAD_MANTRAS[0];
+          sel.chapter = up.id;
+          chapSel.value = up.id;
+
+          const oSub = document.createElement('option');
+          oSub.value = '1';
+          oSub.textContent = `মোট ${up.count} মন্ত্র`;
+          subSel.appendChild(oSub);
+          sel.pada = 1;
+
+          const it = Math.min(Math.max(1, sel.item), up.count);
+          sel.item = it;
+          for (let i = 1; i <= up.count; i += 1) {
+            const o = document.createElement('option');
+            o.value = String(i);
+            o.textContent = `মন্ত্র ${i}`;
+            itemSel.appendChild(o);
+          }
+          itemSel.value = String(it);
+        }
+        schoolSel.value = sel.schoolFilter || 'ALL';
+      }
+
+      function stepGranularItem(delta) {
+        const sel = state.granularSelection;
+        if (sel.text === 'brahmasutra') {
+          const total = BRAHMASUTRA_COUNTS[sel.chapter][sel.pada - 1];
+          if (sel.item + delta >= 1 && sel.item + delta <= total) {
+            sel.item += delta;
+          } else if (delta > 0 && sel.pada < 4) {
+            sel.pada += 1; sel.item = 1;
+          } else if (delta > 0 && sel.chapter < 4) {
+            sel.chapter += 1; sel.pada = 1; sel.item = 1;
+          } else if (delta < 0 && sel.pada > 1) {
+            sel.pada -= 1; sel.item = BRAHMASUTRA_COUNTS[sel.chapter][sel.pada - 1];
+          } else if (delta < 0 && sel.chapter > 1) {
+            sel.chapter -= 1; sel.pada = 4; sel.item = BRAHMASUTRA_COUNTS[sel.chapter][3];
+          }
+        } else if (sel.text === 'gita') {
+          const total = GITA_CHAPTER_COUNTS[sel.chapter - 1];
+          if (sel.item + delta >= 1 && sel.item + delta <= total) sel.item += delta;
+          else if (delta > 0 && sel.chapter < 18) { sel.chapter += 1; sel.item = 1; }
+          else if (delta < 0 && sel.chapter > 1) { sel.chapter -= 1; sel.item = GITA_CHAPTER_COUNTS[sel.chapter - 2]; }
+        } else {
+          const idx = UPANISHAD_MANTRAS.findIndex((u) => u.id === String(sel.chapter));
+          const up = UPANISHAD_MANTRAS[idx] || UPANISHAD_MANTRAS[0];
+          if (sel.item + delta >= 1 && sel.item + delta <= up.count) sel.item += delta;
+          else if (delta > 0 && idx < UPANISHAD_MANTRAS.length - 1) { sel.chapter = UPANISHAD_MANTRAS[idx + 1].id; sel.item = 1; }
+          else if (delta < 0 && idx > 0) { const prev = UPANISHAD_MANTRAS[idx - 1]; sel.chapter = prev.id; sel.item = prev.count; }
+        }
+        saveState();
+        populateGranularSelectors();
+        renderStudyNotes();
+      }
+
+      async function generateGranularTenSchoolAnalysis() {
+        const sel = state.granularSelection;
+        const key = getGranularKey(sel);
+        const meta = getGranularMeta(sel);
+        const prompt = `
+You are an encyclopedic scholar of Prasthanatraya and all 10 Vedanta schools.
+Analyze this EXACT single unit: ${meta.label}
+Provide separate, distinct interpretations for ALL 10 Vedanta schools in Bengali (with Sanskrit terms):
+1. অদ্বৈত (শঙ্কর), 2. বিশিষ্টাদ্বৈত (রামানুজ), 3. দ্বৈত (মধ্ব), 4. দ্বৈতাদ্বৈত (নিম্বার্ক), 5. শুদ্ধাদ্বৈত (বল্লভ), 6. অচিন্ত্যভেদাভেদ (চৈতন্য/বলদেব), 7. ভেদাভেদ (ভাস্কর), 8. শৈব বিশিষ্টাদ্বৈত (শ্রীকণ্ঠ), 9. শক্তিবিশিষ্টাদ্বৈত (শ্রীপতি), 10. বৈষ্ণব-পরম্পরা সমন্বয়।
+Return ONLY JSON:
+{"reference":"...","sanskrit_unit":"...","summary_bn":"...","readings":[{"school_id":"advaita","school_name":"...","acharya":"...","bhashya":"...","interpretation":"...","emphasis":"..."}]}`;
+
+        showToast(`${meta.ref}-এর দশ-দর্শন বিচার তৈরি হচ্ছে...`, 3000);
+        try {
+          const res = await callGeminiAPI(prompt, true);
+          state.granularCache[key] = res;
+          saveState();
+          renderStudyNotes();
+          showToast(`${meta.ref}-এর দশ-দর্শন বিচার সম্পন্ন!`);
+        } catch (err) {
+          state.granularCache[key] = buildLocalTenSchoolAnalysis(sel);
+          saveState();
+          renderStudyNotes();
+          showToast(`${err.message} — স্থানীয় কাঠামো দেখানো হচ্ছে।`, 4000);
+        }
+      }
+
+      function renderGranularSection() {
+        const sel = state.granularSelection;
+        const key = getGranularKey(sel);
+        const analysis = state.granularCache[key] || buildLocalTenSchoolAnalysis(sel);
+        const filterId = sel.schoolFilter || 'ALL';
+        const readings = (analysis.readings || []).filter((r) => filterId === 'ALL' || r.school_id === filterId);
+
+        const cardsHtml = readings.map((r) => `
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-sm text-saffron-700 dark:text-amber-400">${escapeHtml(r.school_name)}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${escapeHtml(r.acharya)} • ${escapeHtml(r.bhashya)}</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">${escapeHtml(r.interpretation)}</p>
+            <div class="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold">মূল জোর: ${escapeHtml(r.emphasis || '')}</div>
+          </div>`).join('');
+
+        return `
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400">স্বতন্ত্র একক বিচার</span>
+                <h4 class="text-base sm:text-lg font-bold sanskrit-text text-slate-900 dark:text-white">${escapeHtml(analysis.reference)}</h4>
+                <p class="sanskrit-text text-sm text-saffron-700 dark:text-amber-300 mt-0.5">${escapeHtml(analysis.sanskrit_unit)}</p>
+              </div>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold">${readings.length}টি দর্শন প্রদর্শিত</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(analysis.summary_bn)}</p>
+            <div class="grid md:grid-cols-2 gap-3">${cardsHtml}</div>
+          </div>`;
       }
 
       function renderStudyNotes() {
@@ -901,6 +1279,7 @@
         ).join('');
 
         container.innerHTML = `
+          ${renderGranularSection()}
           ${microBarHtml}
           ${checklistHtml}
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
@@ -1368,6 +1747,9 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
               break;
             case 'btnPrintNotes': event.preventDefault(); printDeepStudyNotes(); break;
             case 'btnRegenerateNotes': event.preventDefault(); generateDeepNotes(true); break;
+            case 'btnAnalyzeGranularItem': event.preventDefault(); generateGranularTenSchoolAnalysis(); break;
+            case 'btnPrevUnitItem': event.preventDefault(); stepGranularItem(-1); break;
+            case 'btnNextUnitItem': event.preventDefault(); stepGranularItem(1); break;
             case 'btnPrintBookmarks': event.preventDefault(); printBookmarkedMcqs(); break;
             case 'btnGenerateMcq': event.preventDefault(); handleGenerateMcqs(); break;
             case 'btnWeakAreaDrill':
@@ -1399,11 +1781,47 @@ Return ONLY JSON: {"title":"","context":"","key_quotes":[{"quote":"","source":""
         }
         renderSyllabusTree();
         updateTopicHeader();
+        populateGranularSelectors();
         switchTab(state.activeTab || 'study');
 
         $('syllabusSearch')?.addEventListener('input', (e) => renderSyllabusTree(e.target.value));
         $('sidebarOverlay')?.addEventListener('click', closeMobileSidebar);
         $('chkBookmarkedOnly')?.addEventListener('change', renderMcqFeed);
+
+        $('granTextSelect')?.addEventListener('change', (e) => {
+          state.granularSelection.text = e.target.value;
+          state.granularSelection.chapter = e.target.value === 'upanishad' ? 'isha' : (e.target.value === 'gita' ? 2 : 1);
+          state.granularSelection.pada = 1;
+          state.granularSelection.item = 1;
+          saveState();
+          populateGranularSelectors();
+          renderStudyNotes();
+        });
+        $('granChapterSelect')?.addEventListener('change', (e) => {
+          state.granularSelection.chapter = state.granularSelection.text === 'upanishad' ? e.target.value : parseInt(e.target.value, 10);
+          state.granularSelection.pada = 1;
+          state.granularSelection.item = 1;
+          saveState();
+          populateGranularSelectors();
+          renderStudyNotes();
+        });
+        $('granSubSelect')?.addEventListener('change', (e) => {
+          state.granularSelection.pada = parseInt(e.target.value, 10) || 1;
+          state.granularSelection.item = 1;
+          saveState();
+          populateGranularSelectors();
+          renderStudyNotes();
+        });
+        $('granItemSelect')?.addEventListener('change', (e) => {
+          state.granularSelection.item = parseInt(e.target.value, 10) || 1;
+          saveState();
+          renderStudyNotes();
+        });
+        $('schoolFilterSelect')?.addEventListener('change', (e) => {
+          state.granularSelection.schoolFilter = e.target.value;
+          saveState();
+          renderStudyNotes();
+        });
       }
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
